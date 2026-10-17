@@ -1,0 +1,25 @@
+﻿[
+    {
+        "name":  "BlurText-JS-CSS",
+        "url":  "https://reactbits.dev/r/BlurText-JS-CSS.json",
+        "files":  [
+                      "BlurText/BlurText.jsx"
+                  ]
+    },
+    {
+        "name":  "Aurora-JS-CSS",
+        "url":  "https://reactbits.dev/r/Aurora-JS-CSS.json",
+        "files":  [
+                      "Aurora.css",
+                      "Aurora.jsx"
+                  ]
+    },
+    {
+        "name":  "StarBorder-JS-CSS",
+        "url":  "https://reactbits.dev/r/StarBorder-JS-CSS.json",
+        "files":  [
+                      "StarBorder.css",
+                      "StarBorder.jsx"
+                  ]
+    }
+]

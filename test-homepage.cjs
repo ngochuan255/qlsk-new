@@ -32,6 +32,10 @@ async function main() {
     try {
       filename = path.resolve(staticRoot, '.' + (decodeURIComponent(url.pathname) === '/' ? '/index.html' : decodeURIComponent(url.pathname)));
     } catch { res.writeHead(400).end(); return; }
+    if (url.pathname === '/uploads/homepage-test-poster.png' && !posterPath) {
+      res.writeHead(200, {'Content-Type':'image/svg+xml'}).end('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="632"><rect width="1200" height="632" fill="#312e81"/><circle cx="900" cy="120" r="260" fill="#4f46e5"/><text x="80" y="340" fill="white" font-size="70">EventHub / Experience</text></svg>');
+      return;
+    }
     if (url.pathname === '/uploads/homepage-test-poster.png' && posterPath) filename = posterPath;
     else if (!filename.startsWith(staticRoot + path.sep)) { res.writeHead(403).end(); return; }
     if (!fs.existsSync(filename) || fs.statSync(filename).isDirectory()) { res.writeHead(404).end(); return; }
@@ -43,7 +47,7 @@ async function main() {
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
   const errors = [];
   const newPage = async (events = [event], options = {}) => {
-    const {user, ...contextOptions} = options;
+    const {user, blockEffects, ...contextOptions} = options;
     const page = await browser.newPage({ viewport: {width:1440, height:1000}, ...contextOptions });
     page.setDefaultTimeout(8000);
     if (user) await page.addInitScript(user => {
@@ -53,10 +57,55 @@ async function main() {
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/api/categories', route => route.fulfill({json: categories}));
     await page.route('**/api/events/public**', route => route.fulfill({json: events}));
+    if (blockEffects) await page.route('**/js/vendor/react-bits/home-effects.js*', route => route.abort());
     await page.goto(base, { waitUntil: 'networkidle' });
     return page;
   };
   try {
+    await check('React Bits enhances the hero and lights the real discovery link on focus', async () => {
+      const page = await newPage();
+      await page.locator('.hero-aurora canvas').waitFor({state:'attached'});
+      assert.ok(await page.locator('.hero-aurora canvas').evaluate(canvas=>canvas.width>0 && canvas.height>0));
+      const heading = page.getByRole('heading', {name:'Khám phá sự kiện. Kết nối trải nghiệm.', exact:true});
+      assert.equal(await heading.count(),1,'one accessible title after React mounts');
+      await delay(1400);
+      assert.ok(await heading.evaluate(el=>el.getBoundingClientRect().height>50));
+      await page.setViewportSize({width:320,height:900});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no overflow at 320px with React Bits');
+      await page.setViewportSize({width:1440,height:1000});
+      const link = page.locator('.hero-actions a[href="#discover"]').first();
+      const glow = link.locator('.star-border-glow');
+      assert.equal(await glow.evaluate(el=>getComputedStyle(el).opacity),'0','no permanent button animation');
+      await link.focus(); await delay(250);
+      assert.ok(await glow.evaluate(el=>Number(getComputedStyle(el).opacity))>.9,'keyboard focus lights the border');
+      await link.click(); await delay(600);
+      assert.ok(await page.locator('#keyword').evaluate(el=>{const box=el.getBoundingClientRect();return box.top>=0 && box.bottom<=innerHeight;}),'discovery link still reaches the search');
+      await page.close();
+    });
+    await check('React Bits respects reduced motion and live preference changes', async () => {
+      const page = await newPage([event],{reducedMotion:'reduce'});
+      assert.equal(await page.locator('.hero-aurora canvas').count(),0,'no WebGL rendering for reduced motion');
+      assert.equal(await page.getByRole('heading',{name:'Khám phá sự kiện. Kết nối trải nghiệm.',exact:true}).count(),1);
+      const link = page.locator('.hero-actions a[href="#discover"]').first();
+      await link.focus();
+      assert.equal(await link.locator('.star-border-glow').evaluate(el=>getComputedStyle(el).animationName),'none');
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      await page.locator('.hero-aurora canvas').waitFor({state:'attached'});
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await delay(200);
+      assert.equal(await page.locator('.hero-aurora canvas').count(),0);
+      assert.ok(await page.getByRole('heading',{level:1}).innerText().then(text=>text.includes('trải nghiệm.')));
+      await page.close();
+    });
+    await check('React Bits bundle failure preserves the real title and discovery link', async () => {
+      const page = await newPage([event],{blockEffects:true});
+      assert.ok(await page.locator('#hero-title [data-title-fallback]').first().isVisible());
+      assert.equal(await page.getByRole('heading',{name:'Khám phá sự kiện. Kết nối trải nghiệm.',exact:true}).count(),1);
+      await page.locator('.hero-actions a[href="#discover"]').click(); await delay(650);
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'discover');
+      assert.equal(await page.locator('#events-grid .event-card').count(),1);
+      await page.close();
+    });
     await check('hero, search and live event card are available', async () => {
       const page = await newPage();
       await page.getByRole('heading', {name: 'Khám phá sự kiện. Kết nối trải nghiệm.'}).waitFor();

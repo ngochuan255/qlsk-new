@@ -15,7 +15,7 @@ const output = path.join(__dirname, 'target/homepage-checks');
         const response = await context.request.get(base + '/api/events/public');
         assert.equal(response.status(),200);
         const events = await response.json();
-        for (const asset of ['/css/home.css','/js/home.js','/js/home-motion.js','/js/vendor/gsap/gsap.min.js','/js/vendor/gsap/ScrollTrigger.min.js','/css/fonts/plus-jakarta-latin-variable.woff2','/css/fonts/plus-jakarta-vietnamese-variable.woff2']) {
+        for (const asset of ['/css/home.css','/js/home.js','/js/home-motion.js','/js/vendor/react-bits/home-effects.js','/js/vendor/react-bits/home-effects.css','/js/vendor/react-bits/LICENSE.txt','/js/vendor/gsap/gsap.min.js','/js/vendor/gsap/ScrollTrigger.min.js','/css/fonts/plus-jakarta-latin-variable.woff2','/css/fonts/plus-jakarta-vietnamese-variable.woff2']) {
             assert.equal((await context.request.get(base+asset)).status(),200,`public asset ${asset}`);
         }
         for (const width of [375,768,1024,1440]) {
@@ -35,6 +35,7 @@ const output = path.join(__dirname, 'target/homepage-checks');
             assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`overflow at ${width}`);
             assert.equal(await page.getByRole('heading',{name:'Khám phá sự kiện. Kết nối trải nghiệm.'}).count(),1);
             assert.ok(await page.evaluate(()=>!!window.gsap && !!window.ScrollTrigger));
+            assert.equal(await page.locator('.hero-aurora canvas').count(),1,'packaged homepage loads React Bits');
             if(events[0]) assert.ok((await page.locator('#events-grid').textContent()).includes(events[0].title));
             const perf = await page.evaluate(()=>window.homePerf);
             report.metrics.push({width,...perf,conditions:'Headless Chrome; local server; no network or CPU throttling'});
