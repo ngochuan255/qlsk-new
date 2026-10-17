@@ -1,0 +1,93 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Lớp phân tích — khoản chi và báo cáo
+top to bottom direction
+class GD_BaoCao <<boundary>> {
+  +chonSuKien()
+  +hienThiSoLieu()
+  +themKhoanChi()
+  +xacNhanXoaKhoanChi()
+}
+class DK_BaoCao <<control>> {
+  +layBaoCaoThamDu()
+  +layBaoCaoTaiChinh()
+  +layTongHopDanhGia()
+}
+class DK_KinhPhi <<control>> {
+  +layKhoanChi()
+  +themKhoanChi()
+  +xoaKhoanChi()
+}
+class SuKien <<entity>> {
+  id
+  ten
+  sucChua
+  duToan
+}
+class TaiKhoan <<entity>> {
+  id
+  hoTen
+  vaiTro
+}
+class KhoanChi <<entity>> {
+  id
+  tieuDe
+  moTa
+  soTien
+  ngayChi
+  ghiChu
+}
+class DangKy <<entity>> {
+  id
+  trangThai
+}
+class LuotCheckIn <<entity>> {
+  id
+  thoiGian
+}
+class DanhGia <<entity>> {
+  id
+  soSao: 1..5
+  binhLuan
+  thoiGianTao
+}
+GD_BaoCao ..> DK_BaoCao
+GD_BaoCao ..> DK_KinhPhi
+DK_BaoCao ..> SuKien
+DK_BaoCao ..> DangKy
+DK_BaoCao ..> LuotCheckIn
+DK_BaoCao ..> KhoanChi
+DK_BaoCao ..> DanhGia
+DK_KinhPhi ..> SuKien
+DK_KinhPhi ..> TaiKhoan
+DK_KinhPhi ..> KhoanChi
+TaiKhoan "1" -- "0..*" SuKien : tổ chức
+TaiKhoan "1" -- "0..*" KhoanChi : lập
+SuKien "1" -- "0..*" KhoanChi : phát sinh
+SuKien "1" -- "0..*" DangKy : có
+DangKy "1" -- "0..1" LuotCheckIn : được điểm danh
+SuKien "1" -- "0..*" LuotCheckIn : tham dự tại
+SuKien "1" -- "0..*" DanhGia : nhận
+TaiKhoan "1" -- "0..*" DanhGia : viết
+note bottom of DK_BaoCao
+Kết quả báo cáo được tính khi yêu cầu;
+không có thực thể/bảng BaoCao lưu riêng.
+end note
+note bottom of DK_KinhPhi
+Hiện chỉ có khoản CHI; số tiền phải > 0.
+Quyền sở hữu ở API kinh phí và báo cáo chưa được kiểm tra.
+end note
+@enduml

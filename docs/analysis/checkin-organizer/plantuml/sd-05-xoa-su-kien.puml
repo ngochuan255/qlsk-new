@@ -1,0 +1,45 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Xóa sự kiện
+actor "Ban tổ chức" as A
+boundary "GD_SuKien" as B
+control "DK_SuKien" as C
+entity "SuKien" as E
+entity "DangKy" as R
+A -> B : chọn xóa sự kiện
+B --> A : yêu cầu xác nhận xóa
+alt hủy xác nhận
+  A -> B : hủy thao tác
+else xác nhận
+  A -> B : đồng ý xóa
+  B -> C : xoaSuKien(actorId, eventId)
+  C -> E : khóa và làm mới sự kiện
+  C -> C : kiểm tra chủ sở hữu (hoặc Admin)
+  C -> R : kiểm tra cả đăng ký đã hủy
+  C -> E : kiểm tra chưa bắt đầu, chưa có lịch sử
+  alt bị chặn
+    C --> B : từ chối, giữ nguyên dữ liệu
+  else được phép
+    group một giao dịch
+      C -> C : xóa dữ liệu phụ thuộc theo thứ tự FK
+      C -> E : xóa sự kiện
+    end
+    C --> B : xóa thành công
+    B -> B : tải lại danh sách
+  end
+  B --> A : kết quả
+end
+@enduml

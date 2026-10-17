@@ -1,0 +1,38 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Xem tổng quan và danh sách sự kiện
+actor "Ban tổ chức" as A
+boundary "GD_SuKien" as B
+control "DK_SuKien" as C
+entity "SuKien" as E
+A -> B : mở tổng quan / danh sách sự kiện
+B -> C : laySuKienCuaToi(actorId)
+C -> E : tìm sự kiện theo người tổ chức
+E --> C : danh sách + số đăng ký + quyền sửa/xóa
+C --> B : dữ liệu sự kiện
+alt tổng quan
+  B -> B : đếm sự kiện, cộng số đăng ký
+  B --> A : hiển thị các chỉ số
+else danh sách
+  B --> A : hiển thị danh sách
+  opt tìm kiếm / lọc trạng thái
+    A -> B : nhập từ khóa / chọn trạng thái
+    B -> B : lọc dữ liệu đã tải tại trình duyệt
+    B --> A : danh sách sau lọc
+  end
+end
+note over B,E : Danh sách rỗng được hiển thị như trạng thái không có dữ liệu.
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Xem, sửa hồ sơ và đổi mật khẩu
+actor "Ban tổ chức" as A
+boundary "GD_HoSo" as B
+control "DK_TaiKhoan" as C
+entity "TaiKhoan" as U
+A -> B : mở hồ sơ
+B -> C : layHoSo(actorId)
+C -> U : tìm tài khoản theo người đăng nhập
+U --> C : hồ sơ
+C --> B : thông tin công khai, không trả mật khẩu
+B --> A : hiển thị hồ sơ
+alt sửa họ tên / điện thoại
+  A -> B : nhập thông tin và lưu
+  B -> C : capNhatHoSo(actorId, duLieu)
+  C -> U : cập nhật họ tên / điện thoại và lưu
+  C --> B : hồ sơ mới
+  B -> B : cập nhật thông tin user trong localStorage
+else đổi mật khẩu
+  A -> B : mật khẩu cũ, mới, xác nhận
+  B -> B : kiểm tra khớp xác nhận và ít nhất 6 ký tự
+  alt UI không hợp lệ
+    B --> A : báo lỗi, không gửi
+  else UI hợp lệ
+    B -> C : doiMatKhau(actorId, matKhauCu, matKhauMoi)
+    C -> U : đối chiếu hash mật khẩu cũ
+    alt sai mật khẩu cũ / mật khẩu mới dưới 6 ký tự sau trim
+      C --> B : từ chối
+    else hợp lệ
+      C -> C : BCrypt mật khẩu mới
+      C -> U : lưu hash mới
+      C --> B : thành công
+    end
+  end
+end
+B --> A : hiển thị kết quả
+note over B,C : Sửa hồ sơ và đổi mật khẩu dùng chung PUT /api/users/profile.
+@enduml

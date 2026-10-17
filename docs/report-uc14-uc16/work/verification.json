@@ -1,0 +1,20 @@
+{
+  "output": "D:\\QLSK\\docs\\report-uc14-uc16\\Noi_dung_UC14_UC16_theo_mau.docx",
+  "pages": 8,
+  "diagram_count": 4,
+  "section_headings": [
+    "2.2.2. Use case xem sự kiện đã đăng ký và mã QR (UC14)",
+    "2.2.3. Use case check-in bằng mã QR (UC16)",
+    "3.4.3. Use case xem sự kiện đã đăng ký và mã QR (UC14)",
+    "3.4.4. Use case check-in bằng mã QR (UC16)"
+  ],
+  "reference_unchanged": true,
+  "preserve_only_package_parts": "all byte-identical",
+  "body_pages_pixel_identical_to_reviewed_render": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "output_bytes": 1310112
+}

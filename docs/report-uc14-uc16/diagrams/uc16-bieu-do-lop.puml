@@ -1,0 +1,110 @@
+@startuml
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor black
+skinparam ArrowThickness 1
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam classAttributeFontStyle plain
+skinparam roundcorner 0
+skinparam sequence {
+  ArrowColor black
+  ArrowFontSize 17
+  LifeLineBorderColor black
+  LifeLineBackgroundColor #7CCEEE
+  ParticipantBorderColor black
+  ParticipantBackgroundColor #7CCEEE
+  ParticipantFontColor black
+  ActorBorderColor black
+  ActorBackgroundColor #7CCEEE
+  ActorFontColor black
+  ActivationBorderColor black
+  ActivationBackgroundColor #7CCEEE
+  BoxPadding 10
+  ParticipantPadding 18
+  MessageAlign center
+}
+skinparam class {
+  BackgroundColor #7CCEEE
+  HeaderBackgroundColor #7CCEEE
+  BorderColor black
+  FontColor black
+  AttributeFontColor black
+  FontSize 18
+  AttributeFontSize 17
+}
+
+
+!pragma layout smetana
+top to bottom direction
+hide circle
+skinparam nodesep 40
+skinparam ranksep 45
+class CheckInUI {
+  +chonSuKien()
+  +batCamera()
+  +quetMaQR()
+  +nhapTokenThuCong()
+  +hienThiKetQua()
+}
+class CheckInController {
+  +laySuKienCuaToi(userId)
+  +kiemTraVe(eventId, token)
+  +ghiNhanCheckIn(operatorId, duLieu)
+}
+class DangKy {
+  -id
+  -registrationCode
+  -qrCodeToken
+  -status
+  --
+  +getQrCodeToken()
+  +getStatus()
+  +getEvent()
+}
+class SuKien {
+  -id
+  -title
+  -organizer
+  --
+  +getId()
+  +getTitle()
+  +getOrganizer()
+}
+class NguoiDung {
+  -id
+  -fullName
+  -email
+  --
+  +getId()
+  +getFullName()
+  +getEmail()
+}
+class CheckIn {
+  -id
+  -registration
+  -event
+  -checkInTime
+  -checkedInBy
+  -note
+  --
+  +getCheckInTime()
+  +setRegistration(value)
+  +setEvent(value)
+  +setCheckedInBy(value)
+}
+CheckInUI -- CheckInController
+CheckInController -- DangKy
+CheckInController -- SuKien
+CheckInController -- NguoiDung
+CheckInController -- CheckIn
+DangKy -[hidden]right- SuKien
+NguoiDung -[hidden]right- CheckIn
+DangKy -[hidden]down- NguoiDung
+SuKien -[hidden]down- CheckIn
+
+@enduml

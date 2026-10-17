@@ -1,0 +1,158 @@
+[
+  {
+    "path": "[Content_Types].xml",
+    "size": 1678,
+    "sha256": "bb7456d8f111e6fbfebc2b13f7d945c14c24a2b7b1f10bf0c65687217dff1aa9",
+    "handling": "preserve"
+  },
+  {
+    "path": "_rels/.rels",
+    "size": 590,
+    "sha256": "e19238d7a71fa7a2490776252686f70e2de6238c87cd509b5e3a3cc07c2ea4df",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/document.xml",
+    "size": 492746,
+    "sha256": "29d7f037b858c2641f6555154ef9fb3683983c35471a960b0df96c9305d115ae",
+    "handling": "edit"
+  },
+  {
+    "path": "word/_rels/document.xml.rels",
+    "size": 2555,
+    "sha256": "87d82a1f88924881cd54afdb402e4cc79f6b8135266b39ac7bfc6a397583cb21",
+    "handling": "edit"
+  },
+  {
+    "path": "word/media/image1.png",
+    "size": 45414,
+    "sha256": "59ce2c0e3bc2405922ddd71c933cc006c03b3c97c61069f497843a7ec04bfbb4",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/media/image2.jpg",
+    "size": 76529,
+    "sha256": "2639e3db504dab402692d26170d531ff567c497900d2eb46829f8a7ba0df2c22",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/media/image3.jpg",
+    "size": 12651,
+    "sha256": "daf59d3e95cde430ff418bd9254a822b2282538a2cd1ec85118440ebe67b470c",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/media/image4.jpg",
+    "size": 9738,
+    "sha256": "ebe6dc8cf048726a7bcfea951782540547fcf6185627f4b06307024b8804277e",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/media/image5.jpg",
+    "size": 10106,
+    "sha256": "0ea8fa2b06a77411b345ba64ff66dea33790475fb89a625c32becf94371a03c2",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/media/image6.jpg",
+    "size": 14609,
+    "sha256": "85c0c9279156cba0a10e647019de2db75ee57e33c599182a734792fe0e078f0b",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/media/image7.png",
+    "size": 260160,
+    "sha256": "c789abd6bfdeffbe0bd85ca188d1132c191d09903e8b2c08b217abf2cced60fa",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/media/image8.png",
+    "size": 128356,
+    "sha256": "f9fb41525f3d145562b98e83d5a74ff958eb67576b3a23c909a4a96af8349ade",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/media/image9.jpg",
+    "size": 35567,
+    "sha256": "95fb66f7a612ea9de2c062c1be039e42ac2966e3a9caa4e94ce104fe86d15746",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/media/image10.jpg",
+    "size": 40404,
+    "sha256": "99bf8fb79be3aac08e847977cf79bbdda9bb9e42b0929837c82eff1dc46b6b04",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/media/image11.jpg",
+    "size": 54427,
+    "sha256": "b672f4291a002008d8a98bc9b8603fd3255c86332b4be1048a19142ef76ecc31",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/theme/theme1.xml",
+    "size": 8717,
+    "sha256": "e7948e69d1ab51203d82e7e57d491987a16229547a1b6bfd124133a3a895c0ac",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/settings.xml",
+    "size": 6329,
+    "sha256": "6718c274b1e4b5c213dde6b945e000a1b8d12eb1ff496e73d3c3e2d841be6418",
+    "handling": "preserve"
+  },
+  {
+    "path": "customXml/item1.xml",
+    "size": 289,
+    "sha256": "b30b8fd758aa47aada70ee7d8d8287349d6a21eb03c79bcb2e8930a1789022cc",
+    "handling": "preserve"
+  },
+  {
+    "path": "customXml/itemProps1.xml",
+    "size": 341,
+    "sha256": "062005107b9d17dd544407e632ce4b3ff67ebc9c6a34234322ab8be6d6985469",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/numbering.xml",
+    "size": 53831,
+    "sha256": "6595cc9f634d06d313c653749ab22b6db9716cae5b7e441d7c227ef65602d10d",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/styles.xml",
+    "size": 45895,
+    "sha256": "babe3a2c7bafa05a22387281a16c40fa97600884be816f62ffbe5a9f5f17ba15",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/webSettings.xml",
+    "size": 1083,
+    "sha256": "4a225c07c64feb7f5e4ef8b4444bfe94c0f81e35cb00632fef988cf909172f82",
+    "handling": "preserve"
+  },
+  {
+    "path": "word/fontTable.xml",
+    "size": 2817,
+    "sha256": "c4e06ff38576fc606d2467072eb9853d480a3ccf919f7db2697ad22206e0f72b",
+    "handling": "preserve"
+  },
+  {
+    "path": "docProps/core.xml",
+    "size": 762,
+    "sha256": "f6bf25051736f030daf5d51f29a2700924afba4f6f759ef45ee2bd6dbb3f76da",
+    "handling": "preserve"
+  },
+  {
+    "path": "docProps/app.xml",
+    "size": 1000,
+    "sha256": "01d74bb86df4fb15c0d600505d7939726d2d81e5d13272d9a3d4ab4023b53fd6",
+    "handling": "preserve"
+  },
+  {
+    "path": "customXml/_rels/item1.xml.rels",
+    "size": 296,
+    "sha256": "80482f86e196171d66001e0e74d1900408a3aaf2463e54005d251b5f2db9a0b0",
+    "handling": "preserve"
+  }
+]

@@ -1,0 +1,231 @@
+[
+  {
+    "id": "uc-01-ban-to-chuc",
+    "title": "Use case của Ban tổ chức",
+    "group": "Use case",
+    "cases": [],
+    "svg": "svg/uc-01-ban-to-chuc.svg",
+    "source": "plantuml/uc-01-ban-to-chuc.puml",
+    "width": "875px",
+    "height": "1281px"
+  },
+  {
+    "id": "uc-02-tram-checkin",
+    "title": "Use case của trạm check-in",
+    "group": "Use case",
+    "cases": [
+      "BTC-10"
+    ],
+    "svg": "svg/uc-02-tram-checkin.svg",
+    "source": "plantuml/uc-02-tram-checkin.puml",
+    "width": "953px",
+    "height": "509px"
+  },
+  {
+    "id": "sd-01-xac-thuc",
+    "title": "Đăng nhập và đăng xuất",
+    "group": "Trình tự",
+    "cases": [
+      "BTC-01",
+      "BTC-02"
+    ],
+    "svg": "svg/sd-01-xac-thuc.svg",
+    "source": "plantuml/sd-01-xac-thuc.puml",
+    "width": "796px",
+    "height": "785px"
+  },
+  {
+    "id": "sd-02-danh-sach",
+    "title": "Xem tổng quan và danh sách sự kiện",
+    "group": "Trình tự",
+    "cases": [
+      "BTC-03",
+      "BTC-04"
+    ],
+    "svg": "svg/sd-02-danh-sach.svg",
+    "source": "plantuml/sd-02-danh-sach.puml",
+    "width": "830px",
+    "height": "696px"
+  },
+  {
+    "id": "sd-03-tao-su-kien",
+    "title": "Tạo sự kiện và sinh sơ đồ ghế",
+    "group": "Trình tự",
+    "cases": [
+      "BTC-05"
+    ],
+    "svg": "svg/sd-03-tao-su-kien.svg",
+    "source": "plantuml/sd-03-tao-su-kien.puml",
+    "width": "921px",
+    "height": "898px"
+  },
+  {
+    "id": "sd-04-sua-trang-thai",
+    "title": "Sửa sự kiện hoặc đổi trạng thái",
+    "group": "Trình tự",
+    "cases": [
+      "BTC-06",
+      "BTC-08"
+    ],
+    "svg": "svg/sd-04-sua-trang-thai.svg",
+    "source": "plantuml/sd-04-sua-trang-thai.puml",
+    "width": "916px",
+    "height": "1024px"
+  },
+  {
+    "id": "sd-05-xoa-su-kien",
+    "title": "Xóa sự kiện",
+    "group": "Trình tự",
+    "cases": [
+      "BTC-07"
+    ],
+    "svg": "svg/sd-05-xoa-su-kien.svg",
+    "source": "plantuml/sd-05-xoa-su-kien.puml",
+    "width": "790px",
+    "height": "843px"
+  },
+  {
+    "id": "sd-06-danh-sach-dang-ky",
+    "title": "Xem và lọc danh sách đăng ký",
+    "group": "Trình tự",
+    "cases": [
+      "BTC-09"
+    ],
+    "svg": "svg/sd-06-danh-sach-dang-ky.svg",
+    "source": "plantuml/sd-06-danh-sach-dang-ky.puml",
+    "width": "982px",
+    "height": "740px"
+  },
+  {
+    "id": "sd-07-mo-tram",
+    "title": "Mở trạm và vận hành camera",
+    "group": "Trình tự",
+    "cases": [
+      "BTC-10"
+    ],
+    "svg": "svg/sd-07-mo-tram.svg",
+    "source": "plantuml/sd-07-mo-tram.puml",
+    "width": "923px",
+    "height": "1093px"
+  },
+  {
+    "id": "sd-08-checkin",
+    "title": "Xác thực vé và ghi nhận check-in",
+    "group": "Trình tự",
+    "cases": [
+      "BTC-10"
+    ],
+    "svg": "svg/sd-08-checkin.svg",
+    "source": "plantuml/sd-08-checkin.puml",
+    "width": "1154px",
+    "height": "1232px"
+  },
+  {
+    "id": "sd-09-khoan-chi",
+    "title": "Xem, thêm và xóa khoản chi",
+    "group": "Trình tự",
+    "cases": [
+      "BTC-11"
+    ],
+    "svg": "svg/sd-09-khoan-chi.svg",
+    "source": "plantuml/sd-09-khoan-chi.puml",
+    "width": "990px",
+    "height": "1135px"
+  },
+  {
+    "id": "sd-10-bao-cao",
+    "title": "Xem ba báo cáo của sự kiện",
+    "group": "Trình tự",
+    "cases": [
+      "BTC-12",
+      "BTC-13",
+      "BTC-14"
+    ],
+    "svg": "svg/sd-10-bao-cao.svg",
+    "source": "plantuml/sd-10-bao-cao.puml",
+    "width": "1188px",
+    "height": "993px"
+  },
+  {
+    "id": "sd-11-ho-so",
+    "title": "Xem, sửa hồ sơ và đổi mật khẩu",
+    "group": "Trình tự",
+    "cases": [
+      "BTC-15",
+      "BTC-16"
+    ],
+    "svg": "svg/sd-11-ho-so.svg",
+    "source": "plantuml/sd-11-ho-so.puml",
+    "width": "902px",
+    "height": "1079px"
+  },
+  {
+    "id": "cl-01-tram-checkin",
+    "title": "Lớp phân tích — trạm check-in",
+    "group": "Lớp phân tích",
+    "cases": [
+      "BTC-10"
+    ],
+    "svg": "svg/cl-01-tram-checkin.svg",
+    "source": "plantuml/cl-01-tram-checkin.puml",
+    "width": "803px",
+    "height": "1189px"
+  },
+  {
+    "id": "cl-02-su-kien-tai-khoan",
+    "title": "Lớp phân tích — sự kiện, đăng ký, tài khoản",
+    "group": "Lớp phân tích",
+    "cases": [
+      "BTC-01",
+      "BTC-02",
+      "BTC-03",
+      "BTC-04",
+      "BTC-05",
+      "BTC-06",
+      "BTC-07",
+      "BTC-08",
+      "BTC-09",
+      "BTC-15",
+      "BTC-16"
+    ],
+    "svg": "svg/cl-02-su-kien-tai-khoan.svg",
+    "source": "plantuml/cl-02-su-kien-tai-khoan.puml",
+    "width": "1288px",
+    "height": "1141px"
+  },
+  {
+    "id": "cl-03-kinh-phi-bao-cao",
+    "title": "Lớp phân tích — khoản chi và báo cáo",
+    "group": "Lớp phân tích",
+    "cases": [
+      "BTC-11",
+      "BTC-12",
+      "BTC-13",
+      "BTC-14"
+    ],
+    "svg": "svg/cl-03-kinh-phi-bao-cao.svg",
+    "source": "plantuml/cl-03-kinh-phi-bao-cao.puml",
+    "width": "771px",
+    "height": "953px"
+  },
+  {
+    "id": "erd-01-logic",
+    "title": "ERD mức logic — QLSK",
+    "group": "Thực thể liên kết",
+    "cases": [],
+    "svg": "svg/erd-01-logic.svg",
+    "source": "plantuml/erd-01-logic.puml",
+    "width": "993px",
+    "height": "1373px"
+  },
+  {
+    "id": "erd-02-vat-ly",
+    "title": "ERD mức vật lý — MySQL hiện tại",
+    "group": "Thực thể liên kết",
+    "cases": [],
+    "svg": "svg/erd-02-vat-ly.svg",
+    "source": "plantuml/erd-02-vat-ly.puml",
+    "width": "1202px",
+    "height": "1655px"
+  }
+]

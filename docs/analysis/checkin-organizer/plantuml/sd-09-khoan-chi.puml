@@ -1,0 +1,61 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Xem, thêm và xóa khoản chi
+actor "Ban tổ chức" as A
+boundary "GD_BaoCao" as B
+control "DK_KinhPhi" as C
+control "DK_BaoCao" as D
+entity "SuKien / TaiKhoan" as E
+entity "KhoanChi" as X
+A -> B : mở chi tiết chi tiêu của sự kiện
+B -> D : layBaoCaoTaiChinh(eventId)
+D -> C : layKhoanChi(eventId)
+C -> X : tìm khoản chi theo sự kiện
+X --> C : danh sách
+C --> D : danh sách chi tiêu
+D --> B : báo cáo tài chính có danh sách khoản chi
+B --> A : hiển thị
+alt thêm khoản chi
+  A -> B : nhập tiêu đề, số tiền, ngày chi, ghi chú
+  B -> C : themKhoanChi(actorId, duLieu)
+  alt thiếu dữ liệu / số tiền <= 0
+    C --> B : từ chối dữ liệu
+  else dữ liệu hợp lệ
+    C -> E : tìm sự kiện và người tạo
+    alt không tìm thấy
+      C --> B : trả lỗi
+    else tồn tại
+      C -> X : lưu khoản chi
+      C --> B : khoản chi mới
+    end
+  end
+else xóa khoản chi
+  A -> B : chọn xóa và xác nhận
+  B -> C : xoaKhoanChi(expenseId)
+  C -> X : xóa theo ID
+  C --> B : kết quả xóa
+end
+opt thao tác thành công
+  B -> B : tải lại báo cáo của sự kiện
+end
+B --> A : hiển thị kết quả
+note over C,X
+HIỆN TRẠNG: API chưa kiểm tra quyền sở hữu ở xem/thêm/xóa.
+Chưa có sửa khoản chi hoặc ghi nhận khoản thu.
+UI lấy danh sách chi qua báo cáo tài chính;
+API GET danh sách khoản chi riêng cũng tồn tại.
+end note
+@enduml

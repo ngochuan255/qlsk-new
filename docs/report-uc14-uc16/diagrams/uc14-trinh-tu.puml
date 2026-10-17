@@ -1,0 +1,75 @@
+@startuml
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor black
+skinparam ArrowThickness 1
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam classAttributeFontStyle plain
+skinparam roundcorner 0
+skinparam sequence {
+  ArrowColor black
+  ArrowFontSize 17
+  LifeLineBorderColor black
+  LifeLineBackgroundColor #7CCEEE
+  ParticipantBorderColor black
+  ParticipantBackgroundColor #7CCEEE
+  ParticipantFontColor black
+  ActorBorderColor black
+  ActorBackgroundColor #7CCEEE
+  ActorFontColor black
+  ActivationBorderColor black
+  ActivationBackgroundColor #7CCEEE
+  BoxPadding 10
+  ParticipantPadding 18
+  MessageAlign center
+}
+skinparam class {
+  BackgroundColor #7CCEEE
+  HeaderBackgroundColor #7CCEEE
+  BorderColor black
+  FontColor black
+  AttributeFontColor black
+  FontSize 18
+  AttributeFontSize 17
+}
+
+
+hide footbox
+autonumber
+actor "Người tham gia" as A #7CCEEE
+boundary "Sự kiện đã đăng ký UI" as B #7CCEEE
+control "Xem sự kiện đã đăng ký\nController" as C #7CCEEE
+entity "Đăng ký" as R #7CCEEE
+entity "Check-in" as I #7CCEEE
+A -> B : Chọn sự kiện đã đăng ký
+activate A
+activate B
+B -> C : Lấy vé của người đăng nhập
+activate C
+C -> R : Lấy danh sách theo userId
+activate R
+R --> C : Đăng ký, sự kiện và ghế
+deactivate R
+C -> C : Đồng bộ vé sự kiện đã kết thúc
+loop Mỗi vé còn hiển thị
+  C -> I : Tra trạng thái và giờ check-in
+  activate I
+  I --> C : Đã / chưa check-in
+  deactivate I
+  C -> C : Tạo ảnh QR nếu đăng ký xác nhận
+end
+C --> B : Danh sách vé kèm ảnh QR
+deactivate C
+B -> B : Hiển thị danh sách sự kiện
+A -> B : Chọn xem mã QR của vé
+B -> B : Lấy vé từ danh sách đã tải
+B --> A : Hiển thị vé và mã QR
+deactivate B
+deactivate A
+
+@enduml

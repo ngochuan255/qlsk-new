@@ -1,0 +1,93 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Lớp phân tích — trạm check-in
+top to bottom direction
+class GD_TramCheckIn <<boundary>> {
+  suKienDangChon
+  dangXuLy
+  +chonSuKien()
+  +batCamera()
+  +dungCamera()
+  +nhapToken()
+  +hienThiKetQua()
+}
+class CameraQR <<boundary>> {
+  +moCamera()
+  +giaiMaQR()
+  +dung()
+}
+class DK_SuKien <<control>> {
+  +laySuKienCuaToi(actorId)
+}
+class DK_CheckIn <<control>> {
+  +checkIn(actorId, eventId, token)
+  +xacThucVe()
+  +ghiNhanThamDu()
+}
+class TaiKhoan <<entity>> {
+  id
+  hoTen
+  email
+  vaiTro
+}
+class SuKien <<entity>> {
+  id
+  ten
+  trangThai
+  batDau
+  ketThuc
+}
+class DangKy <<entity>> {
+  id
+  maDangKy
+  qrCodeToken
+  trangThai: CONFIRMED / CANCELLED
+}
+class Ghe <<entity>> {
+  maGhe
+  hang
+  cot
+}
+class LuotCheckIn <<entity>> {
+  id
+  thoiGian
+  ghiChu
+}
+GD_TramCheckIn ..> CameraQR : nhận token
+GD_TramCheckIn ..> DK_SuKien
+GD_TramCheckIn ..> DK_CheckIn
+DK_SuKien ..> SuKien
+DK_CheckIn ..> TaiKhoan
+DK_CheckIn ..> SuKien
+DK_CheckIn ..> DangKy
+DK_CheckIn ..> LuotCheckIn
+TaiKhoan "1" -- "0..*" SuKien : tổ chức
+TaiKhoan "1" -- "0..*" DangKy : sở hữu vé
+SuKien "1" -- "0..*" DangKy : nhận đăng ký
+SuKien "1" -- "0..*" Ghe : có
+DangKy "0..1" -- "0..1" Ghe : được gán
+DangKy "1" -- "0..1" LuotCheckIn : được điểm danh
+SuKien "1" -- "0..*" LuotCheckIn : ghi nhận tại
+TaiKhoan "1" -- "0..*" LuotCheckIn : thực hiện quét
+note bottom of LuotCheckIn
+{unique đăng ký; event của lượt check-in = event của đăng ký}
+Check-in là thực thể riêng, không là một trạng thái DangKy.
+end note
+note bottom of GD_TramCheckIn
+Mô hình phân tích BCE; phương thức thể hiện trách nhiệm,
+không phải bản sao chữ ký Java hay bảng cơ sở dữ liệu.
+end note
+@enduml

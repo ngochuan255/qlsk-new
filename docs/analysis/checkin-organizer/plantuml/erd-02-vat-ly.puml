@@ -1,0 +1,153 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title ERD mức vật lý — MySQL hiện tại
+top to bottom direction
+hide circle
+skinparam linetype polyline
+skinparam nodesep 65
+skinparam ranksep 65
+entity "roles" as roles #E8F0FB {
+  * id : BIGINT <<PK,AI>>
+  --
+  * name : VARCHAR(50) <<UQ>>
+}
+entity "users" as users #E8F0FB {
+  * id : BIGINT <<PK,AI>>
+  --
+  * username : VARCHAR(50) <<UQ>>
+  * password : VARCHAR(255)
+  * full_name : VARCHAR(100)
+  * email : VARCHAR(100) <<UQ>>
+  phone : VARCHAR(20)
+  * role_id : BIGINT <<FK>>
+  is_active : TINYINT(1)
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+entity "categories" as categories #E8F0FB {
+  * id : BIGINT <<PK,AI>>
+  --
+  * name : VARCHAR(100) <<UQ>>
+  description : TEXT
+  created_at : TIMESTAMP
+}
+entity "events" as events #E8F0FB {
+  * id : BIGINT <<PK,AI>>
+  --
+  * title : VARCHAR(255)
+  description : LONGTEXT
+  * category_id : BIGINT <<FK>>
+  * organizer_id : BIGINT <<FK>>
+  * start_time : DATETIME
+  * end_time : DATETIME
+  * location : VARCHAR(255)
+  * max_attendees : INT
+  estimated_budget : DECIMAL(15,2)
+  * status : ENUM [E]
+  banner_url : VARCHAR(500)
+  has_seat_map : TINYINT(1)
+  seat_rows : INT
+  seat_cols : INT
+  approved_by : BIGINT <<FK>>
+  approved_at : DATETIME
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+  has_registration_history : BIT(1)
+}
+entity "seats" as seats #E8F0FB {
+  * id : BIGINT <<PK,AI>>
+  --
+  * event_id : BIGINT <<FK>>
+  * seat_code : VARCHAR(20)
+  * seat_row : INT
+  * seat_col : INT
+  seat_type : VARCHAR(20)
+  is_booked : TINYINT(1)
+  created_at : TIMESTAMP
+  --
+  UQ uk_event_seat (event_id, seat_code)
+}
+entity "registrations" as registrations #E8F0FB {
+  * id : BIGINT <<PK,AI>>
+  --
+  * registration_code : VARCHAR(50) <<UQ>>
+  * event_id : BIGINT <<FK>>
+  * user_id : BIGINT <<FK>>
+  seat_id : BIGINT <<FK>>
+  * qr_code_token : VARCHAR(255) <<UQ>>
+  * status : ENUM [R]
+  registered_at : TIMESTAMP
+  cancelled_at : DATETIME
+}
+entity "check_ins" as check_ins #E8F0FB {
+  * id : BIGINT <<PK,AI>>
+  --
+  * registration_id : BIGINT <<FK,UQ>>
+  * event_id : BIGINT <<FK>>
+  check_in_time : TIMESTAMP
+  * check_in_by : BIGINT <<FK>>
+  note : VARCHAR(255)
+}
+entity "expenses" as expenses #E8F0FB {
+  * id : BIGINT <<PK,AI>>
+  --
+  * event_id : BIGINT <<FK>>
+  * title : VARCHAR(200)
+  description : TEXT
+  * amount : DECIMAL(15,2)
+  * expense_date : DATE
+  note : VARCHAR(255)
+  * created_by : BIGINT <<FK>>
+  created_at : TIMESTAMP
+}
+entity "feedbacks" as feedbacks #E8F0FB {
+  * id : BIGINT <<PK,AI>>
+  --
+  * event_id : BIGINT <<FK>>
+  * user_id : BIGINT <<FK>>
+  * rating : INT
+  comment : TEXT
+  created_at : TIMESTAMP
+  --
+  UQ uk_event_user_feedback (event_id, user_id)
+}
+events ||--o{ check_ins : "event_id"
+registrations ||--o| check_ins : "registration_id"
+users ||--o{ check_ins : "check_in_by"
+users |o--o{ events : "approved_by"
+categories ||--o{ events : "category_id"
+users ||--o{ events : "organizer_id"
+users ||--o{ expenses : "created_by"
+events ||--o{ expenses : "event_id"
+events ||--o{ feedbacks : "event_id"
+users ||--o{ feedbacks : "user_id"
+events ||--o{ registrations : "event_id"
+seats |o--o{ registrations : "seat_id"
+users ||--o{ registrations : "user_id"
+events ||--o{ seats : "event_id"
+roles ||--o{ users : "role_id"
+legend bottom
+  MỨC VẬT LÝ — qlsk_db, MySQL 8.0.46; snapshot 17/10/2026.
+  9 bảng InnoDB; collation utf8mb4_0900_ai_ci. Nguồn: information_schema chỉ đọc.
+  PK: primary key; FK: foreign key; UQ: unique; AI: auto_increment; *: NOT NULL.
+  Không có dấu * = cho phép NULL. Tên cạnh là cột FK ở bảng con.
+  [E] ENUM('DRAFT','APPROVED','OPEN_FOR_REGISTRATION','FULL',
+           'ONGOING','COMPLETED','CANCELLED'). [R] ENUM('CONFIRMED','CANCELLED').
+  CHECK feedbacks.rating: 1 <= rating <= 5.
+  registrations.seat_id KHÔNG UNIQUE: mỗi ghế có thể được nhiều đăng ký tham chiếu ở CSDL.
+  DEFAULT, chỉ mục và ON DELETE/UPDATE chi tiết: xem ERD.md / schema-snapshot.json.
+endlegend
+@enduml

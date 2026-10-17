@@ -1,0 +1,57 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Mở trạm và vận hành camera
+actor "Ban tổ chức" as A
+boundary "GD_TramCheckIn" as B
+control "DK_SuKien" as C
+entity "SuKien" as E
+boundary "Camera / Html5Qrcode" as Cam
+A -> B : mở trạm
+B -> C : laySuKienCuaToi(actorId)
+C -> E : lấy sự kiện của BTC
+E --> C : danh sách
+C --> B : danh sách
+B -> B : tự chọn phần tử đầu nếu có
+B --> A : cho phép chọn lại sự kiện
+alt danh sách rỗng
+  B --> A : chưa có sự kiện để check-in
+else có sự kiện
+  A -> B : chọn sự kiện
+  alt quét QR
+    A -> B : bật camera
+    B -> Cam : yêu cầu mở camera sau
+    alt không có camera / bị từ chối quyền
+      Cam --> B : lỗi mở camera
+      B --> A : thông báo; có thể nhập token thủ công
+    else camera hoạt động
+      Cam --> B : callback token đã giải mã
+      ref over B : SD-08: xử lý token
+      opt dừng camera
+        A -> B : dừng
+        B -> Cam : stop()
+      end
+    end
+  else nhập thủ công
+    A -> B : nhập token QR
+    ref over B : SD-08: xử lý token
+  end
+end
+note over B,C
+UI hiện tải mọi trạng thái, chưa lọc sự kiện được check-in.
+Chưa chọn sự kiện thì processCheckInToken từ chối gửi mã;
+startScanner hiện vẫn cho bật camera trước khi chọn.
+end note
+@enduml

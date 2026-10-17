@@ -1,0 +1,55 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Sửa sự kiện hoặc đổi trạng thái
+actor "Ban tổ chức" as A
+boundary "GD_SuKien" as B
+control "DK_SuKien" as C
+entity "SuKien" as E
+entity "DangKy" as R
+A -> B : sửa thông tin / chọn trạng thái mới
+B -> C : capNhat(actorId, eventId, duLieu)
+C -> E : lấy và khóa sự kiện
+C -> C : kiểm tra chủ sở hữu (hoặc Admin)
+C -> R : kiểm tra có bất kỳ đăng ký nào
+R --> C : có / không
+C -> E : kiểm tra thời gian, trạng thái, cờ lịch sử
+alt không sở hữu / đã bắt đầu / ONGOING / COMPLETED / có lịch sử
+  C --> B : từ chối cập nhật
+else được phép thay đổi
+  alt PUT sửa thông tin
+    C -> C : cấm gửi maxAttendees; start > now; end > start
+    alt dữ liệu không hợp lệ
+      C --> B : trả lỗi, không lưu
+    else dữ liệu hợp lệ
+      C -> E : cập nhật các trường được cung cấp
+      opt bật sơ đồ, chưa có ghế, hàng/cột > 0
+        C -> C : sinh ghế và đồng bộ sức chứa
+      end
+      C -> E : lưu thay đổi
+      C --> B : sự kiện mới
+    end
+  else PATCH chỉ đổi trạng thái
+    C -> E : gán trạng thái enum và lưu
+    C --> B : sự kiện mới
+  end
+end
+B --> A : hiển thị kết quả
+note over B,E
+UI hiện đổi trạng thái trong form PUT;
+PATCH cũng tồn tại ở API. Chưa có ma trận chuyển trạng thái.
+Không sửa trực tiếp sức chứa; nhánh sinh ghế vẫn có thể đồng bộ lại nó.
+end note
+@enduml

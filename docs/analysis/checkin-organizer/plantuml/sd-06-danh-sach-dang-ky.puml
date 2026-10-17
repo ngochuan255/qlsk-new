@@ -1,0 +1,43 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Xem và lọc danh sách đăng ký
+actor "Ban tổ chức" as A
+boundary "GD_DangKy" as B
+control "DK_DangKy" as C
+entity "SuKien" as E
+entity "DangKy" as R
+entity "LuotCheckIn" as I
+A -> B : chọn danh sách người đăng ký của sự kiện
+B -> C : layDangKy(actorId, eventId)
+C -> E : tìm và kiểm tra người tổ chức
+alt không phải sự kiện của BTC
+  C --> B : từ chối truy cập
+else đúng chủ sở hữu
+  C -> R : lấy tất cả đăng ký, kể cả đã hủy
+  R --> C : đăng ký + người tham gia + ghế
+  loop mỗi đăng ký
+    C -> I : tra trạng thái / thời điểm check-in
+    I --> C : có / chưa có lượt check-in
+  end
+  C --> B : danh sách vé và trạng thái
+  B --> A : bảng + thống kê
+  opt lọc đã/chưa check-in / tìm người tham gia
+    A -> B : chọn bộ lọc / từ khóa
+    B -> B : lọc dữ liệu tại trình duyệt
+    B --> A : danh sách sau lọc
+  end
+end
+@enduml

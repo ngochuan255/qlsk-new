@@ -1,0 +1,83 @@
+@startuml
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 200
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor black
+skinparam ArrowThickness 1
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam classAttributeFontStyle plain
+skinparam roundcorner 0
+skinparam sequence {
+  ArrowColor black
+  ArrowFontSize 17
+  LifeLineBorderColor black
+  LifeLineBackgroundColor #7CCEEE
+  ParticipantBorderColor black
+  ParticipantBackgroundColor #7CCEEE
+  ParticipantFontColor black
+  ActorBorderColor black
+  ActorBackgroundColor #7CCEEE
+  ActorFontColor black
+  ActivationBorderColor black
+  ActivationBackgroundColor #7CCEEE
+  BoxPadding 10
+  ParticipantPadding 18
+  MessageAlign center
+}
+skinparam class {
+  BackgroundColor #7CCEEE
+  HeaderBackgroundColor #7CCEEE
+  BorderColor black
+  FontColor black
+  AttributeFontColor black
+  FontSize 18
+  AttributeFontSize 17
+}
+
+
+hide footbox
+autonumber
+actor "Ban tổ chức" as A #7CCEEE
+boundary "Check-in UI" as B #7CCEEE
+control "Check-in Controller" as C #7CCEEE
+entity "Sự kiện" as E #7CCEEE
+entity "Đăng ký" as R #7CCEEE
+entity "Check-in" as I #7CCEEE
+A -> B : Mở trạm check-in
+activate A
+activate B
+B -> C : Lấy sự kiện của tôi
+activate C
+C -> E : Lấy theo người tổ chức
+activate E
+E --> C : Danh sách sự kiện
+deactivate E
+C --> B : Trả danh sách sự kiện
+deactivate C
+A -> B : Chọn sự kiện và quét QR
+B -> C : Gửi eventId và token QR
+activate C
+C -> R : Tìm đăng ký theo token
+activate R
+R --> C : Đăng ký và thông tin vé
+deactivate R
+C -> C : Kiểm tra đúng sự kiện, chưa hủy
+C -> I : Kiểm tra đã check-in
+activate I
+I --> C : Chưa có lượt check-in
+deactivate I
+C -> I : Lưu đăng ký, sự kiện, người quét, giờ
+activate I
+I --> C : Lượt check-in vừa tạo
+deactivate I
+C --> B : Thành công và thông tin người tham dự
+deactivate C
+B --> A : Hiển thị kết quả check-in
+deactivate B
+deactivate A
+
+@enduml

@@ -1,0 +1,170 @@
+{
+  "input": "C:\\Users\\Lenovo\\Downloads\\B\u00e1o C\u00e1o \u0110\u1ed3 \u00c1n Chuy\u00ean Ng\u00e0nh (2).docx",
+  "fonts_by_char_count": {
+    "Times New Roman": 324
+  },
+  "direct_run_formatting_runs": 868,
+  "direct_paragraph_formatting_paragraphs": 667,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 1,
+      "text": " \u0110\u1ea0I H\u1eccC C\u00d4NG NGHI\u1ec6P H\u00c0 N\u1ed8I \nTR\u01af\u1edcNG C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN V\u00c0 TRUY\u1ec0N TH\u00d4NG",
+      "style": "Normal"
+    },
+    {
+      "para_index": 4,
+      "text": "B\u00c1O C\u00c1O B\u00c0I T\u1eacP L\u1edaN H\u1eccC PH\u1ea6N",
+      "style": "Normal"
+    },
+    {
+      "para_index": 5,
+      "text": "\u0110\u1ed2 \u00c1N CHUY\u00caN NG\u00c0NH",
+      "style": "Normal"
+    },
+    {
+      "para_index": 6,
+      "text": "\u0110\u1ec0 T\u00c0I: X\u00c2Y D\u1ef0NG H\u1ec6 TH\u1ed0NG QU\u1ea2N L\u00dd T\u1ed4 \nCH\u1ee8C S\u1ef0 KI\u1ec6N V\u00c0 KI\u1ec2M SO\u00c1T THAM D\u1ef0",
+      "style": "Normal"
+    },
+    {
+      "para_index": 23,
+      "text": "L\u1edcI C\u1ea2M \u01a0N",
+      "style": "Normal"
+    },
+    {
+      "para_index": 38,
+      "text": "DANH M\u1ee4C H\u00ccNH \u1ea2NH",
+      "style": "table of figures"
+    },
+    {
+      "para_index": 71,
+      "text": "Giai \u0111o\u1ea1n 1: Chu\u1ea9n b\u1ecb v\u00e0 m\u1edf \u0111\u0103ng k\u00fd",
+      "style": "Normal"
+    },
+    {
+      "para_index": 73,
+      "text": "Giai \u0111o\u1ea1n 2: \u0110\u0103ng k\u00ed tham gia s\u1ef1 ki\u1ec7n",
+      "style": "Normal"
+    },
+    {
+      "para_index": 75,
+      "text": "Giai \u0111o\u1ea1n 3: Qu\u1ea3n l\u00fd Check-in t\u1ea1i s\u1ef1 ki\u1ec7n",
+      "style": "Normal"
+    },
+    {
+      "para_index": 77,
+      "text": "Giai \u0111o\u1ea1n 4: Thu th\u1eadp \u0111\u00e1nh gi\u00e1 c\u1ee7a ng\u01b0\u1eddi tham gia",
+      "style": "Normal"
+    },
+    {
+      "para_index": 197,
+      "text": "3.4.1. Use case th\u00eam t\u00e0i kho\u1ea3n (Nguy\u1ec5n V\u0103n Anh)",
+      "style": "Normal"
+    },
+    {
+      "para_index": 203,
+      "text": "3.4.2. Use case t\u00ecm ki\u1ebfm s\u1ef1 ki\u1ec7n (Nguy\u1ec5n V\u0103n Anh)",
+      "style": "Normal"
+    },
+    {
+      "para_index": 204,
+      "text": "a. Bi\u1ec3u \u0111\u1ed3 tr\u00ecnh t\u1ef1",
+      "style": "Normal"
+    },
+    {
+      "para_index": 207,
+      "text": "b. Bi\u1ec3u \u0111\u1ed3 l\u1edbp",
+      "style": "Normal"
+    },
+    {
+      "para_index": 359,
+      "text": "Nh\u00f3m d\u1eef li\u1ec7u",
+      "style": "Normal"
+    },
+    {
+      "para_index": 360,
+      "text": "Th\u00f4ng tin c\u1ea7n l\u01b0u",
+      "style": "Normal"
+    },
+    {
+      "para_index": 361,
+      "text": "Y\u00eau c\u1ea7u ch\u00ednh",
+      "style": "Normal"
+    },
+    {
+      "para_index": 377,
+      "text": "Th\u00e0nh ph\u1ea7n",
+      "style": "Normal"
+    },
+    {
+      "para_index": 378,
+      "text": "Tr\u00e1ch nhi\u1ec7m ch\u00ednh",
+      "style": "Normal"
+    },
+    {
+      "para_index": 389,
+      "text": "Tr\u01b0\u1eddng",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 1,
+        "text": " \u0110\u1ea0I H\u1eccC C\u00d4NG NGHI\u1ec6P H\u00c0 N\u1ed8I \nTR\u01af\u1edcNG C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN V\u00c0 TRUY\u1ec0N TH\u00d4NG",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "text": "\u0110\u1ed2 \u00c1N CHUY\u00caN NG\u00c0NH",
+        "style": "Normal"
+      },
+      {
+        "para_index": 6,
+        "text": "\u0110\u1ec0 T\u00c0I: X\u00c2Y D\u1ef0NG H\u1ec6 TH\u1ed0NG QU\u1ea2N L\u00dd T\u1ed4 \nCH\u1ee8C S\u1ef0 KI\u1ec6N V\u00c0 KI\u1ec2M SO\u00c1T THAM D\u1ef0",
+        "style": "Normal"
+      },
+      {
+        "para_index": 24,
+        "text": "Tr\u01b0\u1edbc h\u1ebft, ch\u00fang em xin b\u00e0y t\u1ecf l\u00f2ng bi\u1ebft \u01a1n s\u00e2u s\u1eafc \u0111\u1ebfn gi\u1ea3ng vi\u00ean Giang Th\u00e0nh Trung, ng\u01b0\u1eddi \u0111\u00e3 t\u1eadn t\u00ecnh h\u01b0\u1edbng d\u1eabn, gi\u1ea3i ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 25,
+        "text": "Trong qu\u00e1 tr\u00ecnh th\u1ef1c hi\u1ec7n \u0111\u1ec1 t\u00e0i \u201cX\u00e2y d\u1ef1ng h\u1ec7 th\u1ed1ng qu\u1ea3n l\u00fd t\u1ed5 ch\u1ee9c s\u1ef1 ki\u1ec7n v\u00e0 ki\u1ec3m so\u00e1t tham d\u1ef1\u201d, ch\u00fang em \u0111\u00e3 nh\u1eadn \u0111\u01b0\u1ee3c",
+        "style": "Normal"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 1,
+        "run_text": " ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 1,
+        "run_text": "\u0110\u1ea0I",
+        "style": "Normal"
+      },
+      {
+        "para_index": 1,
+        "run_text": " ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 1,
+        "run_text": "H\u1eccC",
+        "style": "Normal"
+      },
+      {
+        "para_index": 1,
+        "run_text": " ",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

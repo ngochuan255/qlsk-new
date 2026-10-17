@@ -1,0 +1,48 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Use case của trạm check-in
+left to right direction
+actor "Ban tổ chức\n(người vận hành)" as BTC
+actor "Người tham gia\n(xuất trình vé)" as Guest
+rectangle "QLSK — trạm check-in" {
+  usecase "CI-01 Mở trạm / chọn sự kiện" as Select
+  usecase "BTC-10 / CI-02\nGhi nhận check-in" as CI
+  usecase "Check-in bằng camera QR" as QR
+  usecase "Check-in bằng token thủ công" as Manual
+  usecase "Xác thực vé\nđúng sự kiện, chưa hủy, chưa check-in" as Verify
+  usecase "Lưu lượt check-in" as Save
+  usecase "Trả kết quả" as Result
+}
+BTC -- Select
+BTC -- QR
+BTC -- Manual
+Guest -- QR
+QR -|> CI
+Manual -|> CI
+CI ..> Verify : <<include>>
+CI ..> Save : <<include>>
+CI ..> Result : <<include>>
+note bottom of CI
+Hai phương thức dùng chung một luồng xử lý.
+Nếu xác thực thất bại, kết thúc trước bước lưu.
+Chọn sự kiện là tiền điều kiện khi gửi mã.
+end note
+note bottom of Manual
+Nhập qrCodeToken; không tra theo registrationCode.
+Camera là thiết bị của giao diện, không là actor nghiệp vụ.
+Trạm check-in là một boundary của QLSK.
+end note
+@enduml

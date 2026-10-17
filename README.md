@@ -139,6 +139,8 @@ d:\QLSK\
 Trong thư mục dự án `d:\QLSK`, mở terminal và chạy:
 ```bash
 mvn spring-boot:run
+cd D:\QLSK
+java -jar target\qlsk-system-1.0.0.jar
 ```
 
 ### Bước 3: Truy Cập Ứng Dụng Trên Trình Duyệt

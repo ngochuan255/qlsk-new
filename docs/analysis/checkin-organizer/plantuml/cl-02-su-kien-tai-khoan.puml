@@ -1,0 +1,118 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Lớp phân tích — sự kiện, đăng ký, tài khoản
+top to bottom direction
+class GD_DangNhap <<boundary>>
+class GD_SuKien <<boundary>>
+class GD_DangKy <<boundary>>
+class GD_HoSo <<boundary>>
+class DK_XacThuc <<control>> {
+  +dangNhap()
+}
+class DK_SuKien <<control>> {
+  +laySuKienCuaToi()
+  +layDanhMuc()
+  +taoSuKien()
+  +capNhat()
+  +xoaSuKien()
+  +kiemTraQuyenVaDieuKienSua()
+}
+class DK_DangKy <<control>> {
+  +layDangKy(actorId, eventId)
+}
+class DK_TaiKhoan <<control>> {
+  +layHoSo()
+  +capNhatHoSo()
+  +doiMatKhau()
+}
+class TaiKhoan <<entity>> {
+  id
+  tenDangNhap
+  matKhauBam
+  hoTen
+  email
+  dienThoai
+  hoatDong
+}
+class VaiTro <<entity>> {
+  ten: ADMIN / ORGANIZER / ATTENDEE
+}
+class DanhMuc <<entity>> {
+  id
+  ten
+}
+class SuKien <<entity>> {
+  id
+  ten
+  moTa
+  batDau
+  ketThuc
+  diaDiem
+  sucChua
+  duToan
+  trangThai
+  coLichSuDangKy
+  coSoDoGhe
+  soHang / soCot
+}
+class Ghe <<entity>> {
+  maGhe
+  loaiGhe
+  daDat
+}
+class DangKy <<entity>> {
+  maDangKy
+  qrCodeToken
+  trangThai
+  thoiGianDangKy
+  thoiGianHuy
+}
+class LuotCheckIn <<entity>> {
+  thoiGian
+}
+GD_DangNhap ..> DK_XacThuc
+GD_SuKien ..> DK_SuKien
+GD_DangKy ..> DK_DangKy
+GD_HoSo ..> DK_TaiKhoan
+DK_XacThuc ..> TaiKhoan
+DK_TaiKhoan ..> TaiKhoan
+DK_SuKien ..> TaiKhoan
+DK_SuKien ..> DanhMuc
+DK_SuKien ..> SuKien
+DK_SuKien ..> Ghe
+DK_SuKien ..> DangKy
+DK_DangKy ..> SuKien
+DK_DangKy ..> DangKy
+DK_DangKy ..> LuotCheckIn
+VaiTro "1" -- "0..*" TaiKhoan : phân quyền
+TaiKhoan "1" -- "0..*" SuKien : tổ chức
+TaiKhoan "0..1" -- "0..*" SuKien : duyệt (Admin)
+DanhMuc "1" -- "0..*" SuKien : phân loại
+SuKien "1" -- "0..*" Ghe : bố trí
+SuKien "1" -- "0..*" DangKy : tiếp nhận
+TaiKhoan "1" -- "0..*" DangKy : đăng ký
+DangKy "0..1" -- "0..1" Ghe : được gán
+DangKy "1" -- "0..1" LuotCheckIn : có
+note bottom of SuKien
+Sửa/xóa/đổi trạng thái: phải có quyền quản lý;
+chưa bắt đầu, không ONGOING/COMPLETED,
+không có lịch sử đăng ký kể cả đã hủy.
+end note
+note bottom of GD_DangNhap
+Đăng xuất là thao tác cục bộ của giao diện;
+không gán trách nhiệm thu hồi JWT cho DK_XacThuc.
+end note
+@enduml

@@ -1,0 +1,131 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title ERD mức logic — QLSK
+top to bottom direction
+hide circle
+skinparam linetype polyline
+skinparam nodesep 65
+skinparam ranksep 65
+entity "VAI TRÒ" as roles #DBEAFE {
+  * Mã vai trò <<PK>>
+  --
+  * Tên vai trò <<AK>>
+}
+entity "TÀI KHOẢN" as users #DBEAFE {
+  * Mã tài khoản <<PK>>
+  --
+  * Tên đăng nhập <<AK>>
+  * Email <<AK>>
+  * Mật khẩu băm
+  * Họ tên
+  Số điện thoại
+  Hoạt động
+  Ngày tạo / cập nhật
+}
+entity "DANH MỤC" as categories #DBEAFE {
+  * Mã danh mục <<PK>>
+  --
+  * Tên danh mục <<AK>>
+  Mô tả
+  Ngày tạo
+}
+entity "SỰ KIỆN" as events #FEF3C7 {
+  * Mã sự kiện <<PK>>
+  --
+  * Tên sự kiện
+  Mô tả
+  * Thời gian bắt đầu / kết thúc
+  * Địa điểm
+  * Sức chứa
+  * Trạng thái sự kiện
+  Dự toán
+  Ảnh bìa
+  Có sơ đồ ghế / số hàng / số cột
+  Có lịch sử đăng ký
+  Thời điểm duyệt
+  Ngày tạo / cập nhật
+}
+entity "GHẾ" as seats #DCFCE7 {
+  * Mã định danh ghế <<PK>>
+  --
+  * Mã ghế trong sự kiện
+  * Hàng / cột
+  Loại ghế
+  Đã đặt
+  Ngày tạo
+  --
+  AK: (Sự kiện, mã ghế)
+}
+entity "ĐĂNG KÝ" as registrations #DCFCE7 {
+  * Mã định danh đăng ký <<PK>>
+  --
+  * Mã đăng ký <<AK>>
+  * Token QR <<AK>>
+  * Trạng thái: xác nhận / đã hủy
+  Thời điểm đăng ký
+  Thời điểm hủy
+}
+entity "LƯỢT CHECK-IN" as check_ins #DCFCE7 {
+  * Mã lượt check-in <<PK>>
+  --
+  Thời điểm check-in
+  Ghi chú
+  --
+  AK: Đăng ký
+}
+entity "KHOẢN CHI" as expenses #FCE7F3 {
+  * Mã khoản chi <<PK>>
+  --
+  * Tiêu đề
+  Mô tả
+  * Số tiền
+  * Ngày chi
+  Ghi chú
+  Ngày tạo
+}
+entity "ĐÁNH GIÁ" as feedbacks #FCE7F3 {
+  * Mã đánh giá <<PK>>
+  --
+  * Số sao
+  Bình luận
+  Ngày tạo
+  --
+  AK: (Sự kiện, người đánh giá)
+}
+roles ||--o{ users : "phân quyền"
+categories ||--o{ events : "phân loại"
+users ||--o{ events : "tổ chức"
+users |o--o{ events : "duyệt (Admin)"
+events ||--o{ seats : "bố trí"
+events ||--o{ registrations : "nhận đăng ký"
+users ||--o{ registrations : "đăng ký"
+seats |o--o| registrations : "gán ghế [L1]"
+registrations ||--o| check_ins : "được điểm danh"
+events ||--o{ check_ins : "ghi nhận tại"
+users ||--o{ check_ins : "thực hiện quét"
+events ||--o{ expenses : "phát sinh"
+users ||--o{ expenses : "lập khoản chi"
+events ||--o{ feedbacks : "nhận đánh giá"
+users ||--o{ feedbacks : "viết đánh giá"
+legend bottom
+  MỨC LOGIC — 9 thực thể, 15 liên kết; theo mô hình entity/nghiệp vụ.
+  PK: khóa định danh; AK: khóa duy nhất; *: thuộc tính bắt buộc theo mô hình.
+  || = 1; |o = 0..1; o{ = 0..n. FK được biểu diễn bằng liên kết.
+  [L1] Ghế–đăng ký 0..1 ở cả hai đầu theo @OneToOne hiện tại.
+  CSDL thực tế chưa có UNIQUE(seat_id); xem bản vật lý.
+  Các vai trò tổ chức/duyệt/quét/lập là những liên kết riêng của cùng TÀI KHOẢN.
+endlegend
+@enduml

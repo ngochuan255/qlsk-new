@@ -1,0 +1,63 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Xác thực vé và ghi nhận check-in
+actor "Ban tổ chức" as A
+boundary "GD_TramCheckIn" as B
+control "DK_CheckIn" as C
+entity "TaiKhoan / SuKien" as E
+entity "DangKy" as R
+entity "LuotCheckIn" as I
+A -> B : quét QR hoặc nhập qrCodeToken
+alt chưa chọn sự kiện / token thủ công trống / đang xử lý
+  B --> A : báo thiếu dữ liệu hoặc bỏ qua lần gọi lặp
+else có thể gửi
+  B -> B : isProcessing = true
+  B -> C : checkIn(actorId, eventId, token)
+  C -> E : tìm người quét và sự kiện
+  break không tìm thấy người quét / sự kiện
+    C --> B : lỗi; không ghi nhận
+    B --> A : hiển thị lỗi
+    B -> B : sau 2 giây bỏ cờ isProcessing (finally)
+  end
+  C -> R : tìm đăng ký theo token.trim()
+  R --> C : đăng ký hoặc không tìm thấy
+  break không tìm thấy / sai sự kiện / đăng ký CANCELLED
+    C --> B : lỗi vé; không ghi nhận
+    B --> A : hiển thị lý do
+    B -> B : sau 2 giây bỏ cờ isProcessing (finally)
+  end
+  C -> I : đã có check-in của đăng ký?
+  I --> C : có / chưa
+  alt đã check-in
+    C -> I : lấy thời gian check-in cũ
+    I --> C : thời gian
+    C --> B : từ chối check-in trùng + thời gian cũ
+  else chưa check-in
+    group một giao dịch
+      C -> I : tạo và lưu (đăng ký, sự kiện, người quét, thời gian, ghi chú)
+    end
+    I --> C : lượt check-in mới
+    C --> B : thành công + tên/email + mã ĐK + ghế + thời gian
+  end
+  B --> A : hiển thị kết quả
+  B -> B : sau 2 giây bỏ cờ isProcessing (kể cả lỗi)
+end
+note over C,I
+HIỆN TRẠNG: chưa kiểm tra chủ sở hữu sự kiện, trạng thái/thời gian.
+Không đổi DangKy.status thành CHECKED_IN; dùng sự tồn tại của LuotCheckIn.
+UNIQUE registration_id ngăn hai bản ghi; xử lý lỗi tranh chấp chưa chuyên biệt.
+end note
+@enduml

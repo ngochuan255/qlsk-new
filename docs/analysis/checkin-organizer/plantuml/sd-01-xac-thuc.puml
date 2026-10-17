@@ -1,0 +1,43 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Đăng nhập và đăng xuất
+actor "Ban tổ chức" as A
+boundary "GD_DangNhap" as B
+control "DK_XacThuc" as C
+entity "TaiKhoan" as U
+A -> B : nhập tên/email và mật khẩu
+B -> C : dangNhap(thongTin)
+C -> U : xác thực thông tin và trạng thái hoạt động
+U --> C : kết quả và vai trò
+alt thông tin sai hoặc tài khoản bị khóa
+  C --> B : từ chối đăng nhập
+  B --> A : hiển thị lỗi
+else hợp lệ
+  C -> C : tạo JWT
+  C --> B : JWT + thông tin + vai trò
+  B -> B : lưu token/user vào localStorage
+  B --> A : mở kênh phù hợp vai trò
+end
+opt BTC chọn đăng xuất sau khi đăng nhập
+  A -> B : đăng xuất
+  B -> B : xóa token/user trong localStorage
+  B --> A : chuyển về trang đăng nhập
+end
+note over B,C
+Đăng xuất hiện không gọi API thu hồi JWT.
+Các SD tiếp theo giả định JWT và vai trò đã được kiểm tra.
+end note
+@enduml

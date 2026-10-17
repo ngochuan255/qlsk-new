@@ -1,0 +1,67 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Use case của Ban tổ chức
+left to right direction
+actor "Ban tổ chức" as BTC
+actor "Quản trị viên" as Admin
+rectangle "QLSK — phạm vi Ban tổ chức" {
+  usecase "BTC-01 Đăng nhập" as U1
+  usecase "BTC-02 Đăng xuất" as U2
+  usecase "BTC-03 Xem tổng quan" as U3
+  usecase "BTC-04 Xem / lọc sự kiện của tôi" as U4
+  usecase "BTC-05 Tạo sự kiện" as U5
+  usecase "Sinh sơ đồ ghế" as Seats
+  usecase "BTC-06 Sửa sự kiện" as U6
+  usecase "BTC-07 Xóa sự kiện" as U7
+  usecase "BTC-08 Đổi trạng thái" as U8
+  usecase "BTC-09 Xem danh sách đăng ký" as U9
+  usecase "BTC-10 Ghi nhận check-in" as U10
+  usecase "BTC-11 Xem / thêm / xóa khoản chi" as U11
+  usecase "BTC-12 Xem báo cáo tham dự" as U12
+  usecase "BTC-13 Xem báo cáo tài chính" as U13
+  usecase "BTC-14 Xem tổng hợp đánh giá" as U14
+  usecase "BTC-15 Xem / sửa hồ sơ" as U15
+  usecase "BTC-16 Đổi mật khẩu" as U16
+  usecase "Phê duyệt sự kiện\n(ngoài phạm vi BTC)" as Approve
+}
+BTC -- U1
+BTC -- U2
+BTC -- U3
+BTC -- U4
+BTC -- U5
+BTC -- U6
+BTC -- U7
+BTC -- U8
+BTC -- U9
+BTC -- U10
+BTC -- U11
+BTC -- U12
+BTC -- U13
+BTC -- U14
+BTC -- U15
+BTC -- U16
+Seats ..> U5 : <<extend>>\n[bật sơ đồ ghế, hàng/cột > 0]
+Admin -- Approve
+note bottom of U8
+Hiện API cho BTC gán trạng thái trước khi
+bắt đầu, nếu chưa có lịch sử đăng ký.
+Chưa bảo đảm BTC không tự mở đăng ký.
+end note
+note bottom of U1
+Đăng nhập là tiền điều kiện của các UC được bảo vệ;
+không vẽ <<include>> đăng nhập vào từng UC.
+end note
+@enduml

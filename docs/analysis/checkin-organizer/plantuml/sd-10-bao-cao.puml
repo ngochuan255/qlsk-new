@@ -1,0 +1,54 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Xem ba báo cáo của sự kiện
+actor "Ban tổ chức" as A
+boundary "GD_BaoCao" as B
+control "DK_BaoCao" as C
+entity "SuKien" as E
+entity "DangKy / LuotCheckIn" as R
+entity "KhoanChi" as X
+entity "DanhGia" as F
+A -> B : chọn sự kiện từ danh sách của tôi
+loop lần lượt: tham dự, tài chính, đánh giá
+  B -> C : layBaoCao(eventId, loai)
+  C -> E : tìm sự kiện
+  alt không tồn tại
+    C --> B : báo lỗi
+  else tồn tại
+    alt báo cáo tham dự
+      C -> R : đếm đăng ký CONFIRMED và lượt check-in
+      R --> C : số đăng ký, số tham dự
+      C -> C : vắng = max(0, đăng ký - tham dự)\ntỷ lệ = tham dự / đăng ký × 100; mẫu 0 => 0
+    else báo cáo tài chính
+      C -> E : lấy dự toán
+      C -> X : tổng chi và danh sách khoản chi
+      X --> C : tổng chi, danh sách
+      C -> C : còn lại = dự toán - tổng chi\ntỷ lệ dùng = tổng chi / dự toán × 100; dự toán 0 => 0
+    else tổng hợp đánh giá
+      C -> F : lấy số lượng, trung bình sao, phân bố 1..5, danh sách
+      F --> C : dữ liệu đánh giá
+      C -> C : lấy tối đa 10 đánh giá cho phần gần đây
+    end
+    C --> B : dữ liệu báo cáo
+    B --> A : cập nhật bảng / số liệu / biểu đồ
+  end
+end
+note over B,F
+UI đang gọi lần lượt, không phải luồng đẩy WebSocket.
+API báo cáo hiện kiểm tra vai trò, chưa kiểm tra chủ sở hữu.
+Chưa có chức năng xuất PDF/Excel/CSV.
+end note
+@enduml

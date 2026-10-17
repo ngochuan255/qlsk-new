@@ -1,0 +1,51 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #334155
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide empty members
+skinparam class {
+ BackgroundColor<<boundary>> #DBEAFE
+ BackgroundColor<<control>> #FEF3C7
+ BackgroundColor<<entity>> #DCFCE7
+}
+title Tạo sự kiện và sinh sơ đồ ghế
+actor "Ban tổ chức" as A
+boundary "GD_SuKien" as B
+control "DK_SuKien" as C
+entity "DanhMuc" as D
+entity "SuKien" as E
+entity "Ghe" as G
+A -> B : mở biểu mẫu tạo
+B -> C : layDanhMuc()
+C -> D : lấy danh mục
+D --> C : danh sách
+C --> B : danh sách danh mục
+A -> B : nhập dữ liệu, tùy chọn sơ đồ ghế
+B -> C : taoSuKien(actorId, duLieu)
+C -> C : kiểm tra dữ liệu bắt buộc, sức chứa >= 1
+C -> D : kiểm tra danh mục tồn tại
+alt dữ liệu lỗi / danh mục không tồn tại / kết thúc trước bắt đầu
+  C --> B : từ chối, không lưu
+  B --> A : hiển thị lỗi
+else hợp lệ theo kiểm tra hiện có
+  group một giao dịch
+    C -> E : tạo sự kiện DRAFT, gán người tổ chức
+    opt bật sơ đồ ghế và số hàng/cột > 0
+      C -> G : sinh hàng × cột ghế, chưa đặt
+      C -> E : đồng bộ sức chứa = số ghế
+    end
+  end
+  C --> B : sự kiện vừa tạo
+  B --> A : thông báo thành công
+end
+note over C,E
+Hiện create chưa bắt buộc bắt đầu ở tương lai;
+so sánh end < start nên end = start chưa bị chặn.
+Duyệt do Admin thực hiện ở use case khác.
+end note
+@enduml
