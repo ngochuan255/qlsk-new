@@ -6,8 +6,8 @@ const output = fileURLToPath(new URL('../../src/main/resources/static/js/vendor/
 await mkdir(output, { recursive: true });
 await build({
   absWorkingDir: fileURLToPath(new URL('.', import.meta.url)),
-  entryPoints: ['src/home-effects.jsx'],
-  outfile: `${output}/home-effects.js`,
+  entryPoints: ['src/homepage.jsx'],
+  outfile: `${output}/home-app.js`,
   bundle: true,
   minify: true,
   format: 'iife',

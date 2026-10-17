@@ -1,25 +1,72 @@
-﻿[
-    {
-        "name":  "BlurText-JS-CSS",
-        "url":  "https://reactbits.dev/r/BlurText-JS-CSS.json",
-        "files":  [
-                      "BlurText/BlurText.jsx"
-                  ]
-    },
-    {
-        "name":  "Aurora-JS-CSS",
-        "url":  "https://reactbits.dev/r/Aurora-JS-CSS.json",
-        "files":  [
-                      "Aurora.css",
-                      "Aurora.jsx"
-                  ]
-    },
-    {
-        "name":  "StarBorder-JS-CSS",
-        "url":  "https://reactbits.dev/r/StarBorder-JS-CSS.json",
-        "files":  [
-                      "StarBorder.css",
-                      "StarBorder.jsx"
-                  ]
-    }
+[
+  {
+    "name": "BlurText-JS-CSS",
+    "url": "https://reactbits.dev/r/BlurText-JS-CSS.json",
+    "files": [
+      "BlurText/BlurText.jsx"
+    ]
+  },
+  {
+    "name": "Aurora-JS-CSS",
+    "url": "https://reactbits.dev/r/Aurora-JS-CSS.json",
+    "files": [
+      "Aurora.css",
+      "Aurora.jsx"
+    ]
+  },
+  {
+    "name": "StarBorder-JS-CSS",
+    "url": "https://reactbits.dev/r/StarBorder-JS-CSS.json",
+    "files": [
+      "StarBorder.css",
+      "StarBorder.jsx"
+    ]
+  },
+  {
+    "name": "SpotlightCard-JS-CSS",
+    "url": "https://reactbits.dev/r/SpotlightCard-JS-CSS.json",
+    "files": [
+      "SpotlightCard.css",
+      "SpotlightCard.jsx"
+    ]
+  },
+  {
+    "name": "Carousel-JS-CSS",
+    "url": "https://reactbits.dev/r/Carousel-JS-CSS.json",
+    "files": [
+      "Carousel.css",
+      "Carousel.jsx"
+    ]
+  },
+  {
+    "name": "AnimatedContent-JS-CSS",
+    "url": "https://reactbits.dev/r/AnimatedContent-JS-CSS.json",
+    "files": [
+      "AnimatedContent/AnimatedContent.jsx"
+    ]
+  },
+  {
+    "name": "ScrollReveal-JS-CSS",
+    "url": "https://reactbits.dev/r/ScrollReveal-JS-CSS.json",
+    "files": [
+      "ScrollReveal.css",
+      "ScrollReveal.jsx"
+    ]
+  },
+  {
+    "name": "PillNav-JS-CSS",
+    "url": "https://reactbits.dev/r/PillNav-JS-CSS.json",
+    "files": [
+      "PillNav.css",
+      "PillNav.jsx"
+    ]
+  },
+  {
+    "name": "MagicBento-JS-CSS",
+    "url": "https://reactbits.dev/r/MagicBento-JS-CSS.json",
+    "files": [
+      "MagicBento.css",
+      "MagicBento.jsx"
+    ]
+  }
 ]
