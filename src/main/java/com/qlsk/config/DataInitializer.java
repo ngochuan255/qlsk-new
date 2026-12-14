@@ -2,21 +2,32 @@ package com.qlsk.config;
 
 import com.qlsk.entity.*;
 import com.qlsk.repository.*;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.support.TransactionTemplate;
 
+import javax.sql.DataSource;
 import java.math.BigDecimal;
+import java.sql.Connection;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Component
 @RequiredArgsConstructor
 @Slf4j
 public class DataInitializer implements CommandLineRunner {
 
+    @PersistenceContext
+    private final EntityManager entityManager;
+
+    private final DataSource dataSource;
+    private final TransactionTemplate transactionTemplate;
     private final RoleRepository roleRepository;
     private final UserRepository userRepository;
     private final CategoryRepository categoryRepository;
@@ -30,6 +41,7 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
         try {
+            migrateSchemaSafely();
             // 1. Roles (cần thiết cho hệ thống phân quyền)
             Role roleAdmin = roleRepository.findByName("ROLE_ADMIN")
                     .orElseGet(() -> roleRepository.save(Role.builder().name("ROLE_ADMIN").build()));
@@ -194,6 +206,58 @@ public class DataInitializer implements CommandLineRunner {
 
         } catch (Exception e) {
             log.error("Lỗi trong quá trình khởi tạo dữ liệu ban đầu: {}", e.getMessage(), e);
+        }
+    }
+
+    private void migrateSchemaSafely() {
+        try {
+            transactionTemplate.executeWithoutResult(status -> {
+                entityManager.createNativeQuery(
+                    "UPDATE seats SET seat_status = CASE WHEN is_booked = true THEN 'BOOKED' ELSE 'AVAILABLE' END WHERE seat_status IS NULL"
+                ).executeUpdate();
+                entityManager.createNativeQuery(
+                    "UPDATE events SET seat_map_mode = CASE WHEN has_seat_map = true THEN 'GRID' ELSE 'NONE' END WHERE seat_map_mode IS NULL"
+                ).executeUpdate();
+            });
+        } catch (Exception e) {
+            log.debug("Seat/Event backfill skipped: {}", e.getMessage());
+        }
+
+        // MySQL migration: drop legacy UNIQUE index on registrations.seat_id (from old @OneToOne)
+        try (Connection conn = dataSource.getConnection()) {
+            String product = conn.getMetaData().getDatabaseProductName();
+            if (product == null || !product.toLowerCase().contains("mysql")) {
+                return;
+            }
+            transactionTemplate.executeWithoutResult(status -> {
+                @SuppressWarnings("unchecked")
+                List<Object> uniqueIndexes = entityManager.createNativeQuery(
+                    "SELECT DISTINCT INDEX_NAME FROM information_schema.STATISTICS " +
+                    "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'registrations' " +
+                    "AND COLUMN_NAME = 'seat_id' AND NON_UNIQUE = 0 AND INDEX_NAME <> 'PRIMARY'"
+                ).getResultList();
+                if (!uniqueIndexes.isEmpty()) {
+                    Number nonUniqueExists = (Number) entityManager.createNativeQuery(
+                        "SELECT COUNT(*) FROM information_schema.STATISTICS " +
+                        "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'registrations' " +
+                        "AND COLUMN_NAME = 'seat_id' AND NON_UNIQUE = 1"
+                    ).getSingleResult();
+                    if (nonUniqueExists != null && nonUniqueExists.longValue() == 0) {
+                        entityManager.createNativeQuery(
+                            "ALTER TABLE registrations ADD INDEX idx_registrations_seat_id (seat_id)"
+                        ).executeUpdate();
+                    }
+                    for (Object idxName : uniqueIndexes) {
+                        String idx = String.valueOf(idxName);
+                        if (idx.matches("[A-Za-z0-9_]+")) {
+                            entityManager.createNativeQuery("ALTER TABLE registrations DROP INDEX `" + idx + "`").executeUpdate();
+                            log.info("-> Đã gỡ ràng buộc UNIQUE cũ trên registrations.seat_id: {}", idx);
+                        }
+                    }
+                }
+            });
+        } catch (Exception e) {
+            log.debug("MySQL unique index migration skipped: {}", e.getMessage());
         }
     }
 }

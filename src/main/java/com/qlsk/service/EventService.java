@@ -12,8 +12,8 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -32,6 +32,7 @@ public class EventService {
     private final CheckInRepository checkInRepository;
     private final FeedbackRepository feedbackRepository;
     private final ExpenseRepository expenseRepository;
+    private final SeatMapService seatMapService;
 
     @Transactional
     public EventResponseDto createEvent(Long organizerId, EventCreateRequest request) {
@@ -64,30 +65,18 @@ public class EventService {
 
         Event savedEvent = eventRepository.save(event);
 
-        // Generate Seat matrix if seat map is enabled
-        if (savedEvent.getHasSeatMap() && savedEvent.getSeatRows() > 0 && savedEvent.getSeatCols() > 0) {
-            List<Seat> seats = new ArrayList<>();
-            for (int r = 1; r <= savedEvent.getSeatRows(); r++) {
-                char rowLetter = (char) ('A' + (r - 1));
-                for (int c = 1; c <= savedEvent.getSeatCols(); c++) {
-                    String seatCode = rowLetter + String.valueOf(c);
-                    String type = (r <= 2) ? "VIP" : "STANDARD";
-                    Seat seat = Seat.builder()
-                            .event(savedEvent)
-                            .seatCode(seatCode)
-                            .seatRow(r)
-                            .seatCol(c)
-                            .seatType(type)
-                            .isBooked(false)
-                            .build();
-                    seats.add(seat);
-                }
-            }
-            seatRepository.saveAll(seats);
-            // Sync maxAttendees to seat count
-            savedEvent.setMaxAttendees(seats.size());
-            savedEvent = eventRepository.save(savedEvent);
-        }
+        seatMapService.applyEventSeatingAndTiers(
+                savedEvent,
+                request.getHasSeatMap(),
+                request.getSeatRows(),
+                request.getSeatCols(),
+                request.getSeatMapMode(),
+                request.getMaxTicketsPerUser(),
+                request.getTicketTypes(),
+                request.getSeatMapConfig(),
+                false
+        );
+        savedEvent = eventRepository.save(savedEvent);
 
         return toDto(savedEvent);
     }
@@ -151,15 +140,7 @@ public class EventService {
     @Transactional(readOnly = true)
     public List<SeatDto> getEventSeats(Long eventId) {
         return seatRepository.findByEventIdOrderBySeatRowAscSeatColAsc(eventId).stream()
-                .map(seat -> SeatDto.builder()
-                        .id(seat.getId())
-                        .eventId(seat.getEvent().getId())
-                        .seatCode(seat.getSeatCode())
-                        .seatRow(seat.getSeatRow())
-                        .seatCol(seat.getSeatCol())
-                        .seatType(seat.getSeatType())
-                        .isBooked(seat.getIsBooked())
-                        .build())
+                .map(seat -> seatMapService.toSeatDto(seat, null))
                 .collect(Collectors.toList());
     }
 
@@ -170,7 +151,9 @@ public class EventService {
     @Transactional
     public void updateEventLifecycle() {
         LocalDateTime now = LocalDateTime.now();
-        List<Event> openEvents = eventRepository.findByStatusOrderByStartTimeAsc(EventStatus.OPEN_FOR_REGISTRATION);
+        List<Event> openEvents = new java.util.ArrayList<>();
+        openEvents.addAll(eventRepository.findByStatusOrderByStartTimeAsc(EventStatus.OPEN_FOR_REGISTRATION));
+        openEvents.addAll(eventRepository.findByStatusOrderByStartTimeAsc(EventStatus.FULL));
         for (Event event : openEvents) {
             if (now.isAfter(event.getStartTime()) && now.isBefore(event.getEndTime())) {
                 event.setStatus(EventStatus.ONGOING);
@@ -194,7 +177,7 @@ public class EventService {
 
         assertCanManage(event, actorId);
         assertCanModify(event);
-        if (request.getMaxAttendees() != null) {
+        if (request.getMaxAttendees() != null && request.getSeatMapConfig() == null && request.getTicketTypes() == null) {
             throw new RuntimeException("Không thể thay đổi số lượng người tham gia tối đa khi sửa sự kiện");
         }
         LocalDateTime start = request.getStartTime() != null ? request.getStartTime() : event.getStartTime();
@@ -235,37 +218,33 @@ public class EventService {
         if (request.getStatus() != null) {
             event.setStatus(request.getStatus());
         }
-        if (request.getHasSeatMap() != null) {
-            boolean nowSeatMap = Boolean.TRUE.equals(request.getHasSeatMap());
-            event.setHasSeatMap(nowSeatMap);
-            if (nowSeatMap) {
-                int r = request.getSeatRows() != null && request.getSeatRows() > 0 ? request.getSeatRows() : (event.getSeatRows() != null ? event.getSeatRows() : 0);
-                int c = request.getSeatCols() != null && request.getSeatCols() > 0 ? request.getSeatCols() : (event.getSeatCols() != null ? event.getSeatCols() : 0);
-                event.setSeatRows(r);
-                event.setSeatCols(c);
-                long existingSeats = seatRepository.countByEventId(eventId);
-                if (existingSeats == 0 && r > 0 && c > 0) {
-                    List<Seat> seats = new ArrayList<>();
-                    for (int row = 1; row <= r; row++) {
-                        char rowLetter = (char) ('A' + (row - 1));
-                        for (int col = 1; col <= c; col++) {
-                            String seatCode = rowLetter + String.valueOf(col);
-                            String type = (row <= 2) ? "VIP" : "STANDARD";
-                            Seat seat = Seat.builder()
-                                    .event(event)
-                                    .seatCode(seatCode)
-                                    .seatRow(row)
-                                    .seatCol(col)
-                                    .seatType(type)
-                                    .isBooked(false)
-                                    .build();
-                            seats.add(seat);
-                        }
-                    }
-                    seatRepository.saveAll(seats);
-                    event.setMaxAttendees(seats.size());
-                }
-            }
+
+        boolean seatingOrTierEdited = request.getSeatMapConfig() != null
+                || request.getTicketTypes() != null
+                || request.getHasSeatMap() != null
+                || request.getSeatRows() != null
+                || request.getSeatCols() != null
+                || request.getSeatMapMode() != null
+                || request.getMaxTicketsPerUser() != null;
+
+        if (seatingOrTierEdited) {
+            Boolean effectiveSeatMap = request.getHasSeatMap() != null ? request.getHasSeatMap() : event.getHasSeatMap();
+            Integer effectiveRows = request.getSeatRows() != null ? request.getSeatRows() : event.getSeatRows();
+            Integer effectiveCols = request.getSeatCols() != null ? request.getSeatCols() : event.getSeatCols();
+            SeatMapMode effectiveMode = request.getSeatMapMode() != null ? request.getSeatMapMode()
+                    : (request.getSeatMapConfig() != null ? SeatMapMode.CUSTOM : null);
+
+            seatMapService.applyEventSeatingAndTiers(
+                    event,
+                    effectiveSeatMap,
+                    effectiveRows,
+                    effectiveCols,
+                    effectiveMode,
+                    request.getMaxTicketsPerUser(),
+                    request.getTicketTypes(),
+                    request.getSeatMapConfig(),
+                    true
+            );
         }
 
         return toDto(eventRepository.save(event));
@@ -290,14 +269,29 @@ public class EventService {
             "DELETE FROM check_ins WHERE event_id = :id OR registration_id IN (SELECT id FROM registrations WHERE event_id = :id)"
         ).setParameter("id", eventId).executeUpdate();
 
-        // 2. Xóa Đăng ký / Vé (phụ thuộc vào Seat và Event)
+        // 2. Xóa Đăng ký / Vé (phụ thuộc vào Seat, Order và Event)
         entityManager.createNativeQuery(
             "DELETE FROM registrations WHERE event_id = :id"
         ).setParameter("id", eventId).executeUpdate();
 
-        // 3. Xóa Chỗ ngồi (phụ thuộc vào Event)
+        // 2b. Xóa Đơn hàng vé (Ticket Orders)
+        entityManager.createNativeQuery(
+            "DELETE FROM ticket_orders WHERE event_id = :id"
+        ).setParameter("id", eventId).executeUpdate();
+
+        // 3. Xóa Chỗ ngồi (phụ thuộc vào Event, Section, TicketType)
         entityManager.createNativeQuery(
             "DELETE FROM seats WHERE event_id = :id"
+        ).setParameter("id", eventId).executeUpdate();
+
+        // 3b. Xóa Phân khu sân khấu
+        entityManager.createNativeQuery(
+            "DELETE FROM venue_sections WHERE event_id = :id"
+        ).setParameter("id", eventId).executeUpdate();
+
+        // 3c. Xóa Hạng mục vé
+        entityManager.createNativeQuery(
+            "DELETE FROM ticket_types WHERE event_id = :id"
         ).setParameter("id", eventId).executeUpdate();
 
         // 4. Xóa Đánh giá / Phản hồi (phụ thuộc vào Event)
@@ -346,12 +340,25 @@ public class EventService {
     }
 
     public EventResponseDto toDto(Event event) {
-        long confirmedCount = registrationRepository.countByEventIdAndStatus(event.getId(), RegistrationStatus.CONFIRMED);
-        int remaining = Math.max(0, event.getMaxAttendees() - (int) confirmedCount);
+        long activeCount = registrationRepository.countActiveByEventId(event.getId(), LocalDateTime.now());
+        int remaining = Math.max(0, event.getMaxAttendees() - (int) activeCount);
         String blockedReason = modificationBlockedReason(event);
 
         Double avgRating = feedbackRepository.getAverageRatingByEventId(event.getId());
         List<Feedback> feedbacks = feedbackRepository.findByEventIdOrderByCreatedAtDesc(event.getId());
+        List<TicketTypeDto> tiers = seatMapService.getTicketTypeDtos(event.getId());
+
+        BigDecimal minPrice = tiers.stream()
+                .map(TicketTypeDto::getPrice)
+                .filter(p -> p != null)
+                .min(BigDecimal::compareTo)
+                .orElse(BigDecimal.ZERO);
+        BigDecimal maxPrice = tiers.stream()
+                .map(TicketTypeDto::getPrice)
+                .filter(p -> p != null)
+                .max(BigDecimal::compareTo)
+                .orElse(BigDecimal.ZERO);
+        boolean isFreeEvent = tiers.isEmpty() || maxPrice.compareTo(BigDecimal.ZERO) == 0;
 
         String statusText = switch (event.getStatus()) {
             case DRAFT -> "Nháp";
@@ -375,7 +382,7 @@ public class EventService {
                 .endTime(event.getEndTime())
                 .location(event.getLocation())
                 .maxAttendees(event.getMaxAttendees())
-                .registeredAttendees((int) confirmedCount)
+                .registeredAttendees((int) activeCount)
                 .canModify(blockedReason == null)
                 .modificationBlockedReason(blockedReason)
                 .remainingSeats(remaining)
@@ -386,6 +393,13 @@ public class EventService {
                 .hasSeatMap(event.getHasSeatMap())
                 .seatRows(event.getSeatRows())
                 .seatCols(event.getSeatCols())
+                .seatMapMode(event.getSeatMapMode() != null ? event.getSeatMapMode()
+                        : (Boolean.TRUE.equals(event.getHasSeatMap()) ? SeatMapMode.GRID : SeatMapMode.NONE))
+                .maxTicketsPerUser(seatMapService.resolveMaxTicketsPerUser(event))
+                .minTicketPrice(minPrice)
+                .maxTicketPrice(maxPrice)
+                .isFreeEvent(isFreeEvent)
+                .ticketTypes(tiers)
                 .averageRating(avgRating != null ? Math.round(avgRating * 10.0) / 10.0 : 0.0)
                 .feedbackCount(feedbacks.size())
                 .createdAt(event.getCreatedAt())

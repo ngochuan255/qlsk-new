@@ -27,6 +27,20 @@ public class ReportDtos {
     @NoArgsConstructor
     @AllArgsConstructor
     @Builder
+    public static class TierRevenueItemDto {
+        private Long ticketTypeId;
+        private String ticketTypeName;
+        private String color;
+        private BigDecimal unitPrice;
+        private Integer quota;
+        private Integer soldCount;
+        private BigDecimal revenue;
+    }
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
     public static class FinancialReportDto {
         private Long eventId;
         private String eventTitle;
@@ -34,6 +48,9 @@ public class ReportDtos {
         private BigDecimal totalUsedBudget;
         private BigDecimal remainingBudget;
         private Double budgetUsedRate; // % ngân sách đã chi
+        private BigDecimal totalTicketRevenue;
+        private BigDecimal netBalance;
+        private List<TierRevenueItemDto> tierRevenues;
         private List<ExpenseDtos.ExpenseResponseDto> expenses;
     }
 

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết Quả Thanh Toán - QLSK EventHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+        .result-card { background: #fff; border-radius: 16px; max-width: 540px; width: 100%; padding: 2.25rem; box-shadow: 0 20px 45px rgba(15,23,42,0.08); text-align: center; border: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+    <div class="result-card" id="result-card">
+        <i class="fa-solid fa-spinner fa-spin" style="font-size:2.5rem; color:var(--primary); margin-bottom:1rem;"></i>
+        <h2>Đang xác thực giao dịch...</h2>
+        <p style="color:var(--text-secondary);">Hệ thống đang kiểm tra chữ ký bảo mật và phát hành vé QR của bạn.</p>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const card = document.getElementById('result-card');
+            try {
+                const res = await fetch('/api/payments/vnpay/return' + window.location.search);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Xác thực thanh toán thất bại');
+
+                if (data.paymentStatus === 'PAID') {
+                    card.innerHTML = `
+                        <div style="width:68px; height:68px; border-radius:50%; background:#dcfce7; color:#16a34a; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-size:2rem;">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h2 style="color:#16a34a; margin-bottom:0.5rem;">Thanh Toán Thành Công!</h2>
+                        <p style="color:var(--text-secondary); margin-bottom:1.25rem;">Đơn hàng <strong>${data.orderCode}</strong> (${data.totalQuantity} vé • ${formatCurrency(data.totalAmount)}) đã được phát hành mã QR.</p>
+                        <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+                            <a href="/my-tickets.html" class="btn btn-primary">Xem Vé QR Của Tôi</a>
+                            <a href="/" class="btn btn-outline">Về Trang Chủ</a>
+                        </div>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <div style="width:68px; height:68px; border-radius:50%; background:#fee2e2; color:#dc2626; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-size:2rem;">
+                            <i class="fa-solid fa-xmark"></i>
+                        </div>
+                        <h2 style="color:#dc2626; margin-bottom:0.5rem;">Thanh Toán Không Thành Công</h2>
+                        <p style="color:var(--text-secondary); margin-bottom:1.25rem;">Đơn hàng <strong>${data.orderCode}</strong> có trạng thái: <strong>${data.paymentStatus}</strong>. Ghế giữ chỗ đã được giải phóng.</p>
+                        <a href="/event-detail.html?id=${data.eventId}" class="btn btn-primary">Quay Lại Chọn Vé</a>
+                    `;
+                }
+            } catch (err) {
+                card.innerHTML = `
+                    <h2 style="color:#dc2626; margin-bottom:0.5rem;">Lỗi Xác Thực Giao Dịch</h2>
+                    <p style="color:var(--text-secondary); margin-bottom:1.25rem;">${err.message}</p>
+                    <a href="/" class="btn btn-outline">Về Trang Chủ</a>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -146,6 +146,7 @@
                 details.innerHTML = `
                     <div>Người tham dự: <strong>${res.attendeeName}</strong></div>
                     <div>Email: <strong>${res.attendeeEmail}</strong></div>
+                    <div>Hạng vé: <strong style="color:${res.ticketTypeColor || 'var(--primary)'};">${res.ticketTypeName || 'Tiêu chuẩn'}</strong> ${res.sectionName ? `• Khu: <strong>${res.sectionName}</strong>` : ''}</div>
                     <div>Vị trí ghế: <strong style="color:var(--primary); font-size:1.1rem;">${res.seatCode}</strong></div>
                     <div>Mã lượt đăng ký: <code>${res.registrationCode}</code></div>
                     <div style="font-size:0.8rem; margin-top:4px;">Thời gian: ${formatDateTime(res.checkInTime)}</div>

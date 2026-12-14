@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -30,9 +31,25 @@ public class Registration {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @OneToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "seat_id")
     private Seat seat;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "ticket_type_id")
+    private TicketType ticketType;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "section_id")
+    private VenueSection section;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "order_id")
+    private TicketOrder order;
+
+    @Builder.Default
+    @Column(name = "unit_price", precision = 15, scale = 2)
+    private BigDecimal unitPrice = BigDecimal.ZERO;
 
     @Column(name = "qr_code_token", nullable = false, unique = true)
     private String qrCodeToken;

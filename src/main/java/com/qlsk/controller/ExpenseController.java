@@ -29,13 +29,17 @@ public class ExpenseController {
     }
 
     @GetMapping("/event/{eventId}")
-    public ResponseEntity<List<ExpenseResponseDto>> getEventExpenses(@PathVariable Long eventId) {
-        return ResponseEntity.ok(expenseService.getEventExpenses(eventId));
+    public ResponseEntity<List<ExpenseResponseDto>> getEventExpenses(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @PathVariable Long eventId) {
+        return ResponseEntity.ok(expenseService.getEventExpenses(eventId, principal.getId()));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Map<String, String>> deleteExpense(@PathVariable Long id) {
-        expenseService.deleteExpense(id);
+    public ResponseEntity<Map<String, String>> deleteExpense(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @PathVariable Long id) {
+        expenseService.deleteExpense(id, principal.getId());
         return ResponseEntity.ok(Map.of("message", "Đã xóa khoản chi thành công"));
     }
 }

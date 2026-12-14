@@ -429,7 +429,9 @@
                     statusBadge = `<span class="badge-pill badge-checkedin"><i class="fa-solid fa-check-double"></i> Đã Check-in</span>`;
                 }
 
-                const seatDisplay = t.seatCode ? `<strong style="color:var(--primary); font-size:1rem;">${t.seatCode}</strong>` : '<span style="color:var(--text-muted); font-size:0.9rem;">Tự do</span>';
+                const seatDisplay = t.seatCode
+                    ? `<strong style="color:var(--primary); font-size:0.95rem;">${t.seatCode}</strong><div style="font-size:0.78rem; color:${t.ticketTypeColor || '#64748b'}; font-weight:700;">${t.ticketTypeName || 'Tiêu chuẩn'}</div>`
+                    : `<span style="color:var(--text-muted); font-size:0.9rem;">Tự do</span><div style="font-size:0.78rem; color:${t.ticketTypeColor || '#64748b'}; font-weight:700;">${t.ticketTypeName || 'Tiêu chuẩn'}</div>`;
 
                 let actionButtons = `
                     <div style="display:flex; justify-content:center; align-items:center; gap:0.5rem; flex-wrap:nowrap;">

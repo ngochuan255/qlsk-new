@@ -1,9 +1,11 @@
 package com.qlsk.controller;
 
 import com.qlsk.dto.EventDtos.*;
+import com.qlsk.dto.PaymentDtos.*;
 import com.qlsk.entity.EventStatus;
 import com.qlsk.security.UserPrincipal;
 import com.qlsk.service.EventService;
+import com.qlsk.service.SeatMapService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -22,6 +24,7 @@ import java.util.Map;
 public class EventController {
 
     private final EventService eventService;
+    private final SeatMapService seatMapService;
 
     // Public endpoints
     @GetMapping("/events/public")
@@ -42,6 +45,44 @@ public class EventController {
     @GetMapping("/events/public/{id}/seats")
     public ResponseEntity<List<SeatDto>> getEventSeats(@PathVariable Long id) {
         return ResponseEntity.ok(eventService.getEventSeats(id));
+    }
+
+    @GetMapping("/events/public/{id}/seatmap")
+    public ResponseEntity<SeatMapResponseDto> getEventSeatMap(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserPrincipal principal) {
+        Long userId = principal != null ? principal.getId() : null;
+        return ResponseEntity.ok(seatMapService.getSeatMap(id, userId));
+    }
+
+    @GetMapping("/events/public/{id}/ticket-types")
+    public ResponseEntity<List<TicketTypeDto>> getEventTicketTypes(@PathVariable Long id) {
+        return ResponseEntity.ok(seatMapService.getTicketTypeDtos(id));
+    }
+
+    @PostMapping("/events/{id}/seat-holds")
+    public ResponseEntity<SeatHoldResponse> holdSeats(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserPrincipal principal,
+            @Valid @RequestBody SeatHoldRequest request) {
+        return ResponseEntity.ok(seatMapService.holdSeats(id, principal.getId(), request.getSeatIds()));
+    }
+
+    @DeleteMapping("/events/{id}/seat-holds")
+    public ResponseEntity<Map<String, String>> releaseSeatHolds(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserPrincipal principal) {
+        seatMapService.releaseUserHolds(id, principal.getId(), null);
+        return ResponseEntity.ok(Map.of("message", "Đã nhả giữ ghế thành công"));
+    }
+
+    @PatchMapping("/organizer/events/{id}/seats/block")
+    @PreAuthorize("hasAnyRole('ORGANIZER', 'ADMIN')")
+    public ResponseEntity<List<SeatDto>> blockOrUnblockSeats(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserPrincipal principal,
+            @Valid @RequestBody SeatBlockRequest request) {
+        return ResponseEntity.ok(seatMapService.updateSeatBlockStatus(id, principal.getId(), request.getSeatIds(), Boolean.TRUE.equals(request.getBlocked())));
     }
 
     // Organizer endpoints

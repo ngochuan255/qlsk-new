@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng Thanh Toán VNPay Sandbox - QLSK</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body { background: #f1f5f9; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+        .vnpay-card { background: #fff; border-radius: 14px; max-width: 480px; width: 100%; padding: 2rem; box-shadow: 0 20px 45px rgba(15,23,42,0.12); border: 1px solid #e2e8f0; }
+        .vnpay-brand { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1.25rem; }
+        .vnpay-badge { background: #005baa; color: #fff; font-weight: 800; padding: 0.35rem 0.75rem; border-radius: 6px; letter-spacing: 0.5px; }
+        .vnpay-row { display: flex; justify-content: space-between; margin-bottom: 0.65rem; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <div class="vnpay-card">
+        <div class="vnpay-brand">
+            <span class="vnpay-badge">VNPAY SANDBOX</span>
+            <span style="font-size:0.85rem; color:#64748b;">Cổng mô phỏng thanh toán</span>
+        </div>
+        <h2 style="font-size:1.25rem; margin-bottom:1rem;">Xác Nhận Giao Dịch Thanh Toán</h2>
+        <div class="vnpay-row"><span>Mã đơn hàng:</span><strong id="vp-order">...</strong></div>
+        <div class="vnpay-row"><span>Nội dung:</span><strong id="vp-info">...</strong></div>
+        <div class="vnpay-row"><span>Số tiền thanh toán:</span><strong id="vp-amount" style="color:#005baa; font-size:1.2rem;">...</strong></div>
+        <div style="background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; padding:0.85rem; margin:1.25rem 0; font-size:0.84rem; color:#475569;">
+            Giao diện mô phỏng môi trường VNPay Sandbox nội bộ với chữ ký HMAC-SHA512 thật về <code>/api/payments/vnpay/return</code>.
+        </div>
+        <div style="display:grid; gap:0.75rem;">
+            <button id="btn-vp-ok" class="btn btn-primary" style="background:#005baa; border-color:#005baa; padding:0.85rem;">Thanh Toán Thành Công (Mã 00)</button>
+            <button id="btn-vp-fail" class="btn btn-outline" style="color:#dc2626; border-color:#fecaca; padding:0.75rem;">Hủy Giao Dịch (Mã 24)</button>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script>
+        const qs = new URLSearchParams(window.location.search);
+        const orderCode = qs.get('vnp_TxnRef') || '';
+        const amount = Math.round((Number(qs.get('vnp_Amount') || 0)) / 100);
+        document.getElementById('vp-order').textContent = orderCode;
+        document.getElementById('vp-info').textContent = qs.get('vnp_OrderInfo') || '';
+        document.getElementById('vp-amount').textContent = formatCurrency(amount);
+
+        async function complete(code) {
+            try {
+                const res = await apiCall('/payments/vnpay/sandbox-sign', 'POST', {
+                    orderCode, amount, responseCode: code
+                });
+                window.location.href = res.redirectUrl;
+            } catch (err) {
+                alert('Lỗi ký callback VNPay: ' + err.message);
+            }
+        }
+        document.getElementById('btn-vp-ok').onclick = () => complete('00');
+        document.getElementById('btn-vp-fail').onclick = () => complete('24');
+    </script>
+</body>
+</html>

@@ -76,6 +76,25 @@ public class Event {
     @Column(name = "seat_cols")
     private Integer seatCols = 0;
 
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
+    @Column(name = "seat_map_mode", length = 20)
+    private SeatMapMode seatMapMode = SeatMapMode.NONE;
+
+    @Builder.Default
+    @Column(name = "map_viewport_width")
+    private Double mapViewportWidth = 1200.0;
+
+    @Builder.Default
+    @Column(name = "map_viewport_height")
+    private Double mapViewportHeight = 800.0;
+
+    @Column(name = "map_background_url", length = 500)
+    private String mapBackgroundUrl;
+
+    @Column(name = "max_tickets_per_user")
+    private Integer maxTicketsPerUser;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "approved_by")
     private User approvedBy;

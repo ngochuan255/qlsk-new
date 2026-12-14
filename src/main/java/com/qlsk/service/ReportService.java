@@ -6,6 +6,7 @@ import com.qlsk.dto.ReportDtos.*;
 import com.qlsk.entity.*;
 import com.qlsk.repository.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,8 +28,27 @@ public class ReportService {
     private final ExpenseRepository expenseRepository;
     private final FeedbackRepository feedbackRepository;
     private final UserRepository userRepository;
+    private final TicketTypeRepository ticketTypeRepository;
     private final ExpenseService expenseService;
     private final FeedbackService feedbackService;
+
+    private void assertCanViewReport(Event event, Long actorId) {
+        if (actorId == null) return;
+        User actor = userRepository.findById(actorId)
+                .orElseThrow(() -> new AccessDeniedException("Không tìm thấy người dùng"));
+        boolean isAdmin = actor.getRole() != null && "ROLE_ADMIN".equals(actor.getRole().getName());
+        if (!isAdmin && (event.getOrganizer() == null || !event.getOrganizer().getId().equals(actorId))) {
+            throw new AccessDeniedException("Bạn không có quyền xem báo cáo sự kiện của ban tổ chức khác");
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public AttendanceReportDto getAttendanceReport(Long eventId, Long actorId) {
+        Event event = eventRepository.findById(eventId)
+                .orElseThrow(() -> new RuntimeException("Sự kiện không tồn tại"));
+        assertCanViewReport(event, actorId);
+        return getAttendanceReport(eventId);
+    }
 
     @Transactional(readOnly = true)
     public AttendanceReportDto getAttendanceReport(Long eventId) {
@@ -56,6 +76,14 @@ public class ReportService {
     }
 
     @Transactional(readOnly = true)
+    public FinancialReportDto getFinancialReport(Long eventId, Long actorId) {
+        Event event = eventRepository.findById(eventId)
+                .orElseThrow(() -> new RuntimeException("Sự kiện không tồn tại"));
+        assertCanViewReport(event, actorId);
+        return getFinancialReport(eventId);
+    }
+
+    @Transactional(readOnly = true)
     public FinancialReportDto getFinancialReport(Long eventId) {
         Event event = eventRepository.findById(eventId)
                 .orElseThrow(() -> new RuntimeException("Sự kiện không tồn tại"));
@@ -69,6 +97,36 @@ public class ReportService {
                 ? used.divide(estimated, 4, RoundingMode.HALF_UP).multiply(new BigDecimal(100)).doubleValue()
                 : 0.0;
 
+        List<Registration> confirmedRegs = registrationRepository.findByEventIdOrderByRegisteredAtAsc(eventId).stream()
+                .filter(r -> r.getStatus() == RegistrationStatus.CONFIRMED)
+                .collect(Collectors.toList());
+
+        Map<Long, List<Registration>> regsByTier = confirmedRegs.stream()
+                .filter(r -> r.getTicketType() != null)
+                .collect(Collectors.groupingBy(r -> r.getTicketType().getId()));
+
+        List<TicketType> tiers = ticketTypeRepository.findByEventIdOrderBySortOrderAscIdAsc(eventId);
+        List<TierRevenueItemDto> tierRevenues = new ArrayList<>();
+        BigDecimal totalTicketRevenue = BigDecimal.ZERO;
+
+        for (TicketType tt : tiers) {
+            List<Registration> tierRegs = regsByTier.getOrDefault(tt.getId(), List.of());
+            int sold = tierRegs.size();
+            BigDecimal rev = tierRegs.stream()
+                    .map(r -> r.getUnitPrice() != null ? r.getUnitPrice() : tt.getPrice())
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            totalTicketRevenue = totalTicketRevenue.add(rev);
+            tierRevenues.add(TierRevenueItemDto.builder()
+                    .ticketTypeId(tt.getId())
+                    .ticketTypeName(tt.getName())
+                    .color(tt.getColor())
+                    .unitPrice(tt.getPrice())
+                    .quota(tt.getQuota())
+                    .soldCount(sold)
+                    .revenue(rev)
+                    .build());
+        }
+
         List<ExpenseDtos.ExpenseResponseDto> expenses = expenseService.getEventExpenses(eventId);
 
         return FinancialReportDto.builder()
@@ -78,8 +136,19 @@ public class ReportService {
                 .totalUsedBudget(used)
                 .remainingBudget(remaining)
                 .budgetUsedRate(Math.round(usedRate * 10.0) / 10.0)
+                .totalTicketRevenue(totalTicketRevenue)
+                .netBalance(totalTicketRevenue.subtract(used))
+                .tierRevenues(tierRevenues)
                 .expenses(expenses)
                 .build();
+    }
+
+    @Transactional(readOnly = true)
+    public FeedbackSummaryDto getFeedbackReport(Long eventId, Long actorId) {
+        Event event = eventRepository.findById(eventId)
+                .orElseThrow(() -> new RuntimeException("Sự kiện không tồn tại"));
+        assertCanViewReport(event, actorId);
+        return getFeedbackReport(eventId);
     }
 
     @Transactional(readOnly = true)

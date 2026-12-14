@@ -121,11 +121,39 @@
                     <div style="font-size:0.85rem; color:var(--text-secondary); font-weight:700;">Chỗ còn trống</div>
                     <div id="evt-seats-stat" style="font-size:1.75rem; font-weight:800; color:var(--primary); margin-top:4px;">...</div>
                 </div>
-                <div id="selected-seat-indicator" style="display:none; font-size:0.95rem; background:#f1f5f9; padding:0.75rem; border-radius:8px; border-left:4px solid var(--primary);">
-                    Ghế đã chọn: <strong id="selected-seat-code" style="color:var(--primary);">...</strong>
+                <div id="hold-countdown-bar" class="hold-countdown-bar" style="display:none;">
+                    <span><i class="fa-regular fa-clock"></i> Giữ chỗ trong</span>
+                    <span id="hold-countdown-timer">10:00</span>
+                </div>
+                <div id="selected-seat-indicator" style="display:none; font-size:0.88rem; background:#f8fafc; padding:0.75rem; border-radius:8px; border:1px solid #e2e8f0;">
+                    <div style="font-weight:700; margin-bottom:0.4rem; color:#0f172a;">Vé đã chọn (<span id="cart-qty-count">0</span>/<span id="cart-max-qty">6</span>):</div>
+                    <div id="cart-items-chips" style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.5rem;"></div>
+                    <div style="display:flex; justify-content:space-between; border-top:1px dashed #cbd5e1; padding-top:0.45rem; font-weight:800;">
+                        <span>Tổng cộng:</span>
+                        <span id="cart-total-amount" style="color:#16a34a;">Miễn phí</span>
+                    </div>
+                </div>
+                <div id="payment-method-box" style="display:none;">
+                    <div style="font-size:0.82rem; font-weight:700; color:var(--text-secondary); margin-bottom:0.35rem;">Cổng thanh toán:</div>
+                    <div class="payment-method-grid">
+                        <label class="payment-option active" data-pay="SEPAY">
+                            <input type="radio" name="payMethod" value="SEPAY" checked>
+                            <div>
+                                <div style="font-weight:700;">SePay VietQR</div>
+                                <div style="font-size:0.75rem; color:#64748b;">Quét mã QR ngân hàng 24/7</div>
+                            </div>
+                        </label>
+                        <label class="payment-option" data-pay="VNPAY">
+                            <input type="radio" name="payMethod" value="VNPAY">
+                            <div>
+                                <div style="font-weight:700;">VNPay</div>
+                                <div style="font-size:0.75rem; color:#64748b;">Thẻ ATM / Ví VNPay / QR</div>
+                            </div>
+                        </label>
+                    </div>
                 </div>
                 <button id="register-btn" class="btn btn-primary" style="width:100%; padding:1rem; font-size:1.05rem;" onclick="handleRegistration()">
-                    <i class="fa-solid fa-check-to-slot"></i> Đăng Ký Tham Gia
+                    <i class="fa-solid fa-check-to-slot"></i> Đăng Ký / Đặt Vé
                 </button>
             </div>
         </div>
@@ -136,22 +164,46 @@
             <div id="evt-desc" style="color:var(--text-secondary); line-height:1.8; white-space:pre-wrap; font-size:1.05rem;">...</div>
         </div>
 
+        <!-- TICKET TIERS INFO / NO-SEATMAP PICKER -->
+        <div id="ticket-tiers-section" class="card" style="display:none; margin-bottom:2rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+                <h2 style="font-size:1.4rem; font-weight:800; margin:0;"><i class="fa-solid fa-ticket" style="color:var(--primary); margin-right:8px;"></i> Thông Tin Hạng Vé</h2>
+                <span id="tiers-limit-note" style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;"></span>
+            </div>
+            <div id="ticket-tiers-list"></div>
+        </div>
+
         <!-- SEAT MAP CONTAINER -->
         <div id="seat-map-section" style="display:none; margin-bottom:2rem;" class="gs-reveal-up">
             <div class="card">
                 <h2 style="font-size:1.4rem; font-weight:800; margin-bottom:0.5rem;"><i class="fa-solid fa-chair" style="color:var(--primary); margin-right:8px;"></i> Sơ Đồ & Chọn Chỗ Ngồi</h2>
-                <p style="color:var(--text-secondary); font-size:0.95rem; margin-bottom:1.5rem;">
-                    Nhấp vào một ghế còn trống để chọn vị trí mong muốn trước khi bấm đăng ký.
+                <p style="color:var(--text-secondary); font-size:0.95rem; margin-bottom:1rem;">
+                    Cuộn để phóng to/thu nhỏ, kéo để di chuyển bản đồ. Nhấp vào ghế còn trống hoặc khu vực đứng (GA) để thêm vào giỏ vé.
                 </p>
 
-                <div class="stage-screen">SÂN KHẤU TRUNG TÂM / MÀN HÌNH</div>
                 <div id="seat-map-container"></div>
+            </div>
+        </div>
 
-                <div class="seat-legend" style="margin-top:2rem;">
-                    <div class="legend-item"><div class="legend-box" style="background:#f1f5f9; border:1px solid #cbd5e1;"></div> Ghế Thường</div>
-                    <div class="legend-item"><div class="legend-box" style="background:#fef3c7; border:1px solid #fde68a;"></div> Ghế VIP</div>
-                    <div class="legend-item"><div class="legend-box" style="background:var(--primary);"></div> Đang Chọn</div>
-                    <div class="legend-item"><div class="legend-box" style="background:#dc2626; border:1px solid #b91c1c;"></div> Đã Được Đặt</div>
+        <!-- SEPAY VIETQR PAYMENT MODAL -->
+        <div id="sepay-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.78); z-index:11000; align-items:center; justify-content:center; padding:1rem;">
+            <div style="background:#fff; border-radius:16px; max-width:460px; width:100%; padding:1.75rem; text-align:center; box-shadow:0 25px 50px rgba(0,0,0,0.3); position:relative;">
+                <button type="button" onclick="closeSepayModal()" style="position:absolute; top:14px; right:16px; background:none; border:none; font-size:1.5rem; cursor:pointer; color:#64748b;">&times;</button>
+                <span style="background:#dcfce7; color:#15803d; padding:0.3rem 0.75rem; border-radius:999px; font-size:0.8rem; font-weight:800;">SEPAY VIETQR TỰ ĐỘNG</span>
+                <h3 style="margin:0.75rem 0 0.25rem; font-size:1.25rem;">Quét Mã QR Để Thanh Toán</h3>
+                <div style="font-size:0.85rem; color:#64748b; margin-bottom:0.75rem;">Đơn hàng: <strong id="sp-order-code"></strong> • Hết hạn sau <strong id="sp-timer" style="color:#dc2626;">10:00</strong></div>
+                <img id="sp-qr-img" src="" alt="VietQR SePay" style="width:230px; height:230px; object-fit:contain; border:1px solid #e2e8f0; border-radius:12px; padding:8px; margin:0 auto 0.85rem; display:block;">
+                <div style="background:#f8fafc; border-radius:10px; padding:0.85rem; text-align:left; font-size:0.86rem; border:1px solid #e2e8f0; margin-bottom:1rem;">
+                    <div>Ngân hàng: <strong id="sp-bank"></strong></div>
+                    <div>Số tài khoản: <strong id="sp-acc"></strong> (<span id="sp-name"></span>)</div>
+                    <div>Số tiền: <strong id="sp-amount" style="color:#16a34a;"></strong></div>
+                    <div>Nội dung CK: <strong id="sp-content" style="color:#4f46e5;"></strong></div>
+                </div>
+                <div style="display:grid; gap:0.55rem;">
+                    <button type="button" id="sp-sandbox-btn" class="btn btn-primary" style="display:none; background:#16a34a; border-color:#16a34a;" onclick="confirmSepaySandbox()">
+                        <i class="fa-solid fa-bolt"></i> Mô phỏng đã nhận tiền SePay (Sandbox Dev)
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="cancelCurrentOrder()" style="color:#dc2626; border-color:#fecaca;">Hủy đơn & Giải phóng ghế</button>
                 </div>
             </div>
         </div>
@@ -201,11 +253,25 @@
         gsap.registerPlugin(ScrollTrigger);
 
         let currentEvent = null;
-        let seatPicker = null;
-        let selectedSeat = null;
+        let currentSeatMap = null;
+        let seatViewer = null;
+        let selectedSeats = [];
+        let selectedStanding = [];
+        let selectedTierCounts = new Map();
+        let holdInterval = null;
+        let sepayPollInterval = null;
+        let activeOrderCode = null;
         let selectedStar = 5;
 
         const eventId = new URLSearchParams(window.location.search).get('id');
+
+        document.querySelectorAll('.payment-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+                opt.classList.add('active');
+                opt.querySelector('input').checked = true;
+            });
+        });
 
         async function loadEventDetail() {
             if (!eventId) {
@@ -243,22 +309,29 @@
 
                 window.EventHubAscii?.ready(currentEvent);
 
-                // If seat map enabled and not admin, load seats
+                const tiers = currentEvent.ticketTypes || [];
+                const maxPerUser = currentEvent.maxTicketsPerUser || 1;
+                document.getElementById('cart-max-qty').textContent = maxPerUser;
+
+                if (tiers.length > 0 && !isAdmin) {
+                    document.getElementById('ticket-tiers-section').style.display = 'block';
+                    document.getElementById('tiers-limit-note').textContent = `Tối đa ${maxPerUser} vé / tài khoản`;
+                    renderTicketTiersList(tiers, !currentEvent.hasSeatMap);
+                }
+
+                // If seat map enabled and not admin, load Ticketbox Canvas 2D seatmap
                 if (currentEvent.hasSeatMap && !isAdmin) {
                     document.getElementById('seat-map-section').style.display = 'block';
-                    seatPicker = new SeatPicker('seat-map-container', (seat) => {
-                        selectedSeat = seat;
-                        const ind = document.getElementById('selected-seat-indicator');
-                        if (seat) {
-                            ind.style.display = 'block';
-                            document.getElementById('selected-seat-code').textContent = `${seat.seatCode} (${seat.seatType})`;
-                            if (!matchMedia("(prefers-reduced-motion: reduce)").matches) gsap.fromTo(ind, { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out" });
-                        } else {
-                            ind.style.display = 'none';
+                    currentSeatMap = await apiCall(`/events/public/${eventId}/seatmap`);
+                    seatViewer = new TicketboxSeatMapViewer('seat-map-container', {
+                        onSelectionChange: async ({ seats, standingItems }) => {
+                            selectedSeats = seats;
+                            selectedStanding = standingItems;
+                            updateCartSummary();
+                            await syncSeatHolds();
                         }
                     });
-                    const seats = await apiCall(`/events/public/${eventId}/seats`);
-                    seatPicker.render(seats);
+                    seatViewer.render(currentSeatMap);
                 } else {
                     document.getElementById('seat-map-section').style.display = 'none';
                 }
@@ -270,6 +343,20 @@
                 }
 
                 loadReviews();
+
+                const resumeCode = new URLSearchParams(window.location.search).get('resumeOrder');
+                if (resumeCode && user) {
+                    try {
+                        const order = await apiCall(`/orders/${resumeCode}`);
+                        if (order && order.paymentStatus === 'PENDING') {
+                            if (order.paymentMethod === 'VNPAY' && order.vnpayPaymentUrl) {
+                                window.location.href = order.vnpayPaymentUrl;
+                            } else if (order.paymentMethod === 'SEPAY') {
+                                openSepayModal(order);
+                            }
+                        }
+                    } catch (e) { /* ignore invalid resumeOrder */ }
+                }
                 
                 // ASCII owns the event content; keep existing motion only on secondary sections.
                 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -282,25 +369,166 @@
             }
         }
 
+        function renderTicketTiersList(tiers, allowDirectQty) {
+            const box = document.getElementById('ticket-tiers-list');
+            box.innerHTML = tiers.map(t => {
+                const priceText = Number(t.price || 0) > 0 ? formatCurrency(t.price) : 'Miễn phí';
+                const qty = selectedTierCounts.get(t.id) || 0;
+                const statusLabel = t.status === 'SOLD_OUT' ? '<span class="badge badge-full">Hết vé</span>'
+                    : (t.status === 'UPCOMING' ? '<span class="badge badge-draft">Sắp mở bán</span>'
+                    : (t.status === 'ENDED' ? '<span class="badge badge-completed">Ngừng bán</span>'
+                    : `<span class="badge badge-open">Còn ${t.remainingQuota}</span>`));
+                const stepper = allowDirectQty && t.status === 'BOOK_NOW' ? `
+                    <div class="qty-stepper">
+                        <button type="button" onclick="adjustDirectTier(${t.id}, -1)">-</button>
+                        <span id="tier-qty-${t.id}">${qty}</span>
+                        <button type="button" onclick="adjustDirectTier(${t.id}, 1)">+</button>
+                    </div>
+                ` : statusLabel;
+
+                return `
+                    <div class="tier-list-card">
+                        <div style="display:flex; align-items:center; gap:0.75rem;">
+                            <span style="width:14px; height:36px; border-radius:4px; background:${t.color || '#3b82f6'}; display:inline-block;"></span>
+                            <div>
+                                <div style="font-weight:800; font-size:1rem;">${t.name}</div>
+                                <div style="font-size:0.82rem; color:var(--text-secondary);">${t.description || 'Vé tham dự sự kiện'}</div>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:1rem;">
+                            <strong style="color:var(--primary); font-size:1.05rem;">${priceText}</strong>
+                            ${stepper}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function adjustDirectTier(tierId, delta) {
+            const tiers = currentEvent.ticketTypes || [];
+            const tier = tiers.find(t => t.id === tierId);
+            if (!tier) return;
+            const cur = selectedTierCounts.get(tierId) || 0;
+            const totalOther = Array.from(selectedTierCounts.entries()).reduce((a, [k, v]) => a + (k === tierId ? 0 : v), 0);
+            const maxAllowed = Math.min(tier.remainingQuota || 0, tier.maxQtyPerOrder || 6, (currentEvent.maxTicketsPerUser || 6) - totalOther);
+            const next = Math.max(0, Math.min(maxAllowed, cur + delta));
+            if (next === 0) selectedTierCounts.delete(tierId);
+            else selectedTierCounts.set(tierId, next);
+            const el = document.getElementById(`tier-qty-${tierId}`);
+            if (el) el.textContent = next;
+            updateCartSummary();
+        }
+
+        function updateCartSummary() {
+            const ind = document.getElementById('selected-seat-indicator');
+            const chipsBox = document.getElementById('cart-items-chips');
+            const countEl = document.getElementById('cart-qty-count');
+            const totalEl = document.getElementById('cart-total-amount');
+            const payBox = document.getElementById('payment-method-box');
+
+            let totalCount = selectedSeats.length;
+            let totalAmount = 0;
+            const chips = [];
+
+            selectedSeats.forEach(s => {
+                totalAmount += Number(s.price || 0);
+                chips.push(`<span class="cart-chip">${s.seatCode} <button type="button" onclick="seatViewer.removeSeat(${s.id})">&times;</button></span>`);
+            });
+            selectedStanding.forEach(item => {
+                totalCount += item.quantity;
+                totalAmount += Number(item.section.price || 0) * item.quantity;
+                chips.push(`<span class="cart-chip">${item.section.name} x${item.quantity} <button type="button" onclick="seatViewer.removeStanding(${item.section.id})">&times;</button></span>`);
+            });
+            selectedTierCounts.forEach((qty, tid) => {
+                const t = (currentEvent.ticketTypes || []).find(x => x.id === tid);
+                if (t && qty > 0) {
+                    totalCount += qty;
+                    totalAmount += Number(t.price || 0) * qty;
+                    chips.push(`<span class="cart-chip">${t.name} x${qty}</span>`);
+                }
+            });
+
+            if (totalCount === 0) {
+                ind.style.display = 'none';
+                payBox.style.display = 'none';
+                return;
+            }
+            ind.style.display = 'block';
+            chipsBox.innerHTML = chips.join('');
+            countEl.textContent = totalCount;
+            totalEl.textContent = totalAmount > 0 ? formatCurrency(totalAmount) : 'Miễn phí';
+            payBox.style.display = totalAmount > 0 ? 'block' : 'none';
+        }
+
+        async function syncSeatHolds() {
+            const user = getUser();
+            if (!user || (user.role !== 'ROLE_ATTENDEE' && user.role !== 'ATTENDEE')) return;
+            try {
+                const seatIds = selectedSeats.map(s => s.id);
+                const res = await apiCall(`/events/${currentEvent.id}/seat-holds`, 'POST', { seatIds });
+                if (res && res.remainingSeconds > 0) {
+                    startHoldCountdown(res.remainingSeconds);
+                } else {
+                    stopHoldCountdown();
+                }
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        function startHoldCountdown(seconds) {
+            stopHoldCountdown();
+            let left = Math.floor(seconds);
+            const bar = document.getElementById('hold-countdown-bar');
+            const timerEl = document.getElementById('hold-countdown-timer');
+            bar.style.display = 'flex';
+            const tick = () => {
+                const m = String(Math.floor(left / 60)).padStart(2, '0');
+                const s = String(left % 60).padStart(2, '0');
+                timerEl.textContent = `${m}:${s}`;
+                if (left <= 0) {
+                    stopHoldCountdown();
+                    showToast('Hết thời gian giữ chỗ, vui lòng chọn lại ghế', 'warning');
+                    loadEventDetail();
+                }
+                left--;
+            };
+            tick();
+            holdInterval = setInterval(tick, 1000);
+        }
+
+        function stopHoldCountdown() {
+            if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
+            const bar = document.getElementById('hold-countdown-bar');
+            if (bar) bar.style.display = 'none';
+        }
+
         async function handleRegistration() {
             const user = getUser();
             if (!user) {
                 window.location.href = `/login.html?redirect=${encodeURIComponent(window.location.href)}`;
                 return;
             }
-
-            if (user.role === 'ROLE_ADMIN' || user.role === 'ADMIN') {
-                showToast('Tài khoản Quản trị viên không tham gia đăng ký sự kiện!', 'error');
+            if (user.role === 'ROLE_ADMIN' || user.role === 'ADMIN' || user.role === 'ROLE_ORGANIZER' || user.role === 'ORGANIZER') {
+                showToast('Chỉ tài khoản Người tham dự mới có thể đặt vé!', 'error');
                 return;
             }
 
-            if (user.role === 'ROLE_ORGANIZER' || user.role === 'ORGANIZER') {
-                showToast('Tài khoản Ban tổ chức không tham gia đăng ký sự kiện!', 'error');
+            const hasTiers = (currentEvent.ticketTypes || []).length > 0;
+            const seatIds = selectedSeats.map(s => s.id);
+            const standingItems = selectedStanding.map(x => ({
+                sectionId: x.section.id,
+                ticketTypeId: x.section.ticketTypeId,
+                quantity: x.quantity
+            }));
+            const tierItems = Array.from(selectedTierCounts.entries()).map(([ticketTypeId, quantity]) => ({ ticketTypeId, quantity }));
+
+            if (currentEvent.hasSeatMap && seatIds.length === 0 && standingItems.length === 0) {
+                showToast('Vui lòng chọn ít nhất một ghế ngồi hoặc khu vực trên sơ đồ!', 'error');
                 return;
             }
-
-            if (currentEvent.hasSeatMap && !selectedSeat) {
-                showToast('Vui lòng nhấp chọn một chỗ ngồi trên sơ đồ trước khi đăng ký!', 'error');
+            if (!currentEvent.hasSeatMap && hasTiers && tierItems.length === 0) {
+                showToast('Vui lòng chọn số lượng hạng vé muốn đặt!', 'error');
                 return;
             }
 
@@ -309,21 +537,108 @@
                 regBtn.disabled = true;
                 regBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang xử lý...';
 
-                const payload = {
+                // Legacy single registration path for free no-tier events
+                if (!hasTiers && seatIds.length <= 1 && standingItems.length === 0) {
+                    await apiCall('/registrations', 'POST', {
+                        eventId: currentEvent.id,
+                        seatId: seatIds[0] || null
+                    });
+                    showToast('Đăng ký thành công! Đang mở vé điện tử...', 'success');
+                    setTimeout(() => { window.location.href = '/my-tickets.html'; }, 1000);
+                    return;
+                }
+
+                const payRadio = document.querySelector('input[name="payMethod"]:checked');
+                const paymentMethod = payRadio ? payRadio.value : 'SEPAY';
+                const order = await apiCall('/orders/checkout', 'POST', {
                     eventId: currentEvent.id,
-                    seatId: selectedSeat ? selectedSeat.id : null
-                };
+                    seatIds,
+                    standingItems,
+                    tierItems,
+                    paymentMethod
+                });
 
-                const ticket = await apiCall('/registrations', 'POST', payload);
-                showToast('Đăng ký thành công! Đang mở vé điện tử...', 'success');
-                setTimeout(() => {
-                    window.location.href = '/my-tickets.html';
-                }, 1200);
-
+                if (order.paymentStatus === 'PAID') {
+                    showToast('Đặt vé thành công! Đang mở vé QR của bạn...', 'success');
+                    setTimeout(() => { window.location.href = '/my-tickets.html'; }, 1000);
+                    return;
+                }
+                if (order.paymentMethod === 'VNPAY' && order.vnpayPaymentUrl) {
+                    window.location.href = order.vnpayPaymentUrl;
+                    return;
+                }
+                if (order.paymentMethod === 'SEPAY') {
+                    openSepayModal(order);
+                }
             } catch (err) {
                 showToast(err.message, 'error');
                 regBtn.disabled = false;
-                regBtn.innerHTML = '<i class="fa-solid fa-check-to-slot"></i> Đăng Ký Tham Gia';
+                regBtn.innerHTML = '<i class="fa-solid fa-check-to-slot"></i> Đăng Ký / Đặt Vé';
+            }
+        }
+
+        function openSepayModal(order) {
+            activeOrderCode = order.orderCode;
+            document.getElementById('sp-order-code').textContent = order.orderCode;
+            document.getElementById('sp-qr-img').src = order.sepayQrUrl;
+            document.getElementById('sp-bank').textContent = order.sepayBankCode;
+            document.getElementById('sp-acc').textContent = order.sepayAccountNumber;
+            document.getElementById('sp-name').textContent = order.sepayAccountName;
+            document.getElementById('sp-amount').textContent = formatCurrency(order.totalAmount);
+            document.getElementById('sp-content').textContent = order.sepayTransferContent;
+            document.getElementById('sp-sandbox-btn').style.display = order.sandboxEnabled ? 'block' : 'none';
+            document.getElementById('sepay-modal').style.display = 'flex';
+
+            let left = Math.max(1, Math.floor(order.remainingSeconds || 600));
+            const timerEl = document.getElementById('sp-timer');
+            if (sepayPollInterval) clearInterval(sepayPollInterval);
+            sepayPollInterval = setInterval(async () => {
+                left = Math.max(0, left - 3);
+                timerEl.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+                try {
+                    const latest = await apiCall(`/orders/${activeOrderCode}`);
+                    if (latest.paymentStatus === 'PAID') {
+                        closeSepayModal();
+                        showToast('Đã nhận thanh toán SePay! Đang chuyển tới vé của bạn...', 'success');
+                        setTimeout(() => { window.location.href = '/my-tickets.html'; }, 900);
+                    } else if (latest.paymentStatus === 'EXPIRED' || latest.paymentStatus === 'CANCELLED') {
+                        closeSepayModal();
+                        showToast('Đơn hàng đã hết hạn hoặc bị hủy', 'warning');
+                        loadEventDetail();
+                    }
+                } catch (e) { /* ignore transient poll */ }
+            }, 3000);
+        }
+
+        function closeSepayModal() {
+            if (sepayPollInterval) { clearInterval(sepayPollInterval); sepayPollInterval = null; }
+            document.getElementById('sepay-modal').style.display = 'none';
+            const regBtn = document.getElementById('register-btn');
+            regBtn.disabled = false;
+            regBtn.innerHTML = '<i class="fa-solid fa-check-to-slot"></i> Đăng Ký / Đặt Vé';
+        }
+
+        async function confirmSepaySandbox() {
+            if (!activeOrderCode) return;
+            try {
+                await apiCall(`/orders/${activeOrderCode}/sandbox-confirm`, 'POST');
+                closeSepayModal();
+                showToast('Mô phỏng thanh toán SePay thành công!', 'success');
+                setTimeout(() => { window.location.href = '/my-tickets.html'; }, 800);
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        async function cancelCurrentOrder() {
+            if (!activeOrderCode) { closeSepayModal(); return; }
+            try {
+                await apiCall(`/orders/${activeOrderCode}/cancel`, 'POST');
+                closeSepayModal();
+                showToast('Đã hủy đơn hàng và giải phóng ghế', 'info');
+                loadEventDetail();
+            } catch (err) {
+                showToast(err.message, 'error');
             }
         }
 
@@ -383,6 +698,20 @@
                 document.getElementById('review-comment').value = '';
                 document.getElementById('review-form-box').style.display = 'none';
                 loadReviews();
+
+                const resumeCode = new URLSearchParams(window.location.search).get('resumeOrder');
+                if (resumeCode && user) {
+                    try {
+                        const order = await apiCall(`/orders/${resumeCode}`);
+                        if (order && order.paymentStatus === 'PENDING') {
+                            if (order.paymentMethod === 'VNPAY' && order.vnpayPaymentUrl) {
+                                window.location.href = order.vnpayPaymentUrl;
+                            } else if (order.paymentMethod === 'SEPAY') {
+                                openSepayModal(order);
+                            }
+                        }
+                    } catch (e) { /* ignore invalid resumeOrder */ }
+                }
             } catch (err) {
                 showToast(err.message, 'error');
             }

@@ -43,3 +43,6 @@ buildNumber.properties
 
 # Project specific
 uploads/
+**/node_modules/
+.next/
+.turbo/

@@ -128,6 +128,27 @@
                         <span class="stat-label">Số Dư Còn Lại</span>
                         <div id="fin-remaining" class="stat-value" style="color:var(--success);">-</div>
                     </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Doanh Thu Bán Vé</span>
+                        <div id="fin-ticket-revenue" class="stat-value" style="color:#2dc275;">-</div>
+                    </div>
+                </div>
+
+                <div class="card" id="tier-revenue-card" style="margin-bottom:1.5rem; display:none;">
+                    <h3 style="font-size:1.1rem; font-weight:700; margin:0 0 0.85rem;">Thống Kê Vé Bán & Doanh Thu Theo Hạng Vé</h3>
+                    <div class="table-wrapper" style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Hạng Vé</th>
+                                    <th>Đơn Giá</th>
+                                    <th>Đã Bán / Quota</th>
+                                    <th>Doanh Thu</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tier-revenue-body"></tbody>
+                        </table>
+                    </div>
                 </div>
 
                 <!-- EXPENSES TABLE & ADD FORM -->
@@ -263,6 +284,23 @@
                 document.getElementById('fin-estimated').textContent = formatCurrency(fin.estimatedBudget);
                 document.getElementById('fin-used').textContent = formatCurrency(fin.totalUsedBudget);
                 document.getElementById('fin-remaining').textContent = formatCurrency(fin.remainingBudget);
+                document.getElementById('fin-ticket-revenue').textContent = formatCurrency(fin.totalTicketRevenue || 0);
+
+                const tierCard = document.getElementById('tier-revenue-card');
+                const tierBody = document.getElementById('tier-revenue-body');
+                if (fin.tierRevenues && fin.tierRevenues.length > 0) {
+                    tierCard.style.display = 'block';
+                    tierBody.innerHTML = fin.tierRevenues.map(tr => `
+                        <tr>
+                            <td><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${tr.color || '#3b82f6'}; margin-right:6px;"></span><strong>${tr.ticketTypeName}</strong></td>
+                            <td>${Number(tr.unitPrice || 0) > 0 ? formatCurrency(tr.unitPrice) : 'Miễn phí'}</td>
+                            <td><strong>${tr.soldCount}</strong> / ${tr.quota}</td>
+                            <td style="color:#16a34a; font-weight:700;">${formatCurrency(tr.revenue || 0)}</td>
+                        </tr>
+                    `).join('');
+                } else {
+                    tierCard.style.display = 'none';
+                }
 
                 const tbody = document.getElementById('expenses-table-body');
                 if (fin.expenses && fin.expenses.length > 0) {

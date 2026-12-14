@@ -7,6 +7,7 @@
     <title>Tạo Sự Kiện Mới - Ban Tổ Chức</title>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/seat-map-studio.css">
     <style>
         .form-row {
             display: grid;
@@ -139,33 +140,8 @@
                             </div>
                         </div>
 
-                        <!-- SEAT CONFIGURATION -->
-                        <div
-                            style="background:#f8fafc; border:1px solid var(--border-color); border-radius:8px; padding:1.25rem; margin-bottom:1.5rem;">
-                            <label
-                                style="display:flex; align-items:center; gap:0.5rem; font-weight:700; cursor:pointer;">
-                                <input type="checkbox" id="hasSeatMap" onchange="toggleSeatMapInputs(this.checked)">
-                                Áp dụng Sơ đồ Chọn Ghế Ngồi Cố Định (Seat Map)
-                            </label>
-
-                            <div id="seat-map-config"
-                                style="display:none; margin-top:1rem; grid-template-columns:1fr 1fr; gap:1rem;">
-                                <div class="form-group">
-                                    <label for="seatRows">Số hàng ghế (Rows)</label>
-                                    <input type="number" id="seatRows" class="form-control" min="1" max="26" value="5"
-                                        placeholder="Tối đa 26 hàng (A - Z)">
-                                </div>
-                                <div class="form-group">
-                                    <label for="seatCols">Số ghế mỗi hàng (Cols)</label>
-                                    <input type="number" id="seatCols" class="form-control" min="1" max="30" value="10"
-                                        placeholder="Số ghế trên một hàng">
-                                </div>
-                                <div style="grid-column:1/-1; font-size:0.85rem; color:var(--text-secondary);">
-                                    ℹ️ Hệ thống sẽ tự động sinh mã ghế (A1, A2... B1...) và thiết lập 2 hàng đầu tiên là
-                                    hàng ghế VIP.
-                                </div>
-                            </div>
-                        </div>
+                        <!-- SEAT & TICKET TIERS STUDIO -->
+                        <div id="event-form-studio-mount"></div>
 
                         <div class="form-group" style="margin-bottom:1.5rem;">
                             <label for="description">Mô tả nội dung chương trình</label>
@@ -185,8 +161,15 @@
 
     <script src="/js/api.js"></script>
     <script src="/js/auth.js"></script>
+    <script src="/js/seat-map-studio.js"></script>
     <script>
         requireAuth(['ROLE_ORGANIZER']);
+
+        const eventFormStudio = new SeatMapStudioManager({
+            prefix: 'form',
+            mountId: 'event-form-studio-mount',
+            maxAttendeesInputId: 'maxAttendees'
+        });
 
         async function loadCategories() {
             try {
@@ -261,9 +244,7 @@
             e.preventDefault();
             const btn = document.getElementById('submit-btn');
 
-            const hasSeatMap = document.getElementById('hasSeatMap').checked;
-            const rows = hasSeatMap ? parseInt(document.getElementById('seatRows').value) : 0;
-            const cols = hasSeatMap ? parseInt(document.getElementById('seatCols').value) : 0;
+            const studioExtras = eventFormStudio.buildPayloadExtras();
 
             const payload = {
                 title: document.getElementById('title').value.trim(),
@@ -271,13 +252,17 @@
                 location: document.getElementById('location').value.trim(),
                 startTime: document.getElementById('startTime').value,
                 endTime: document.getElementById('endTime').value,
-                maxAttendees: parseInt(document.getElementById('maxAttendees').value),
+                maxAttendees: studioExtras.maxAttendees || parseInt(document.getElementById('maxAttendees').value),
                 estimatedBudget: document.getElementById('budget') && document.getElementById('budget').value ? parseFloat(document.getElementById('budget').value) : 0,
                 bannerUrl: document.getElementById('bannerUrl').value.trim() || null,
                 description: document.getElementById('description').value.trim(),
-                hasSeatMap: hasSeatMap,
-                seatRows: rows,
-                seatCols: cols
+                hasSeatMap: studioExtras.hasSeatMap,
+                seatMapMode: studioExtras.seatMapMode,
+                seatRows: studioExtras.seatRows,
+                seatCols: studioExtras.seatCols,
+                maxTicketsPerUser: studioExtras.maxTicketsPerUser,
+                ticketTypes: studioExtras.ticketTypes,
+                seatMapConfig: studioExtras.seatMapConfig
             };
 
             try {

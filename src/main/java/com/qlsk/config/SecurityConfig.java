@@ -56,10 +56,12 @@ public class SecurityConfig {
                 // Static resources & frontend pages
                 .requestMatchers("/", "/index.html", "/login.html", "/register.html", 
                                  "/event-detail.html", "/my-tickets.html", "/profile.html", "/registered-events.html",
+                                 "/payment-result.html", "/payment-vnpay-sandbox.html",
                                  "/organizer/**", "/admin/**",
                                  "/css/**", "/js/**", "/images/**", "/uploads/**", "/favicon.ico", "/error").permitAll()
-                // Public auth and public event APIs
+                // Public auth, payment callbacks and public event APIs
                 .requestMatchers("/api/auth/**", "/api/upload/**").permitAll()
+                .requestMatchers("/api/payments/sepay/webhook", "/api/payments/vnpay/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/categories/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/events/public/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/feedbacks/event/**").permitAll()
@@ -72,6 +74,8 @@ public class SecurityConfig {
                 
                 // Registered Attendee and common authenticated endpoints
                 .requestMatchers("/api/registrations/**").authenticated()
+                .requestMatchers("/api/orders/**").authenticated()
+                .requestMatchers("/api/events/*/seat-holds").authenticated()
                 .requestMatchers("/api/users/profile").authenticated()
                 .requestMatchers("/api/feedbacks/**").authenticated()
                 

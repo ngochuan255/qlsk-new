@@ -7,6 +7,7 @@
     <title>Quản Lý Sự Kiện - Ban Tổ Chức</title>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/seat-map-studio.css">
     <style>
         .table-wrapper {
             overflow-x: auto;
@@ -349,27 +350,8 @@
                         </div>
                     </div>
 
-                    <!-- SEAT CONFIGURATION -->
-                    <div style="background:#f8fafc; border:1px solid var(--border-color); border-radius:8px; padding:1.25rem; margin-bottom:1.5rem;">
-                        <label style="display:flex; align-items:center; gap:0.5rem; font-weight:700; cursor:pointer;">
-                            <input type="checkbox" id="create-hasSeatMap" onchange="toggleCreateSeatMapInputs(this.checked)">
-                            Áp dụng Sơ đồ Chọn Ghế Ngồi Cố Định (Seat Map)
-                        </label>
-
-                        <div id="create-seat-map-config"
-                            style="display:none; margin-top:1rem; grid-template-columns:1fr 1fr; gap:1rem;">
-                            <div class="form-group">
-                                <label for="create-seatRows">Số hàng ghế (Rows)</label>
-                                <input type="number" id="create-seatRows" class="form-control" min="1" max="26" value="5"
-                                    placeholder="Tối đa 26 hàng (A - Z)">
-                            </div>
-                            <div class="form-group">
-                                <label for="create-seatCols">Số ghế mỗi hàng (Cols)</label>
-                                <input type="number" id="create-seatCols" class="form-control" min="1" max="30" value="10"
-                                    placeholder="Tối đa 30 ghế (1 - 30)">
-                            </div>
-                        </div>
-                    </div>
+                    <!-- SEAT & TICKET TIERS STUDIO -->
+                    <div id="create-event-studio-mount"></div>
 
                     <div class="form-group" style="margin-bottom:0;">
                         <label for="create-event-desc">Mô tả sự kiện</label>
@@ -471,6 +453,8 @@
                         </div>
                     </div>
 
+                    <div id="edit-event-studio-mount"></div>
+
                     <div class="form-group" style="margin-bottom:0;">
                         <label for="edit-event-desc">Mô tả sự kiện</label>
                         <textarea id="edit-event-desc" class="form-control" rows="4"
@@ -490,11 +474,14 @@
     <script src="/js/api.js"></script>
     <script src="/js/auth.js"></script>
     <script src="/js/event-permissions.js"></script>
+    <script src="/js/seat-map-studio.js"></script>
     <script>
         requireAuth(['ROLE_ORGANIZER']);
 
         let allEventsData = [];
         let allCategoriesData = [];
+        let createStudio = null;
+        let editStudio = null;
 
         async function loadCategories() {
             try {
@@ -543,6 +530,7 @@
                         <td style="text-align:center;">
                             <div style="display:inline-flex; gap:0.4rem; align-items:center; justify-content:center; flex-wrap:wrap;">
                                 <button onclick="openEditEventModal(${e.id})" class="btn btn-outline btn-sm" ${mutationDisabled}>Sửa</button>
+                                <button onclick="openOpsSeatBlockModal(${e.id})" class="btn btn-outline btn-sm" ${!e.hasSeatMap ? 'style="display:none;"' : ''} title="Khóa / Mở khóa ghế kỹ thuật">Ghế</button>
                                 <button onclick="deleteEvent(${e.id}, '${safeTitle}')" class="btn btn-outline btn-sm" style="color:var(--danger); border-color:var(--danger);" ${mutationDisabled}>Xóa</button>
                             </div>
                         </td>
@@ -567,7 +555,7 @@
                         status === 'COMPLETED' ? 'badge-completed' : 'badge-draft';
         }
 
-        function openEditEventModal(id) {
+        async function openEditEventModal(id) {
             const ev = allEventsData.find(e => e.id === id);
             const reason = getEventMutationBlockReason(ev);
             if (reason) { showToast(reason, 'error'); return; }
@@ -612,6 +600,17 @@
             }
             if (ev.endTime) {
                 document.getElementById('edit-event-end').value = ev.endTime.slice(0, 16);
+            }
+
+            editStudio = new SeatMapStudioManager({
+                prefix: 'edit',
+                mountId: 'edit-event-studio-mount'
+            });
+            try {
+                const seatMapDto = await apiCall(`/events/public/${ev.id}/seatmap`);
+                editStudio.loadFromEvent(ev, seatMapDto);
+            } catch (err) {
+                editStudio.loadFromEvent(ev, null);
             }
 
             document.getElementById('event-edit-modal').style.display = 'flex';
@@ -692,6 +691,8 @@
                 return;
             }
 
+            const studioExtras = editStudio ? editStudio.buildPayloadExtras() : {};
+
             const payload = {
                 title: document.getElementById('edit-event-title').value.trim(),
                 categoryId: parseInt(document.getElementById('edit-event-category').value),
@@ -701,7 +702,14 @@
                 location: document.getElementById('edit-event-location').value.trim(),
                 estimatedBudget: document.getElementById('edit-event-budget') && document.getElementById('edit-event-budget').value ? parseFloat(document.getElementById('edit-event-budget').value) : 0,
                 bannerUrl: document.getElementById('edit-event-banner').value.trim(),
-                description: document.getElementById('edit-event-desc').value.trim()
+                description: document.getElementById('edit-event-desc').value.trim(),
+                hasSeatMap: studioExtras.hasSeatMap,
+                seatMapMode: studioExtras.seatMapMode,
+                seatRows: studioExtras.seatRows,
+                seatCols: studioExtras.seatCols,
+                maxTicketsPerUser: studioExtras.maxTicketsPerUser,
+                ticketTypes: studioExtras.ticketTypes,
+                seatMapConfig: studioExtras.seatMapConfig
             };
 
             const btn = document.getElementById('edit-event-submit-btn');
@@ -764,10 +772,11 @@
             const bannerFileInput = document.getElementById('create-event-banner-file');
             if (bannerFileInput) bannerFileInput.value = '';
 
-            const chkSeat = document.getElementById('create-hasSeatMap');
-            if (chkSeat) chkSeat.checked = false;
-            const seatMapConfig = document.getElementById('create-seat-map-config');
-            if (seatMapConfig) seatMapConfig.style.display = 'none';
+            createStudio = new SeatMapStudioManager({
+                prefix: 'create',
+                mountId: 'create-event-studio-mount',
+                maxAttendeesInputId: 'create-event-max'
+            });
 
             document.getElementById('event-create-modal').style.display = 'flex';
         }
@@ -848,9 +857,7 @@
                 return;
             }
 
-            const hasSeatMap = document.getElementById('create-hasSeatMap').checked;
-            const rows = hasSeatMap ? parseInt(document.getElementById('create-seatRows').value) : 0;
-            const cols = hasSeatMap ? parseInt(document.getElementById('create-seatCols').value) : 0;
+            const studioExtras = createStudio ? createStudio.buildPayloadExtras() : { hasSeatMap: false, seatRows: 0, seatCols: 0 };
 
             const payload = {
                 title: document.getElementById('create-event-title').value.trim(),
@@ -858,13 +865,17 @@
                 location: document.getElementById('create-event-location').value.trim(),
                 startTime: startTime,
                 endTime: endTime,
-                maxAttendees: parseInt(document.getElementById('create-event-max').value),
+                maxAttendees: studioExtras.maxAttendees || parseInt(document.getElementById('create-event-max').value),
                 estimatedBudget: document.getElementById('create-event-budget') && document.getElementById('create-event-budget').value ? parseFloat(document.getElementById('create-event-budget').value) : 0,
                 bannerUrl: document.getElementById('create-event-banner').value.trim() || null,
                 description: document.getElementById('create-event-desc').value.trim(),
-                hasSeatMap: hasSeatMap,
-                seatRows: rows,
-                seatCols: cols
+                hasSeatMap: studioExtras.hasSeatMap,
+                seatMapMode: studioExtras.seatMapMode,
+                seatRows: studioExtras.seatRows,
+                seatCols: studioExtras.seatCols,
+                maxTicketsPerUser: studioExtras.maxTicketsPerUser,
+                ticketTypes: studioExtras.ticketTypes,
+                seatMapConfig: studioExtras.seatMapConfig
             };
 
             try {
@@ -880,6 +891,63 @@
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'Tạo Sự Kiện';
+            }
+        }
+
+        async function openOpsSeatBlockModal(eventId) {
+            let modal = document.getElementById('ops-seat-block-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'ops-seat-block-modal';
+                modal.className = 'modal-overlay';
+                modal.innerHTML = `
+                    <div class="modal-box modal-box-lg">
+                        <div class="modal-header">
+                            <h3>Quản Lý Khóa / Mở Khóa Ghế Kỹ Thuật</h3>
+                            <button type="button" class="modal-close" onclick="document.getElementById('ops-seat-block-modal').style.display='none'">&times;</button>
+                        </div>
+                        <div class="modal-body-scrollable">
+                            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1rem;">Nhấp vào ghế trống (Available) để Khóa kỹ thuật, hoặc ghế đang Khóa (Blocked) để Mở bán lại.</p>
+                            <div id="ops-seat-grid" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+            const grid = document.getElementById('ops-seat-grid');
+            grid.innerHTML = 'Đang tải danh sách ghế...';
+            modal.style.display = 'flex';
+            try {
+                const seats = await apiCall(`/events/public/${eventId}/seats`);
+                const renderGrid = (list) => {
+                    grid.innerHTML = list.map(s => {
+                        const isBooked = s.status === 'BOOKED' || s.status === 'HELD';
+                        const isBlocked = s.status === 'BLOCKED';
+                        const bg = isBooked ? '#dc2626' : (isBlocked ? '#475569' : (s.color || '#2dc275'));
+                        const label = isBooked ? 'Đã đặt' : (isBlocked ? 'Đang khóa' : 'Trống');
+                        return `<button type="button" ${isBooked ? 'disabled' : ''} data-seat-id="${s.id}" data-blocked="${isBlocked}"
+                            style="min-width:84px; padding:0.45rem 0.6rem; border-radius:8px; border:none; color:#fff; background:${bg}; cursor:${isBooked ? 'not-allowed' : 'pointer'}; font-size:0.78rem; font-weight:700;">
+                            ${s.seatCode}<br><span style="font-weight:400; font-size:0.7rem;">${label}</span>
+                        </button>`;
+                    }).join('');
+                    grid.querySelectorAll('button[data-seat-id]:not([disabled])').forEach(btn => {
+                        btn.onclick = async () => {
+                            const seatId = Number(btn.dataset.seatId);
+                            const nextBlock = btn.dataset.blocked !== 'true';
+                            try {
+                                await apiCall(`/organizer/events/${eventId}/seats/block`, 'PATCH', { seatIds: [seatId], blocked: nextBlock });
+                                const refreshed = await apiCall(`/events/public/${eventId}/seats`);
+                                renderGrid(refreshed);
+                                loadEvents();
+                            } catch (err) {
+                                showToast(err.message, 'error');
+                            }
+                        };
+                    });
+                };
+                renderGrid(seats);
+            } catch (err) {
+                grid.innerHTML = `<span style="color:var(--danger);">${err.message}</span>`;
             }
         }
 

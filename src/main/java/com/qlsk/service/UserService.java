@@ -244,6 +244,10 @@ public class UserService {
             "DELETE FROM registrations WHERE user_id = :userId"
         ).setParameter("userId", targetUserId).executeUpdate();
 
+        entityManager.createNativeQuery(
+            "DELETE FROM ticket_orders WHERE user_id = :userId"
+        ).setParameter("userId", targetUserId).executeUpdate();
+
         // 6. Xóa các sự kiện do người này tổ chức (kèm toàn bộ dữ liệu phụ thuộc như check-in, vé, ghế, phản hồi, chi phí)
         entityManager.flush();
         entityManager.clear();

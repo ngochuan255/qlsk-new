@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class CheckInDtos {
@@ -33,6 +34,10 @@ public class CheckInDtos {
         private String attendeeName;
         private String attendeeEmail;
         private String seatCode;
+        private String ticketTypeName;
+        private String ticketTypeColor;
+        private String sectionName;
+        private BigDecimal unitPrice;
         private LocalDateTime checkInTime;
     }
 }

@@ -4,9 +4,11 @@ import com.qlsk.dto.CheckInDtos.*;
 import com.qlsk.entity.*;
 import com.qlsk.repository.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Service
@@ -26,6 +28,11 @@ public class CheckInService {
         Event event = eventRepository.findById(request.getEventId())
                 .orElseThrow(() -> new RuntimeException("Sự kiện không tồn tại"));
 
+        boolean isAdmin = operator.getRole() != null && "ROLE_ADMIN".equals(operator.getRole().getName());
+        if (!isAdmin && (event.getOrganizer() == null || !event.getOrganizer().getId().equals(operatorId))) {
+            throw new AccessDeniedException("Bạn chỉ có thể check-in cho sự kiện do mình tổ chức");
+        }
+
         // Find registration by QR code token
         Registration registration = registrationRepository.findByQrCodeToken(request.getQrCodeToken().trim())
                 .orElseThrow(() -> new RuntimeException("Mã QR không hợp lệ hoặc không tồn tại trong hệ thống!"));
@@ -35,6 +42,12 @@ public class CheckInService {
             throw new RuntimeException("Mã QR này thuộc về sự kiện khác: '" + registration.getEvent().getTitle() + "'");
         }
 
+        if (registration.getStatus() == RegistrationStatus.PENDING_PAYMENT) {
+            throw new RuntimeException("Vé này chưa hoàn tất thanh toán!");
+        }
+        if (registration.getStatus() == RegistrationStatus.EXPIRED) {
+            throw new RuntimeException("Vé này đã hết hạn giữ chỗ!");
+        }
         // Check if registration is active
         if (registration.getStatus() == RegistrationStatus.CANCELLED) {
             throw new RuntimeException("Lượt đăng ký này đã bị hủy trước đó!");
@@ -57,7 +70,12 @@ public class CheckInService {
 
         CheckIn savedCheckIn = checkInRepository.save(checkIn);
 
-        String seatCode = registration.getSeat() != null ? registration.getSeat().getSeatCode() : "Tự do";
+        String seatCode = registration.getSeat() != null
+                ? registration.getSeat().getSeatCode()
+                : (registration.getSection() != null ? registration.getSection().getName() + " (Khu đứng)" : "Tự do");
+        TicketType tt = registration.getTicketType();
+        VenueSection sec = registration.getSection() != null ? registration.getSection()
+                : (registration.getSeat() != null ? registration.getSeat().getSection() : null);
 
         return CheckInResponseDto.builder()
                 .success(true)
@@ -67,6 +85,10 @@ public class CheckInService {
                 .attendeeName(registration.getUser().getFullName())
                 .attendeeEmail(registration.getUser().getEmail())
                 .seatCode(seatCode)
+                .ticketTypeName(tt != null ? tt.getName() : (registration.getSeat() != null ? registration.getSeat().getSeatType() : "Tiêu chuẩn"))
+                .ticketTypeColor(tt != null ? tt.getColor() : "#4f46e5")
+                .sectionName(sec != null ? sec.getName() : null)
+                .unitPrice(registration.getUnitPrice() != null ? registration.getUnitPrice() : BigDecimal.ZERO)
                 .checkInTime(savedCheckIn.getCheckInTime())
                 .build();
     }
