@@ -1,0 +1,58 @@
+[
+  {
+    "id": "uc14-man-hinh-danh-sach",
+    "title": "UC14 Màn hình sự kiện đã đăng ký",
+    "kind": "Thiết kế màn hình",
+    "svg": "uc14-man-hinh-danh-sach.svg",
+    "png": "uc14-man-hinh-danh-sach.png"
+  },
+  {
+    "id": "uc14-hop-thoai-ma-qr",
+    "title": "UC14 Hộp thoại vé hợp lệ và vé đã hủy",
+    "kind": "Thiết kế màn hình",
+    "svg": "uc14-hop-thoai-ma-qr.svg",
+    "png": "uc14-hop-thoai-ma-qr.png"
+  },
+  {
+    "id": "uc16-man-hinh-tram",
+    "title": "UC16 Màn hình trạm check-in",
+    "kind": "Thiết kế màn hình",
+    "svg": "uc16-man-hinh-tram.svg",
+    "png": "uc16-man-hinh-tram.png"
+  },
+  {
+    "id": "uc16-ket-qua-checkin",
+    "title": "UC16 Kết quả thành công và từ chối check-in",
+    "kind": "Thiết kế màn hình",
+    "svg": "uc16-ket-qua-checkin.svg",
+    "png": "uc16-ket-qua-checkin.png"
+  },
+  {
+    "id": "uc14-lop-man-hinh",
+    "title": "UC14 Biểu đồ lớp màn hình",
+    "kind": "Biểu đồ lớp màn hình",
+    "svg": "uc14-lop-man-hinh.svg",
+    "png": "uc14-lop-man-hinh.png"
+  },
+  {
+    "id": "uc16-lop-man-hinh",
+    "title": "UC16 Biểu đồ lớp màn hình",
+    "kind": "Biểu đồ lớp màn hình",
+    "svg": "uc16-lop-man-hinh.svg",
+    "png": "uc16-lop-man-hinh.png"
+  },
+  {
+    "id": "uc14-cong-tac-man-hinh",
+    "title": "UC14 Biểu đồ cộng tác luồng màn hình",
+    "kind": "Biểu đồ cộng tác",
+    "svg": "uc14-cong-tac-man-hinh.svg",
+    "png": "uc14-cong-tac-man-hinh.png"
+  },
+  {
+    "id": "uc16-cong-tac-man-hinh",
+    "title": "UC16 Biểu đồ cộng tác luồng màn hình",
+    "kind": "Biểu đồ cộng tác",
+    "svg": "uc16-cong-tac-man-hinh.svg",
+    "png": "uc16-cong-tac-man-hinh.png"
+  }
+]

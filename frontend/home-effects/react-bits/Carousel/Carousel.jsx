@@ -210,6 +210,7 @@ export default function Carousel({
   initialIndex = 0,
   theme = 'dark',
   onChange,
+  controlComponent: Control = 'button',
   className = '',
   style
 }) {
@@ -638,7 +639,7 @@ export default function Carousel({
   const controlsNode = controls ? (
     <div className="carousel-controls" style={{ width: cardWidth }}>
       {arrows && (
-        <button
+        <Control
           type="button"
           className="carousel-arrow"
           aria-label="Sự kiện trước"
@@ -646,7 +647,7 @@ export default function Carousel({
           onClick={() => engineRef.current?.step(-1)}
         >
           <Chevron flip />
-        </button>
+        </Control>
       )}
 
       {indicator === 'dots' && (
@@ -704,7 +705,7 @@ export default function Carousel({
       )}
 
       {arrows && (
-        <button
+        <Control
           type="button"
           className="carousel-arrow"
           aria-label="Sự kiện tiếp theo"
@@ -712,7 +713,7 @@ export default function Carousel({
           onClick={() => engineRef.current?.step(1)}
         >
           <Chevron />
-        </button>
+        </Control>
       )}
     </div>
   ) : null;

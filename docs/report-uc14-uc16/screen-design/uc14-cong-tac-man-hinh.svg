@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1040" viewBox="0 0 1120 1040">
+<title>UC14 Biểu đồ cộng tác luồng màn hình</title>
+<rect width="100%" height="100%" fill="white"/>
+<circle cx="560" cy="35" r="14" fill="#7CCEEE" stroke="#111111"/>
+<line x1="560" y1="49" x2="560" y2="92" stroke="#111111" stroke-width="1.4"/>
+<line x1="537" y1="64" x2="583" y2="64" stroke="#111111" stroke-width="1.4"/>
+<line x1="560" y1="92" x2="537" y2="118" stroke="#111111" stroke-width="1.4"/>
+<line x1="560" y1="92" x2="583" y2="118" stroke="#111111" stroke-width="1.4"/>
+<text x="560" y="146" font-family="Arial, sans-serif" font-size="21" font-weight="bold" text-anchor="middle" fill="#0F172A">Người tham gia</text>
+<line x1="560" y1="150" x2="560" y2="245" stroke="#111111" stroke-width="1.4"/>
+<polygon points="560,245 565.0,233.0 555.0,233.0" fill="#111111"/>
+<text x="605" y="172" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">1: moDanhSach()</text>
+<text x="605" y="200" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">2: doiDieuKienLoc()</text>
+<text x="605" y="228" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">3: chonMaVe(ticketId)</text>
+<rect x="300" y="245" width="520" height="84" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="560.0" y="276" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">:ManHinhSuKienDaDangKy</text>
+<line x1="416.38232421875" y1="280" x2="703.61767578125" y2="280" stroke="#111111" stroke-width="1"/>
+<text x="560.0" y="309" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#0F172A">Trang danh sách và dữ liệu vé đã tải</text>
+<line x1="300" y1="287" x2="10" y2="287" stroke="#111111" stroke-width="1.4"/>
+<line x1="10" y1="287" x2="10" y2="552" stroke="#111111" stroke-width="1.4"/>
+<line x1="10" y1="552" x2="30" y2="552" stroke="#111111" stroke-width="1.4"/>
+<polygon points="300,287 288.0,282.0 288.0,292.0" fill="#111111"/>
+<polygon points="30,552 18.0,547.0 18.0,557.0" fill="#111111"/>
+<text x="30" y="395" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">1.1: layVeCuaToi(userId)</text>
+<text x="30" y="427" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">1.2: traDanhSachVeVaQR(data)</text>
+<rect x="30" y="510" width="400" height="84" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="230.0" y="541" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">:DangKyController</text>
+<line x1="132.21923828125" y1="545" x2="327.78076171875" y2="545" stroke="#111111" stroke-width="1"/>
+<text x="230.0" y="574" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#0F172A">Dịch vụ dữ liệu vé của người đăng nhập</text>
+<line x1="820" y1="287" x2="1110" y2="287" stroke="#111111" stroke-width="1.4"/>
+<line x1="1110" y1="287" x2="1110" y2="552" stroke="#111111" stroke-width="1.4"/>
+<line x1="1110" y1="552" x2="1090" y2="552" stroke="#111111" stroke-width="1.4"/>
+<polygon points="820,287 832.0,292.0 832.0,282.0" fill="#111111"/>
+<polygon points="1090,552 1102.0,557.0 1102.0,547.0" fill="#111111"/>
+<text x="715" y="395" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">2.1: locDanhSachDaTai()</text>
+<text x="715" y="427" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">2.2: hienThiKetQuaLoc()</text>
+<rect x="690" y="510" width="400" height="84" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="890.0" y="541" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">:BoLocSuKien</text>
+<line x1="814.224609375" y1="545" x2="965.775390625" y2="545" stroke="#111111" stroke-width="1"/>
+<text x="890.0" y="574" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#0F172A">Cập nhật bảng tại trình duyệt</text>
+<line x1="560" y1="329" x2="560" y2="780" stroke="#111111" stroke-width="1.4"/>
+<polygon points="560,780 565.0,768.0 555.0,768.0" fill="#111111"/>
+<polygon points="560,329 555.0,341.0 565.0,341.0" fill="#111111"/>
+<text x="580" y="627" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">3.1: mo(veDaChon)</text>
+<text x="580" y="659" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">3.2 [CONFIRMED]: hienQR()</text>
+<text x="580" y="691" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">3.2a [CANCELLED]: hienVeDaHuy()</text>
+<text x="580" y="723" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">4: dongVaTroLaiDanhSach()</text>
+<rect x="290" y="780" width="540" height="84" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="560.0" y="811" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">:HopThoaiVeQR</text>
+<line x1="475.66845703125" y1="815" x2="644.33154296875" y2="815" stroke="#111111" stroke-width="1"/>
+<text x="560.0" y="844" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#0F172A">Cửa sổ trên trang, sử dụng dữ liệu đã tải</text>
+<text x="560" y="953" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#64748B">Đối tượng được gạch chân; số thông điệp thể hiện thứ tự trao đổi, chữ a chỉ nhánh thay thế.</text>
+<text x="560" y="988" font-family="Arial, sans-serif" font-size="21" font-weight="bold" text-anchor="middle" fill="#0F172A">Mở hộp thoại QR không phát sinh yêu cầu tải vé lần thứ hai.</text>
+</svg>

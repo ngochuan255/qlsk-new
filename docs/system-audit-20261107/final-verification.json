@@ -1,0 +1,27 @@
+{
+  "cases": 359,
+  "executed": 311,
+  "passed": 243,
+  "failed": 68,
+  "blocked": 16,
+  "not_run": 32,
+  "bugs": 26,
+  "p0_bugs": 5,
+  "source_unchanged": true,
+  "all_workbook_sheets_visually_inspected": true,
+  "html_desktop_mobile_filters_verified": true,
+  "files": {
+    "Bo_test_case_va_ra_soat_QLSK.xlsx": {
+      "bytes": 74186,
+      "sha256": "68eb1a367b4e0acaa9ed8b322a71a4f1d115d629408cdfae1efdb92b3dde7533"
+    },
+    "Ket_qua_ra_soat_QLSK.html": {
+      "bytes": 270672,
+      "sha256": "70d15a5dda25957743fb6c58b7f40d39ddb9eeea3d750507ade9cfb730619378"
+    },
+    "Ket_qua_ra_soat_QLSK.md": {
+      "bytes": 35868,
+      "sha256": "5026f923686e161a215799994282136bf0535596f80199c2f4df5ad2133763e9"
+    }
+  }
+}

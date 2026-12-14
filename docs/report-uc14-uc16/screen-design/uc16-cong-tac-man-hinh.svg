@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1130" viewBox="0 0 1120 1130">
+<title>UC16 Biểu đồ cộng tác luồng màn hình</title>
+<rect width="100%" height="100%" fill="white"/>
+<circle cx="560" cy="35" r="14" fill="#7CCEEE" stroke="#111111"/>
+<line x1="560" y1="49" x2="560" y2="92" stroke="#111111" stroke-width="1.4"/>
+<line x1="537" y1="64" x2="583" y2="64" stroke="#111111" stroke-width="1.4"/>
+<line x1="560" y1="92" x2="537" y2="118" stroke="#111111" stroke-width="1.4"/>
+<line x1="560" y1="92" x2="583" y2="118" stroke="#111111" stroke-width="1.4"/>
+<text x="560" y="146" font-family="Arial, sans-serif" font-size="21" font-weight="bold" text-anchor="middle" fill="#0F172A">Ban tổ chức</text>
+<line x1="560" y1="150" x2="560" y2="260" stroke="#111111" stroke-width="1.4"/>
+<polygon points="560,260 565.0,248.0 555.0,248.0" fill="#111111"/>
+<text x="600" y="164" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">1: moTram()</text>
+<text x="600" y="190" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">2: chonSuKien(eventId)</text>
+<text x="600" y="216" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">3: batCamera()</text>
+<text x="600" y="242" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">4: nhapTokenVaXacNhan()</text>
+<rect x="310" y="260" width="500" height="84" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="560.0" y="291" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">:TramCheckInUI</text>
+<line x1="475.64697265625" y1="295" x2="644.35302734375" y2="295" stroke="#111111" stroke-width="1"/>
+<text x="560.0" y="324" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#0F172A">Chọn sự kiện và bộ xử lý token dùng chung</text>
+<line x1="310" y1="302" x2="10" y2="302" stroke="#111111" stroke-width="1.4"/>
+<line x1="10" y1="302" x2="10" y2="582" stroke="#111111" stroke-width="1.4"/>
+<line x1="10" y1="582" x2="25" y2="582" stroke="#111111" stroke-width="1.4"/>
+<polygon points="310,302 298.0,297.0 298.0,307.0" fill="#111111"/>
+<polygon points="25,582 13.0,577.0 13.0,587.0" fill="#111111"/>
+<text x="25" y="407" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">3.1: startScanner()</text>
+<text x="25" y="437" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">3.2: onDecoded(token)</text>
+<text x="25" y="467" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">3.3: stopScanner()</text>
+<rect x="25" y="540" width="390" height="84" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="220.0" y="571" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">:BoQuetCameraQR</text>
+<line x1="119.75927734375" y1="575" x2="320.24072265625" y2="575" stroke="#111111" stroke-width="1"/>
+<text x="220.0" y="604" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#0F172A">Camera và callback giải mã QR</text>
+<line x1="810" y1="302" x2="1110" y2="302" stroke="#111111" stroke-width="1.4"/>
+<line x1="1110" y1="302" x2="1110" y2="582" stroke="#111111" stroke-width="1.4"/>
+<line x1="1110" y1="582" x2="1095" y2="582" stroke="#111111" stroke-width="1.4"/>
+<polygon points="810,302 822.0,307.0 822.0,297.0" fill="#111111"/>
+<polygon points="1095,582 1107.0,587.0 1107.0,577.0" fill="#111111"/>
+<text x="710" y="400" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">1.1: laySuKienCuaToi()</text>
+<text x="710" y="430" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">1.2: traDanhSachSuKien()</text>
+<text x="710" y="460" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">4.1: checkIn(eventId, token)</text>
+<text x="710" y="490" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">4.2: traKetQuaHoacLoi()</text>
+<rect x="705" y="540" width="390" height="84" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="900.0" y="571" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">:CheckInController</text>
+<line x1="800.9892578125" y1="575" x2="999.0107421875" y2="575" stroke="#111111" stroke-width="1"/>
+<text x="900.0" y="604" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#0F172A">Xác thực vé và ghi nhận tham dự</text>
+<line x1="560" y1="344" x2="560" y2="850" stroke="#111111" stroke-width="1.4"/>
+<polygon points="560,850 565.0,838.0 555.0,838.0" fill="#111111"/>
+<text x="583" y="689" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">5 [success]: hienThiThanhCong()</text>
+<text x="583" y="723" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">5a [error]: hienThiLoi()</text>
+<rect x="310" y="850" width="500" height="84" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="560.0" y="881" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">:BangKetQuaCheckIn</text>
+<line x1="446.927734375" y1="885" x2="673.072265625" y2="885" stroke="#111111" stroke-width="1"/>
+<text x="560.0" y="914" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#0F172A">Vùng kết quả ngay trong trạm check-in</text>
+<text x="25" y="210" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#64748B">4.0 [isProcessing]:</text>
+<text x="25" y="238" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#64748B">bỏ qua lần gọi mới</text>
+<text x="25" y="266" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#64748B">6: boCoSau2Giay()</text>
+<line x1="310" y1="290" x2="252" y2="290" stroke="#111111" stroke-width="1.4"/>
+<line x1="252" y1="290" x2="252" y2="360" stroke="#111111" stroke-width="1.4"/>
+<line x1="252" y1="360" x2="310" y2="330" stroke="#111111" stroke-width="1.4"/>
+<polygon points="310,330 297.04427368775976,331.0719868107054 301.63850287649745,339.95416324226494" fill="#111111"/>
+<text x="560" y="1039" font-family="Arial, sans-serif" font-size="21" font-weight="bold" text-anchor="middle" fill="#0F172A">Callback camera và token thủ công cùng gọi processCheckInToken(token).</text>
+<text x="560" y="1080" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#64748B">Kết quả là một vùng trên trang; sau khi chờ 2 giây, bỏ cờ xử lý để nhận vé tiếp theo.</text>
+</svg>

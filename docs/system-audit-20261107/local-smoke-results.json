@@ -1,0 +1,484 @@
+{
+  "Timestamp": "2026-11-07T22:38:09.4867751+07:00",
+  "BaseUrl": "http://127.0.0.1:18080",
+  "Total": 68,
+  "Failed": 0,
+  "Results": [
+    {
+      "Method": "GET",
+      "Path": "/",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/event-detail.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/index.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/login.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/my-tickets.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/profile.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/register.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/registered-events.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/admin/index.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/css/dashboard.css",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/css/home.css",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/css/seating.css",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/css/style.css",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/css/fonts/OFL-PlusJakartaSans.txt",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/css/fonts/plus-jakarta-latin-ext-variable.woff2",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/css/fonts/plus-jakarta-latin-variable.woff2",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/css/fonts/plus-jakarta-vietnamese-variable.woff2",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/api.js",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/auth.js",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/event-permissions.js",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/home-motion.js",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/home.js",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/seat-map.js",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/vendor/gsap/gsap.min.js",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/vendor/gsap/ScrollTrigger.min.js",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/vendor/react-bits/ASCII-REVEAL-LICENSE.txt",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/vendor/react-bits/event-detail.css",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/vendor/react-bits/event-detail.js",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/vendor/react-bits/home-app.css",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/vendor/react-bits/home-app.js",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/vendor/react-bits/home-app.js.LEGAL.txt",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/js/vendor/react-bits/LICENSE.txt",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/organizer/checkin.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/organizer/event-form.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/organizer/event-list.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/organizer/events.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/organizer/index.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/organizer/profile.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/organizer/reports.html",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/categories",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/events/public",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/users/profile",
+      "Expected": 403,
+      "Actual": 403,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/admin/users",
+      "Expected": 403,
+      "Actual": 403,
+      "Passed": true
+    },
+    {
+      "Method": "POST",
+      "Path": "/api/auth/login",
+      "Expected": 401,
+      "Actual": 401,
+      "Passed": true
+    },
+    {
+      "Method": "POST",
+      "Path": "/api/auth/login",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/users/profile",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/admin/users",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/admin/events",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/reports/admin/dashboard",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/reports/admin/charts",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/events/public/2",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/events/public/2/seats",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/feedbacks/event/2",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/reports/event/2/attendance",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/reports/event/2/financial",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/reports/event/2/feedback",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/events/public/3",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/events/public/3/seats",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/feedbacks/event/3",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/reports/event/3/attendance",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/reports/event/3/financial",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/reports/event/3/feedback",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/events/public/4",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/events/public/4/seats",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/feedbacks/event/4",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/reports/event/4/attendance",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/reports/event/4/financial",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    },
+    {
+      "Method": "GET",
+      "Path": "/api/reports/event/4/feedback",
+      "Expected": 200,
+      "Actual": 200,
+      "Passed": true
+    }
+  ]
+}

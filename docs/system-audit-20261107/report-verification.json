@@ -1,0 +1,12 @@
+{
+  "htmlCases": 359,
+  "issues": 26,
+  "failFilter": 68,
+  "uc14Filter": true,
+  "uc16Search": true,
+  "caseDrilldown": true,
+  "mobileOverflow": false,
+  "unsafeDataExecution": false,
+  "pageErrors": [],
+  "downloadTargetsExist": true
+}

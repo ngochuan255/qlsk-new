@@ -1,0 +1,622 @@
+[
+  {
+    "suite": "com.qlsk.ApplicationIntegrationTest",
+    "tests": 46,
+    "failures": 0,
+    "errors": 0,
+    "cases": [
+      {
+        "name": "duplicateRegistrationIsRejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "publicSearchAndCategoryFilter",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "anonymousCannotReadPrivateProfile",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "adminUserCrud",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "blankLoginIsRejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "bookedSeatIsRejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "invalidEventIsRejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[3]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[4]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[5]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[6]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[7]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[8]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[9]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[10]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[11]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[12]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[13]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[14]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "staticPagesLoad(String)[15]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "negativeExpenseIsRejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "loginIssuesUsableJwt",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "profileUpdateAndPasswordChange",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "registrationCreatesAttendee",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "draftEventCannotBeBooked",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "deleteEventWithRegistrationsPreservesDependencies",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "wrongPasswordIsRejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "eventCreationGeneratesSeatsAndApprovalOpensRegistration",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "loginByEmail",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "ticketBooksSeatAndGeneratesQr",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "uploadRejectsEmptyOrNonImageFiles",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "cancelledQrIsRejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "categoryCrud",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "duplicateTicketIsRejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "anotherAttendeeCannotCancelTicket",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "attendeeCannotUseAdminApi",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "attendeeCannotCreateEvents",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "lastTicketMarksFullAndCancellationReopens",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "adminCannotDisableSelf",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "invalidRegistrationIsRejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "organizerCannotListAnotherOrganizersRegistrations",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "expensesAndReportsUseCorrectTotals",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "checkInSucceedsAndDuplicateIsRejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "feedbackRequiresAttendanceAndCompletion",
+        "status": "PASS",
+        "message": ""
+      }
+    ]
+  },
+  {
+    "suite": "com.qlsk.EventCapacityIntegrationTest",
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "cases": [
+      {
+        "name": "seatCountOverridesEnteredCapacity(int)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "seatCountOverridesEnteredCapacity(int)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "seatCountOverridesEnteredCapacity(int)[3]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "withoutSeatMapCapacityIsPreservedAndNoSeatsAreCreated",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "anonymousAndAttendeeCannotCreateValidEvents",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "nonPositiveCapacityIsRejectedEvenWithValidSeatMap(int)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "nonPositiveCapacityIsRejectedEvenWithValidSeatMap(int)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "capacityReachedClosesRegistrationAndCancellationRestoresOnePlace(boolean)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "capacityReachedClosesRegistrationAndCancellationRestoresOnePlace(boolean)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "requiredCreationFieldsAreValidated(String)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "requiredCreationFieldsAreValidated(String)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "requiredCreationFieldsAreValidated(String)[3]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "requiredCreationFieldsAreValidated(String)[4]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "requiredCreationFieldsAreValidated(String)[5]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "requiredCreationFieldsAreValidated(String)[6]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "endBeforeStartIsRejected",
+        "status": "PASS",
+        "message": ""
+      }
+    ]
+  },
+  {
+    "suite": "com.qlsk.EventCapacityKnownIssuesTest",
+    "tests": 16,
+    "failures": 11,
+    "errors": 0,
+    "cases": [
+      {
+        "name": "enablingSeatMapMustNotReduceCapacityBelowExistingRegistrations",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "cancelledSeatMustBeBookableByAnotherAttendee",
+        "status": "FAIL",
+        "message": "Response status expected:<200> but was:<400>"
+      },
+      {
+        "name": "editingCapacityMustKeepItEqualToExistingSeatCount(int)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "editingCapacityMustKeepItEqualToExistingSeatCount(int)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "reducingCapacityMustNotGoBelowConfirmedRegistrations",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "seatMapRegistrationMustSelectASeat",
+        "status": "FAIL",
+        "message": "Response status expected:<400> but was:<200>"
+      },
+      {
+        "name": "editingDimensionsMustKeepMetadataAndPhysicalSeatsConsistent",
+        "status": "FAIL",
+        "message": "\nexpected: 12L\n but was: 6L"
+      },
+      {
+        "name": "fullRegisteredEventCannotBeEditedToIncreaseCapacity",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "enabledSeatMapRequiresDimensionsWithinTheFormLimits(Integer, Integer)[1]",
+        "status": "FAIL",
+        "message": "Response status expected:<400> but was:<200>"
+      },
+      {
+        "name": "enabledSeatMapRequiresDimensionsWithinTheFormLimits(Integer, Integer)[2]",
+        "status": "FAIL",
+        "message": "Response status expected:<400> but was:<200>"
+      },
+      {
+        "name": "enabledSeatMapRequiresDimensionsWithinTheFormLimits(Integer, Integer)[3]",
+        "status": "FAIL",
+        "message": "Response status expected:<400> but was:<200>"
+      },
+      {
+        "name": "enabledSeatMapRequiresDimensionsWithinTheFormLimits(Integer, Integer)[4]",
+        "status": "FAIL",
+        "message": "Response status expected:<400> but was:<200>"
+      },
+      {
+        "name": "enabledSeatMapRequiresDimensionsWithinTheFormLimits(Integer, Integer)[5]",
+        "status": "FAIL",
+        "message": "Response status expected:<400> but was:<200>"
+      },
+      {
+        "name": "enabledSeatMapRequiresDimensionsWithinTheFormLimits(Integer, Integer)[6]",
+        "status": "FAIL",
+        "message": "Response status expected:<400> but was:<200>"
+      },
+      {
+        "name": "enabledSeatMapRequiresDimensionsWithinTheFormLimits(Integer, Integer)[7]",
+        "status": "FAIL",
+        "message": "Response status expected:<400> but was:<200>"
+      },
+      {
+        "name": "enabledSeatMapRequiresDimensionsWithinTheFormLimits(Integer, Integer)[8]",
+        "status": "FAIL",
+        "message": "Response status expected:<400> but was:<200>"
+      }
+    ]
+  },
+  {
+    "suite": "com.qlsk.EventMutationIntegrationTest",
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "cases": [
+      {
+        "name": "cancelledRegistrationStillBlocksEditingAndDeletion(String, boolean)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "cancelledRegistrationStillBlocksEditingAndDeletion(String, boolean)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "cancelledRegistrationStillBlocksEditingAndDeletion(String, boolean)[3]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "cancelledRegistrationStillBlocksEditingAndDeletion(String, boolean)[4]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "publicMetadataDisablesMutationAfterCancelledRegistration",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "deletingAttendeeAccountMustNotUnlockPreviouslyRegisteredEvent",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "internalDeletionAlsoPreservesRegistrationHistory",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "editingOnlyStartMustStillValidateExistingEnd",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "capacityCannotBeChangedThroughUpdateApi(String)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "capacityCannotBeChangedThroughUpdateApi(String)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "eventAtOrPastStartCannotBeEditedOrDeletedEvenIfStatusStillOpen(String, boolean)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "eventAtOrPastStartCannotBeEditedOrDeletedEvenIfStatusStillOpen(String, boolean)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "eventAtOrPastStartCannotBeEditedOrDeletedEvenIfStatusStillOpen(String, boolean)[3]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "eventAtOrPastStartCannotBeEditedOrDeletedEvenIfStatusStillOpen(String, boolean)[4]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "deletingLegacyAttendeeAccountMustPreserveExistingRegistrationHistory",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "startedStatusCannotBeBypassedByFutureDates(EventStatus)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "startedStatusCannotBeBypassedByFutureDates(EventStatus)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "futureEventWithoutRegistrationsCanBeEditedOrDeleted(String, boolean)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "futureEventWithoutRegistrationsCanBeEditedOrDeleted(String, boolean)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "futureEventWithoutRegistrationsCanBeEditedOrDeleted(String, boolean)[3]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "futureEventWithoutRegistrationsCanBeEditedOrDeleted(String, boolean)[4]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "editingDatesCannotMoveEventIntoPast",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "confirmedRegistrationBlocksEditingAndDeletion(String, boolean)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "confirmedRegistrationBlocksEditingAndDeletion(String, boolean)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "confirmedRegistrationBlocksEditingAndDeletion(String, boolean)[3]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "confirmedRegistrationBlocksEditingAndDeletion(String, boolean)[4]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "statusAndApprovalRoutesCannotChangeRegisteredOrStartedEvents(boolean)[1]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "statusAndApprovalRoutesCannotChangeRegisteredOrStartedEvents(boolean)[2]",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "equalStartAndEndIsRejectedOnUpdate",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "editingOldEventCannotBypassGuardByMovingStartIntoFuture",
+        "status": "PASS",
+        "message": ""
+      }
+    ]
+  },
+  {
+    "suite": "com.qlsk.KnownIssuesTest",
+    "tests": 8,
+    "failures": 5,
+    "errors": 0,
+    "cases": [
+      {
+        "name": "organizerCannotEditAnotherOrganizersEvent",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "organizerCannotChargeAnotherOrganizersEvent",
+        "status": "FAIL",
+        "message": "Response status expected:<403> but was:<200>"
+      },
+      {
+        "name": "readingTicketsMustPreserveCompletedAttendanceHistory",
+        "status": "FAIL",
+        "message": "[Reading tickets must preserve registration history] \nExpecting value to be true but was false"
+      },
+      {
+        "name": "organizerCannotCheckInAnotherOrganizersAttendee",
+        "status": "FAIL",
+        "message": "Response status expected:<403> but was:<200>"
+      },
+      {
+        "name": "organizerCannotChangeAnotherOrganizersEventStatus",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "organizerCannotReadAnotherOrganizersReport",
+        "status": "FAIL",
+        "message": "Response status expected:<403> but was:<200>"
+      },
+      {
+        "name": "organizerCannotDeleteAnotherOrganizersEvent",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "name": "fullEventMustAdvanceToOngoing",
+        "status": "FAIL",
+        "message": "\nexpected: ONGOING\n but was: FULL"
+      }
+    ]
+  }
+]

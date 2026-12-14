@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="655" viewBox="0 0 1200 655">
+<title>UC16 Kết quả thành công và từ chối check-in</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="600" y="45" font-family="Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="middle" fill="#0F172A">Kết quả hiển thị ngay trên trạm check-in</text>
+<rect x="25" y="85" width="550" height="520" rx="9" fill="#ECFDF5" stroke="#047857"/>
+<text x="300" y="140" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="middle" fill="#047857">CHECK-IN THÀNH CÔNG</text>
+<text x="52" y="202" font-family="Arial, sans-serif" font-size="22" font-weight="normal" text-anchor="start" fill="#0F172A">Người tham dự: Người tham gia A</text>
+<text x="52" y="250" font-family="Arial, sans-serif" font-size="22" font-weight="normal" text-anchor="start" fill="#0F172A">Email: attendee@example.org</text>
+<text x="52" y="298" font-family="Arial, sans-serif" font-size="22" font-weight="normal" text-anchor="start" fill="#0F172A">Vị trí ghế: A1</text>
+<text x="52" y="346" font-family="Arial, sans-serif" font-size="22" font-weight="normal" text-anchor="start" fill="#0F172A">Mã đăng ký: DK-DEMO-01</text>
+<text x="52" y="394" font-family="Arial, sans-serif" font-size="22" font-weight="normal" text-anchor="start" fill="#0F172A">Thời gian: 21/11/2026 08:45</text>
+<line x1="52" y1="503" x2="548" y2="503" stroke="#047857" stroke-width="1.4"/>
+<text x="52" y="546" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#64748B">Sau thời gian chờ xử lý, có thể tiếp tục</text>
+<text x="52" y="574" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#64748B">quét vé tiếp theo trên cùng màn hình.</text>
+<rect x="625" y="85" width="550" height="520" rx="9" fill="#FEF2F2" stroke="#B91C1C"/>
+<text x="900" y="140" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="middle" fill="#B91C1C">CHECK-IN KHÔNG HỢP LỆ</text>
+<text x="652" y="211" font-family="Arial, sans-serif" font-size="22" font-weight="normal" text-anchor="start" fill="#B91C1C">Mã QR này ĐÃ ĐƯỢC CHECK-IN</text>
+<text x="652" y="256" font-family="Arial, sans-serif" font-size="22" font-weight="normal" text-anchor="start" fill="#B91C1C">lúc 21/11/2026 08:45.</text>
+<text x="652" y="301" font-family="Arial, sans-serif" font-size="22" font-weight="normal" text-anchor="start" fill="#B91C1C">Không ghi nhận thêm lượt tham dự.</text>
+<line x1="652" y1="503" x2="1148" y2="503" stroke="#B91C1C" stroke-width="1.4"/>
+<text x="652" y="546" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#64748B">Sau thời gian chờ xử lý, có thể tiếp tục</text>
+<text x="652" y="574" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#64748B">quét vé tiếp theo trên cùng màn hình.</text>
+</svg>

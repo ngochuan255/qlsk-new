@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1180" viewBox="0 0 1120 1180">
+<title>UC16 Biểu đồ lớp màn hình</title>
+<rect width="100%" height="100%" fill="white"/>
+<polygon points="400,269 393,280 400,291 407,280" fill="#0F172A"/>
+<line x1="400" y1="291" x2="270" y2="450" stroke="#111111" stroke-width="1.4"/>
+<polygon points="720,269 713,280 720,291 727,280" fill="#0F172A"/>
+<line x1="720" y1="291" x2="850" y2="450" stroke="#111111" stroke-width="1.4"/>
+<polygon points="540,269 533,280 540,291 547,280" fill="#0F172A"/>
+<line x1="540" y1="291" x2="540" y2="735" stroke="#111111" stroke-width="1.4"/>
+<line x1="540" y1="735" x2="270" y2="800" stroke="#111111" stroke-width="1.4"/>
+<polygon points="580,269 573,280 580,291 587,280" fill="#0F172A"/>
+<line x1="580" y1="291" x2="580" y2="735" stroke="#111111" stroke-width="1.4"/>
+<line x1="580" y1="735" x2="850" y2="800" stroke="#111111" stroke-width="1.4"/>
+<rect x="260" y="25" width="600" height="244" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="560.0" y="57" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">TramCheckInUI</text>
+<line x1="260" y1="73" x2="860" y2="73" stroke="#111111" stroke-width="1.4"/>
+<text x="272" y="99" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- selectedEventId; isProcessing</text>
+<text x="272" y="127" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- html5QrCode</text>
+<line x1="260" y1="139" x2="860" y2="139" stroke="#111111" stroke-width="1.4"/>
+<text x="272" y="166" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ loadOrganizerEvents()</text>
+<text x="272" y="194" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ processCheckInToken(token)</text>
+<text x="272" y="222" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ checkInManual()</text>
+<text x="272" y="250" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ hienThiKetQua()</text>
+<rect x="35" y="450" width="470" height="188" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="270.0" y="482" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">BoChonSuKien</text>
+<line x1="35" y1="498" x2="505" y2="498" stroke="#111111" stroke-width="1.4"/>
+<text x="47" y="524" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- event-select: Select</text>
+<text x="47" y="552" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- danhSachSuKien</text>
+<line x1="35" y1="564" x2="505" y2="564" stroke="#111111" stroke-width="1.4"/>
+<text x="47" y="591" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ hienThiSuKienCuaToi()</text>
+<text x="47" y="619" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ laySuKienDangChon()</text>
+<rect x="615" y="450" width="470" height="216" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="850.0" y="482" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">BoQuetCameraQR</text>
+<line x1="615" y1="498" x2="1085" y2="498" stroke="#111111" stroke-width="1.4"/>
+<text x="627" y="524" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- reader: CameraView</text>
+<text x="627" y="552" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- trangThaiCamera</text>
+<line x1="615" y1="564" x2="1085" y2="564" stroke="#111111" stroke-width="1.4"/>
+<text x="627" y="591" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ startScanner()</text>
+<text x="627" y="619" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ stopScanner()</text>
+<text x="627" y="647" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ onDecoded(token)</text>
+<rect x="35" y="800" width="470" height="188" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="270.0" y="832" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">NhapTokenThuCong</text>
+<line x1="35" y1="848" x2="505" y2="848" stroke="#111111" stroke-width="1.4"/>
+<text x="47" y="874" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- manual-token: TextBox</text>
+<text x="47" y="902" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- nutXacNhan: Button</text>
+<line x1="35" y1="914" x2="505" y2="914" stroke="#111111" stroke-width="1.4"/>
+<text x="47" y="941" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ kiemTraTokenKhongRong()</text>
+<text x="47" y="969" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ guiTokenDenBoXuLyChung()</text>
+<rect x="615" y="800" width="470" height="188" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="850.0" y="832" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">BangKetQuaCheckIn</text>
+<line x1="615" y1="848" x2="1085" y2="848" stroke="#111111" stroke-width="1.4"/>
+<text x="627" y="874" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- result-box; result-title</text>
+<text x="627" y="902" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- result-details</text>
+<line x1="615" y1="914" x2="1085" y2="914" stroke="#111111" stroke-width="1.4"/>
+<text x="627" y="941" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ hienThiThanhCong(ketQua)</text>
+<text x="627" y="969" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ hienThiLoi(thongBao)</text>
+<text x="560" y="1152" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#64748B">Các lớp biểu diễn trách nhiệm thiết kế của trang HTML và các thành phần trên cùng màn hình.</text>
+</svg>

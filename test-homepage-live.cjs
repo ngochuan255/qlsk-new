@@ -12,7 +12,7 @@ const base=process.env.EVENTHUB_BASE_URL||'http://127.0.0.1:8080',output=path.jo
    const page=await browser.newPage({viewport:{width,height:1000},hasTouch:width<768,isMobile:width<768});page.on('pageerror',error=>report.errors.push(error.message));
    const result=await page.goto(base,{waitUntil:'networkidle'});assert.equal(result.status(),200);assert.match(result.headers()['content-type'],/charset=UTF-8/i);
    await page.waitForFunction(()=>document.getElementById('events-grid')?.getAttribute('aria-busy')==='false');
-   assert.equal(await page.locator('#events-grid .event-card').count(),events.length);assert.equal(await page.locator('.hero-aurora canvas').count(),width<768?0:1);
+   assert.equal(await page.locator('#events-grid .event-card').count(),events.length);assert.equal(await page.locator('.hero-silk canvas').count(),1);
    assert.equal(await page.getByRole('heading',{name:'Khám phá sự kiện. Kết nối trải nghiệm.',exact:true}).count(),1);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width);
    const cards=await page.locator('#events-grid').textContent();for(const event of events)assert.ok(cards.includes(event.title),'event title preserved '+event.id);
@@ -24,7 +24,7 @@ const base=process.env.EVENTHUB_BASE_URL||'http://127.0.0.1:8080',output=path.jo
    if(width===375||width===1440)await page.screenshot({path:path.join(output,`live-${width===375?'mobile':'desktop'}.png`),fullPage:true});
    report.checks.push({width,eventCount:events.length,passed:true});await page.close();
   }
-  const reduced=await browser.newPage({reducedMotion:'reduce'});await reduced.goto(base,{waitUntil:'networkidle'});assert.equal(await reduced.locator('.hero-aurora canvas').count(),0);await reduced.close();
+  const reduced=await browser.newPage({reducedMotion:'reduce'});await reduced.goto(base,{waitUntil:'networkidle'});assert.equal(await reduced.locator('.hero-silk canvas').count(),0);await reduced.close();
   assert.deepEqual(report.errors,[]);fs.writeFileSync(path.join(output,'live-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

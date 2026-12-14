@@ -1,0 +1,1288 @@
+{
+  "paragraphs": [
+    "ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI \nTRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG",
+    "",
+    "",
+    "BÁO CÁO BÀI TẬP LỚN HỌC PHẦN",
+    "ĐỒ ÁN CHUYÊN NGÀNH",
+    "ĐỀ TÀI: XÂY DỰNG HỆ THỐNG QUẢN LÝ TỔ \nCHỨC SỰ KIỆN VÀ KIỂM SOÁT THAM DỰ",
+    "",
+    "",
+    "",
+    "",
+    "\n\n\n",
+    "Hà Nội, 20226",
+    "",
+    "LỜI CẢM ƠN",
+    "Trước hết, chúng em xin bày tỏ lòng biết ơn sâu sắc đến giảng viên Giang Thành Trung, người đã tận tình hướng dẫn, giải đáp những khó khăn và đưa ra những định hướng cần thiết trong suốt quá trình thực hiện đề tài. Những kiến thức chuyên môn, góp ý và kinh nghiệm mà thầy chia sẻ đã giúp chúng em có thêm cơ sở để hoàn thiện hệ thống và nâng cao khả năng vận dụng kiến thức vào thực tế.",
+    "Trong quá trình thực hiện đề tài “Xây dựng hệ thống quản lý tổ chức sự kiện và kiểm soát tham dự”, chúng em đã nhận được sự hướng dẫn, hỗ trợ và động viên từ thầy. Những sự giúp đỡ quý báu đó đã góp phần tạo điều kiện để nhóm hoàn thành đề tài cũng như bài báo cáo một cách đầy đủ và tốt nhất.",
+    "Mặc dù đã dành nhiều thời gian và nỗ lực để thực hiện đề tài, nhưng do kiến thức và kinh nghiệm thực tế còn hạn chế, bài báo cáo cũng như hệ thống chắc chắn vẫn còn những điểm chưa hoàn thiện. Chúng em rất mong nhận được những nhận xét và góp ý từ thầy cô để có thể tiếp tục cải thiện sản phẩm, đồng thời rút ra những kinh nghiệm bổ ích cho quá trình học tập và công việc sau này.",
+    "Chúng em xin chân thành cảm ơn!",
+    "",
+    "DANH MỤC HÌNH ẢNH",
+    "Hình 1.1 Biểu đồ phân rã chức năng\t12",
+    "Hình 2.1. Biểu đồ use case tổng quát\t16",
+    "Hình 3.1. Biểu đồ  thực thể liên kết mức logic\t41",
+    "Hình 3.2. Biểu đồ thực thể liên kết mức vật lý\t49",
+    "",
+    "DANH MỤC BẢNG BIỂU",
+    "Bảng 1.1. Các yêu cầu chức năng chi tiết\t14",
+    "Bảng 3.1. Nhóm dữ liệu cần quản lý\t39",
+    "Bảng 3.2. Mô tả kiến trúc hệ thống\t40",
+    "\n",
+    "",
+    "KHẢO SÁT HỆ THỐNG",
+    "Khảo sát sơ bộ",
+    "Giới thiệu đề tài ",
+    "Trong các trường học và tổ chức, việc tổ chức các hội thảo, cuộc thi và hoạt động ngoại khóa diễn ra khá thường xuyên. Để một sự kiện được tổ chức thuận lợi, ban tổ chức cần thực hiện nhiều công việc từ lập kế hoạch, công bố thông tin, tiếp nhận đăng ký cho đến quản lý người tham dự và phân công nhiệm vụ. Nếu các công việc này được thực hiện riêng lẻ hoặc bằng phương pháp thủ công, việc theo dõi và tổng hợp thông tin có thể mất nhiều thời gian và dễ xảy ra sai sót.",
+    "Xuất phát từ nhu cầu đó, nhóm chúng em thực hiện đề tài “Xây dựng hệ thống quản lý tổ chức sự kiện và kiểm soát tham dự” với mục tiêu hỗ trợ ban tổ chức quản lý toàn bộ quá trình của một sự kiện trên một hệ thống tập trung. Hệ thống cho phép lập kế hoạch và tạo các sự kiện như hội thảo, cuộc thi hoặc hoạt động ngoại khóa; công bố thông tin để người tham gia dễ dàng theo dõi; tiếp nhận đăng ký và thiết lập giới hạn số lượng người tham dự. Bên cạnh đó, ban tổ chức có thể phân công công việc cho từng thành viên nhằm đảm bảo các nhiệm vụ được thực hiện rõ ràng và đúng kế hoạch.",
+    "Đối với người tham gia, hệ thống cung cấp thông tin về các sự kiện đang được tổ chức và hỗ trợ đăng ký tham gia trực tuyến. Khi đến sự kiện, người tham gia có thể sử dụng mã QR để xác nhận tham dự, giúp quá trình điểm danh diễn ra nhanh chóng và thuận tiện hơn. Hệ thống cũng hỗ trợ gửi thông báo nhằm cập nhật những thông tin cần thiết liên quan đến sự kiện.",
+    "Sau khi sự kiện kết thúc, người tham gia có thể gửi phản hồi về chương trình. Những thông tin này được hệ thống tổng hợp để ban tổ chức có thể đánh giá mức độ hài lòng và ghi nhận những ý kiến đóng góp. Ngoài ra, hệ thống cung cấp các báo cáo thống kê về tỷ lệ tham dự thực tế, mức độ hài lòng của người tham gia và tình hình sử dụng kinh phí của từng sự kiện. Qua đó, ban tổ chức có thể theo dõi kết quả và có thêm cơ sở để đánh giá, rút kinh nghiệm cho các sự kiện tiếp theo.",
+    "Thông qua đề tài, nhóm chúng em mong muốn xây dựng một hệ thống có tính thực tiễn, hỗ trợ ban tổ chức giảm bớt các công việc quản lý thủ công, đồng thời giúp quá trình tổ chức, kiểm soát tham dự và đánh giá sự kiện được thực hiện thuận tiện và rõ ràng hơn.",
+    "Mục tiêu tổng quát ",
+    "Xây dựng một hệ thống hỗ trợ quản lý và tổ chức các sự kiện như hội thảo, cuộc thi và hoạt động ngoại khóa một cách hiệu quả và thuận tiện. Hệ thống cung cấp các chức năng hỗ trợ toàn bộ quá trình tổ chức sự kiện, từ lập kế hoạch, công bố sự kiện, đăng ký tham gia, lựa chọn số ghế, quản lý số lượng người tham dự, phân công công việc cho ban tổ chức đến xác nhận tham dự bằng mã QR và thu thập phản hồi sau sự kiện. Qua đó, hệ thống giúp ban tổ chức quản lý thông tin và người tham gia một cách tập trung, giảm các thao tác thủ công, đồng thời mang lại trải nghiệm thuận tiện cho người tham gia trong quá trình đăng ký và tham dự sự kiện.",
+    "Các chức năng trọng tâm ",
+    "Các chức năng cốt lõi đóng vai trò quan trọng nhất trong việc vận hành hệ thống bao gồm:",
+    "1. Quản lý tài khoản: Quản lý việc truy cập và thông tin người dùng trong toàn bộ hệ thống, cung cấp các tính năng đăng nhập, đăng ký tài khoản mới, phân quyền sử dụng và cho phép người dùng quản lý, cập nhật thông tin cá nhân của mình.",
+    "2. Quản lý sự kiện: Cung cấp bộ công cụ toàn diện giúp Ban tổ chức khởi tạo, chỉnh sửa, xóa và công bố thông tin các sự kiện, đồng thời hỗ trợ người dùng xem, tìm kiếm, lọc và tra cứu chi tiết các sự kiện đang hoặc sắp diễn ra.",
+    "3. Đăng ký tham gia: Xử lý toàn bộ quy trình đăng ký dành cho người tham dự, bao gồm việc cho phép chọn ghế ngồi trên sơ đồ, thiết lập giới hạn số lượng tham gia, quản lý danh sách đăng ký và hỗ trợ người dùng hủy đăng ký hoặc trả lại ghế khi không thể tham dự.",
+    "4. Điểm danh QR: Tự động hóa khâu cấp phát vé và kiểm soát người tham dự ra vào sự kiện, hệ thống tự động khởi tạo mã QR gửi cho người tham dự, hỗ trợ bộ phận ban tổ chức quét QR để điểm danh check-in theo thời gian thực và quản lý dữ liệu tham dự chính xác.",
+    "5. Đánh giá sự kiện: Thu thập ý kiến phản hồi và đo lường mức độ hài lòng của khách tham dự sau khi sự kiện kết thúc, cho phép người dùng gửi đánh giá (chấm điểm từ 1 đến 5 sao) và giúp ban tổ chức quản lý, theo dõi các lượt phản hồi này.",
+    "6. Quản lý kinh phí: Hỗ trợ Ban tổ chức kiểm soát tài chính của sự kiện, giúp thiết lập ngân sách dự kiến, ghi nhận các khoản chi phí phát sinh và tự động tính toán, tổng hợp số liệu kinh phí trong suốt quá trình tổ chức.",
+    "7. Báo cáo thống kê: Tổng hợp dữ liệu và tự động trích xuất các báo cáo trực quan cho Ban tổ chức, bao gồm báo cáo chi tiết về tỷ lệ người tham dự, thống kê mức độ hài lòng qua các đánh giá và báo cáo tình hình sử dụng kinh phí so với dự toán. Quản lý kinh phí: quản lý ngân sách, khoản chi và tính toán kinh phí.",
+    "Phạm vi và đối tượng nghiên cứu",
+    "Phạm vi của đề tài",
+    "Hệ thống tập trung số hóa các nghiệp vụ cốt lõi bao gồm: công bố sự kiện, quản lý giới hạn đăng ký, cấp phát và kiểm soát ra vào bằng mã QR, quản lý tiến độ công việc, thu thập đánh giá và thống kê báo cáo. ",
+    "Ứng dụng được thiết kế tối ưu cho các hoạt động ngoại khóa, hội thảo, cuộc thi có quy mô vừa và nhỏ. Môi trường triển khai thực tế hướng tới các cơ sở giáo dục đại học, nhằm phục vụ trực tiếp công tác tổ chức sự kiện của các khoa, câu lạc bộ, Đoàn Thanh niên và Hội Sinh viên.",
+    "Đối tượng nghiên cứu",
+    "Quản trị viên: Quản lý tài khoản, phân quyền hệ thống, phê duyệt các sự kiện lớn và giám sát tổng thể toàn bộ hoạt động trên nền tảng.",
+    "Ban tổ chức: Chịu trách nhiệm lên kế hoạch, thiết lập thông tin sự kiện, quản lý giới hạn đăng ký, phân công nhiệm vụ nội bộ, theo dõi các báo cáo về ngân sách, mức độ hài lòng.",
+    "Người tham gia: Đăng ký tham gia, sử dụng vé QR điện tử để check-in và thực hiện đánh giá chất lượng sự kiện. ",
+    "Khảo sát chi tiết ",
+    "Khảo sát quy trình nghiệp vụ hiện tại ",
+    "Quy trình tổ chức sự kiện truyền thống hiện đang được vận hành qua 3 giai đoạn chính:",
+    "Giai đoạn 1: Chuẩn bị và mở đăng ký",
+    "Trưởng ban tổ chức tạo sự kiện, tiến hành phân công nhiệm vụ cho các thành viên, theo dõi tiến độ công việc và lập dự toán kinh phí.",
+    "Giai đoạn 2: Đăng kí tham gia sự kiện",
+    "Người tham gia đăng kí tham gia sự kiện với các thông tin như họ tên, số điện thoại hoặc email",
+    "Giai đoạn 3: Quản lý Check-in tại sự kiện",
+    "Người tham gia đến sự kiện phải đọc tên, số điện thoại hoặc email để đối chiếu với danh sách. Quy trình này mất trung bình 30 - 60 giây cho mỗi người",
+    "Giai đoạn 4: Thu thập đánh giá của người tham gia",
+    "Sau khi sự kiện kết thúc, ban tổ chức tiến hành thu thập phản hồi từ người tham gia thông qua biểu mẫu trực tuyến được gửi qua email.",
+    "Các vấn đề còn tồn tại",
+    "Nhiều công việc vẫn phải thực hiện thủ công, đặc biệt là kiểm soát đăng ký, xác nhận người tham dự, phân công công việc",
+    "Quy trình check-in thủ công cũng có thể gây ùn tắc khi số lượng người tham dự lớn.",
+    "Việc quản lý kinh phí chủ yếu dựa trên bảng tính nên việc theo dõi ngân sách và đối chiếu giữa dự toán với chi phí thực tế chưa được thực hiện một cách tự động.",
+    "Khi thu thập đánh giá người tham gia phải chủ động truy cập đường dẫn và thực hiện đánh giá nên số lượng phản hồi nhận được có thể thấp.",
+    "Các giải pháp được đề xuất ",
+    "Hệ thống tự động kiểm tra số lượng đăng ký và ngừng tiếp nhận khi số lượng người tham gia đạt giới hạn được thiết lập.",
+    "Hệ thống cung cấp chức năng quản lý công việc dành cho ban tổ chức, cho phép tạo nhiệm vụ, phân công người thực hiện, thiết lập thời hạn và cập nhật trạng thái công việc.",
+    "Sau khi đăng ký thành công, hệ thống tạo mã QR gắn với thông tin đăng ký của người tham gia. Mã QR được sử dụng để xác nhận tham dự khi người dùng đến sự kiện. Nhân sự phụ trách có thể sử dụng thiết bị di động để quét mã QR và hệ thống tự động ghi nhận thời gian check-in.",
+    "Sau khi sự kiện kết thúc, hệ thống cho phép những người đã tham dự đánh giá trực tiếp trên website. Người tham gia có thể lựa chọn mức độ hài lòng từ 1 đến 5 sao, và có thể nhập thêm nhận xét nếu cần.",
+    "Yêu cầu chức năng ",
+    "a. Biểu đồ phân rã chức năng",
+    "",
+    "Hình 1.1 Biểu đồ phân rã chức năng",
+    "b. Các yêu cầu chức năng chi tiết",
+    "Bảng 1.1. Các yêu cầu chức năng chi tiết",
+    "Yêu cầu phi chức năng ",
+    "Mật khẩu được băm (BCrypt), không lưu dạng thô. Phiên đăng nhập hết hạn sau một thời gian không hoạt động.",
+    "Kiểm tra quyền ở phía server cho mọi thao tác. Ban tổ chức chỉ thao tác trên sự kiện mình thuộc về, Admin có quyền toàn hệ thống.",
+    "Mã QR chứa token ngẫu nhiên, không đoán được, chỉ dùng một lần và chỉ hợp lệ với đúng sự kiện.",
+    "Các trang thông thường phản hồi trong khoảng 2–3 giây. Check-in QR và tải sơ đồ ghế phản hồi nhanh (dưới khoảng 1–2 giây).",
+    "Giao diện rõ ràng, dễ thao tác, hiển thị tiếng Việt, có thông báo xác nhận khi thực hiện thao tác quan trọng (hủy sự kiện, xóa thành viên).",
+    "Yêu cầu phần cứng và phần mềm ",
+    "Yêu cầu về phần cứng:",
+    "Cấu hình máy chủ (Server):",
+    "CPU: Tối thiểu 2 Cores (khuyến nghị 4 Cores trở lên).",
+    "RAM: Tối thiểu 4 GB (khuyến nghị 8 GB trở lên).",
+    "Dung lượng ổ cứng: Tối thiểu 50 GB SSD.",
+    "Cấu hình thiết bị người dùng (Client):",
+    "Thiết bị có kết nối Internet (PC, Laptop, Smartphone, Tablet).  ",
+    "RAM tối thiểu 2 GB",
+    "Hệ điều hành phía Server: Windows Server.",
+    "Môi trường phát triển và Công nghệ:",
+    "Backend Framework: Java (Spring Boot) ",
+    "Frontend Framework: Thymeleaf",
+    "Hệ quản trị CSDL: MySQL.",
+    "Trình duyệt phía Client: Google Chrome, Microsoft Edge.",
+    "",
+    "PHÂN TÍCH CÁC YÊU CẦU CHỨC NĂNG \nCỦA HỆ THỐNG",
+    "Biểu đồ use case tổng quát",
+    "",
+    "Hình 2.1. Biểu đồ use case tổng quát",
+    "Phân rã một số use case",
+    "Use case tìm kiếm sự kiện",
+    "",
+    "Use case xem sự kiện đã đăng kí",
+    "",
+    "Use case quản lý sự kiện",
+    "a. Với ban tổ chức",
+    "",
+    "b. Với Admin",
+    "",
+    "Use case Quản lí tài khoản",
+    "",
+    "Phân tích các use case",
+    "Use case thêm tài khoản (Nguyễn Văn Anh)",
+    "Mô tả use case",
+    "Biểu đồ trình tự",
+    "",
+    "Biểu đồ lớp",
+    "",
+    "",
+    "Use case tìm kiếm sự kiện (Nguyễn Văn Anh)",
+    "Mô tả use case",
+    "Biểu đồ trình tự",
+    "",
+    "",
+    "Biểu đồ lớp",
+    "",
+    "Use case xem sự kiện đã đăng ký (Thân Ngọc Huân)",
+    "Mô tả use case",
+    "Biểu đồ trình tự ",
+    "",
+    "Biểu đồ lớp",
+    "",
+    "Use case check-in bằng mã QR (Thân Ngọc Huân)",
+    "Mô tả use case",
+    "Biểu đồ trình tự",
+    "",
+    "Biểu đồ lớp",
+    "",
+    "Use Case đăng ký sự kiện (Nguyễn Huy Hiệu)",
+    "Mô tả use case",
+    "Biểu đồ trình tự",
+    "",
+    "Use Case đánh giá sự kiện (Nguyễn Huy Hiệu)",
+    "Mô tả use case",
+    "Biểu đồ trình tự",
+    "",
+    "Use case xem chi tiết sự kiện (Trương Tôn Thiện Anh)",
+    "Mô tả use case",
+    "Biểu đồ trình tự",
+    "",
+    "Biểu đồ lớp",
+    "",
+    "Use case đăng xuất (Trương Tôn Thiện Anh)",
+    "Mô tả use case",
+    "Biểu đồ trình tự",
+    "",
+    "Biểu đồ lớp",
+    "",
+    "",
+    "Use case chọn chỗ ngồi (Phùng Kế Dũng)",
+    "Mô tả use case ",
+    "Biểu đồ trình tự",
+    "",
+    "",
+    "",
+    "Biểu đồ lớp",
+    "",
+    "Use case phê duyệt sự kiện (Phùng Kế Dũng)",
+    "Mô tả use case",
+    "Biểu đồ trình tự",
+    "",
+    "Biểu đồ lớp",
+    "",
+    "",
+    "THIẾT KẾ HỆ THỐNG",
+    "Các yêu cầu về dữ liệu",
+    "Dữ liệu của hệ thống phải mô tả đầy đủ tài khoản và vai trò, danh mục và sự kiện, sơ đồ ghế, đăng ký, điểm danh, kinh phí và đánh giá. Các trường bắt buộc, giá trị mặc định, miền giá trị và quan hệ giữa các nhóm dữ liệu phải được xác định. Dữ liệu nhập vào phải được kiểm tra trước khi ghi nhận để bảo đảm chính xác, nhất quán và phục vụ được các quy trình nghiệp vụ.",
+    "Nhóm dữ liệu cần quản lý",
+    "Bảng 3.1. Nhóm dữ liệu cần quản lý",
+    "Quy tắc kiểm tra và tính hợp lệ",
+    "Ở mức nghiệp vụ, dữ liệu do người dùng cung cấp phải đầy đủ và hợp lệ trước khi hệ thống chấp nhận thao tác. Những thông tin bắt buộc không được để trống; email, số điện thoại, ngày giờ và số tiền cần đúng định dạng. Hệ thống phải kiểm tra dữ liệu khi người dùng gửi biểu mẫu, chỉ rõ nội dung cần sửa và không ghi nhận giao dịch khi thông tin không đạt yêu cầu.",
+    "Thông tin tài khoản cần có tên đăng nhập và địa chỉ email riêng biệt để phân biệt từng người dùng. Mật khẩu phải được bảo vệ trước khi lưu; quyền thao tác được xác định theo vai trò và tình trạng hoạt động của tài khoản. Người không có quyền phù hợp không được xem hoặc thay đổi dữ liệu quản lý của sự kiện.",
+    "Thông tin sự kiện phải xác định được tên, danh mục, người phụ trách, thời gian và địa điểm tổ chức. Thời điểm kết thúc phải sau thời điểm bắt đầu; sức chứa phải phù hợp với quy mô dự kiến và ngân sách không được là giá trị âm. Chỉ sự kiện đủ điều kiện công bố mới nhận đăng ký. Khi tiếp nhận đăng ký, hệ thống phải kiểm tra sự kiện còn mở, chưa vượt giới hạn người tham dự và người dùng chưa có đăng ký đang hiệu lực trùng lặp. Nếu sự kiện có sơ đồ chỗ ngồi, mỗi chỗ chỉ được cấp cho một đăng ký còn hiệu lực; hủy đăng ký phải giải phóng chỗ tương ứng.",
+    "Mã xác nhận tham dự phải duy nhất và khó đoán. Khi quét mã, hệ thống cần xác nhận mã thuộc đúng sự kiện và đăng ký còn hiệu lực, sau đó chỉ ghi nhận một lần điểm danh cho mỗi lượt đăng ký. Đánh giá sự kiện chỉ nhận mức điểm trong khoảng từ 1 đến 5; khoản chi cần có nội dung, ngày phát sinh và số tiền hợp lệ để phục vụ tổng hợp kinh phí.",
+    "Các thao tác đăng ký, hủy đăng ký, điểm danh và cập nhật kinh phí phải giữ dữ liệu nhất quán. Nếu một thao tác không hoàn tất, hệ thống cần thông báo nguyên nhân phù hợp và tránh lưu trạng thái dở dang. Các quy tắc này mô tả yêu cầu của hệ thống ở mức nghiệp vụ; cấu trúc lưu trữ và cách ràng buộc cụ thể được trình bày ở phần thiết kế cơ sở dữ liệu sau đó.",
+    "Thiết kế kiến trúc hệ thống",
+    "Hệ thống được tổ chức theo mô hình phân lớp để tách biệt giao diện, xử lý nghiệp vụ và truy cập dữ liệu. Người dùng thao tác trên trình duyệt; yêu cầu được gửi đến ứng dụng Spring Boot để kiểm tra dữ liệu, xác thực quyền và thực hiện nghiệp vụ. Lớp truy cập dữ liệu trao đổi với MySQL, sau đó kết quả được trả về để hiển thị trên giao diện.",
+    "Bảng 3.2. Mô tả kiến trúc hệ thống",
+    "Luồng xử lý tổng quát bắt đầu khi người dùng gửi yêu cầu từ trình duyệt. Ứng dụng xác thực phiên đăng nhập và vai trò, kiểm tra dữ liệu đầu vào, gọi lớp nghiệp vụ tương ứng rồi truy cập cơ sở dữ liệu khi cần. Sau khi hoàn tất, hệ thống trả về trang Thymeleaf cùng thông báo kết quả. Những thao tác làm thay đổi dữ liệu như đăng ký, hủy đăng ký và check-in cần được thực hiện trong giao dịch để tránh trạng thái không nhất quán.",
+    "Thiết kế cơ sở dữ liệu",
+    "Biểu đồ  thực thể liên kết mức logic",
+    "",
+    "Hình 3.1. Biểu đồ  thực thể liên kết mức logic",
+    "Các bảng dữ liệu",
+    "a. Bảng roles",
+    "Bảng 3.3. Bảng roles",
+    "\nb. Bảng users",
+    "Bảng 3.4. Bảng users",
+    "c. Bảng categories",
+    "Bảng 3.5. Bảng categories",
+    "d. Bảng events",
+    "Bảng 3.6. Bảng events",
+    "e. Bảng seats",
+    "Bảng 3.7. Bảng seats",
+    "f. Bảng registrations",
+    "Bảng 3.8. Bảng registrations",
+    "g. Bảng check ins",
+    "Bảng 3.9. Bảng check ins",
+    "h. Bảng expenses",
+    "Bảng 3.10. Bảng expenses",
+    "i. Bảng feedbacks",
+    "Bảng 3.11. Bảng feedbacks",
+    "Quan hệ giữa các bảng",
+    "Một vai trò có thể gắn với nhiều tài khoản; mỗi tài khoản có một role_id. Một danh mục có thể có nhiều sự kiện. Mỗi sự kiện tham chiếu một danh mục và một tài khoản tổ chức; approved_by tham chiếu tài khoản phê duyệt và có thể để trống trước khi sự kiện được duyệt. Một sự kiện có nhiều ghế, đăng ký, lượt check-in, khoản chi và phản hồi. Người dùng có thể tạo nhiều đăng ký, khoản chi hoặc phản hồi theo các vai trò tương ứng. Bản ghi check_ins liên kết với một registration, một event và tài khoản đã thực hiện check-in.",
+    "Các khóa ngoại bảo đảm những liên kết trên. Khi xóa sự kiện, các ghế và khoản chi liên quan được xóa theo cấu hình on delete casadae, các bảng đăng ký, điểm danh và phản hồi không có cấu hình xóa dây chuyền trong script. Các ràng buộc duy nhất hiện có gồm tên vai trò, tên đăng nhập, email, tên danh mục, mã ghế trong từng sự kiện, mã đăng ký, token QR, registration_id trong check-ins và cặp event_id–user_id trong feedbacks.",
+    "Biểu đồ thực thể liên kết mức vật lý",
+    "",
+    "Hình 3.2. Biểu đồ thực thể liên kết mức vật lý"
+  ],
+  "tables": [
+    [
+      [
+        "Giáo Viên Hướng Dẫn:",
+        "Giang Thành Trung",
+        "Giang Thành Trung"
+      ],
+      [
+        "Nhóm:",
+        "5",
+        ""
+      ],
+      [
+        "Lớp:",
+        "",
+        ""
+      ],
+      [
+        "Sinh Viên Thực Hiện:",
+        "Nguyễn Văn Anh",
+        "2023606119"
+      ],
+      [
+        "",
+        "Thân Ngọc Huân",
+        ""
+      ],
+      [
+        "",
+        "Nguyễn Huy Hiệu",
+        ""
+      ],
+      [
+        "",
+        "Phùng Kế Dũng",
+        ""
+      ],
+      [
+        "",
+        "Trương Tôn Thiện Anh",
+        ""
+      ]
+    ],
+    [
+      [
+        "STT",
+        "Tên yêu cầu",
+        "Mô tả"
+      ],
+      [
+        "1",
+        "Đăng nhập",
+        "Đăng nhập và xác thực theo vai trò."
+      ],
+      [
+        "2",
+        "Đăng ký tài khoản",
+        "Người dùng tạo tài khoản mới."
+      ],
+      [
+        "3",
+        "Quản lý tài khoản",
+        "Admin quản lý tài khoản và trạng thái hoạt động."
+      ],
+      [
+        "4",
+        "Quản lý thông tin cá nhân",
+        "Xem và cập nhật thông tin cá nhân."
+      ],
+      [
+        "5",
+        "Tạo sự kiện",
+        "Ban tổ chức tạo sự kiện và nhập thông tin cần thiết."
+      ],
+      [
+        "6",
+        "Quản lý sự kiện",
+        "Thêm, sửa, xóa và cập nhật sự kiện."
+      ],
+      [
+        "7",
+        "Công bố sự kiện",
+        "Công bố sự kiện để người dùng đăng ký."
+      ],
+      [
+        "8",
+        "Xem danh sách sự kiện",
+        "Xem, tìm kiếm và lọc sự kiện."
+      ],
+      [
+        "9",
+        "Xem chi tiết sự kiện",
+        "Xem thông tin chi tiết của sự kiện."
+      ],
+      [
+        "10",
+        "Đăng ký tham gia",
+        "Đăng ký tham gia sự kiện."
+      ],
+      [
+        "11",
+        "Chọn ghế",
+        "Xem sơ đồ và chọn ghế còn trống."
+      ],
+      [
+        "12",
+        "Quản lý sơ đồ ghế",
+        "Thiết lập và quản lý ghế của sự kiện."
+      ],
+      [
+        "13",
+        "Giới hạn số lượng",
+        "Tự động giới hạn số người theo số ghế."
+      ],
+      [
+        "14",
+        "Hủy đăng ký",
+        "Hủy đăng ký và trả lại ghế đã chọn."
+      ],
+      [
+        "15",
+        "Quản lý danh sách đăng ký",
+        "Xem người đăng ký và vị trí ghế."
+      ],
+      [
+        "16",
+        "Quản lý thông báo",
+        "Ban tổ chức tạo và gửi thông báo."
+      ],
+      [
+        "17",
+        "Nhận thông báo",
+        "Người dùng xem các thông báo."
+      ],
+      [
+        "18",
+        "Tạo mã QR",
+        "Tạo mã QR sau khi đăng ký thành công."
+      ],
+      [
+        "19",
+        "Điểm danh QR",
+        "Quét QR để xác nhận tham dự."
+      ],
+      [
+        "20",
+        "Quản lý điểm danh",
+        "Xem danh sách đã và chưa điểm danh."
+      ],
+      [
+        "21",
+        "Đánh giá sự kiện",
+        "Đánh giá sự kiện từ 1 đến 5 sao."
+      ],
+      [
+        "22",
+        "Quản lý đánh giá",
+        "Xem đánh giá và nhận xét của người tham gia."
+      ],
+      [
+        "23",
+        "Quản lý kinh phí",
+        "Quản lý ngân sách và các khoản chi."
+      ],
+      [
+        "24",
+        "Tính toán kinh phí",
+        "Tính tổng chi và kinh phí còn lại."
+      ],
+      [
+        "25",
+        "Báo cáo tham dự",
+        "Thống kê số lượng và tỷ lệ tham dự."
+      ],
+      [
+        "26",
+        "Báo cáo đánh giá",
+        "Thống kê số sao và điểm trung bình."
+      ],
+      [
+        "27",
+        "Báo cáo kinh phí",
+        "Thống kê ngân sách và chi phí thực tế."
+      ]
+    ],
+    [
+      [
+        "Tên use case",
+        "Thêm tài khoản"
+      ],
+      [
+        "Tác nhân",
+        "Admin"
+      ],
+      [
+        "Mô tả vắn tắt",
+        "Use case này cho phép Admin tạo tài khoản mới cho người dùng để sử dụng hệ thống. "
+      ],
+      [
+        "Luồng sự kiện",
+        "a. Luồng cơ bản\n1. Use case bắt đầu khi Admin mở chức năng “Quản lý tài khoản” và chọn “Thêm tài khoản”. \n2. Hệ thống hiển thị biểu mẫu thêm tài khoản.\n3. Admin nhập các thông tin cần thiết gồm tên đăng nhập, họ tên, email, số điện thoại, mật khẩu và chọn vai trò sau đó nhấn nút thêm tài khoản.\n4. Hệ thống kiểm tra các trường bắt buộc, định dạng email, mật khẩu và tính duy nhất của tên đăng nhập, email và tạo tài khoản mới trong cơ sở dữ liệu.\n5. Hệ thống thông báo “Thêm tài khoản mới thành công” và cập nhật danh sách tài khoản. Use case kết thúc.\nb. Luồng rẽ nhánh\n1. Tại bước 3, nếu tên đăng nhập hoặc email đã tồn tại, hệ thống từ chối tạo tài khoản và thông báo dữ liệu bị trùng.\n2. Tại bất kỳ thời điểm nào trong quá trình thực hiện use case, nếu không kết nối được với cơ sở dữ liệu, hệ thống hiển thị thông báo lỗi, không tạo tài khoản và use case kết thúc."
+      ],
+      [
+        "Các yêu cầu đặc biệt",
+        "1. Mật khẩu phải được băm trước khi lưu vào cơ sở dữ liệu.\n2. Tên đăng nhập và email phải là duy nhất."
+      ],
+      [
+        "Tiền điều kiện",
+        "Admin đã đăng nhập vào hệ thống"
+      ],
+      [
+        "Hậu điều kiện",
+        "Tài khoản được tạo thành công"
+      ]
+    ],
+    [
+      [
+        "Tên use case",
+        "Tìm kiếm sự kiện"
+      ],
+      [
+        "Tác nhân",
+        "Người dùng"
+      ],
+      [
+        "Mô tả vắn tắt",
+        "Use case này cho phép người dùng tìm kiếm sự kiện theo tên sự kiện, danh mục, thời gian hoặc địa điểm để tìm được sự kiện phù hợp."
+      ],
+      [
+        "Luồng sự kiện",
+        "a. Luồng cơ bản\n1. Use case bắt đầu khi người dùng nhập từ khóa vào ô tìm kiếm và nhấn tìm kiếm.\n2. Hệ thống kiểm tra dữ liệu đầu vào và tìm kiếm các sự kiện phù hợp trong cơ sở dữ liệu.\n3. Hệ thống hiển thị danh sách sự kiện phù hợp với tiêu chí tìm kiếm. Use case kết thúc.\nb. Luồng rẽ nhánh\n1. Tại bước 1, nếu người dùng không nhập từ khóa và không chọn tiêu chí lọc, hệ thống hiển thị tất cả danh sách sự kiện theo mặc định.\n2. Tại bước 2, nếu không tìm thấy sự kiện phù hợp, hệ thống hiển thị thông báo “Không tìm thấy sự kiện phù hợp”."
+      ],
+      [
+        "Các yêu cầu đặc biệt",
+        "1. Không phân biệt chữ hoa, chữ thường khi tìm kiếm tên sự kiện.\n2. Hỗ trợ tìm kiếm theo từ khóa và lọc theo các tiêu chí"
+      ],
+      [
+        "Tiền điều kiện",
+        "Người dùng đã truy cập vào hệ thống"
+      ],
+      [
+        "Hậu điều kiện",
+        "Danh sách sự kiện phù hợp được hiển thị. Dữ liệu trong cơ sở dữ liệu không bị thay đổi."
+      ]
+    ],
+    [
+      [
+        "Tên use case",
+        "Tìm kiếm sự kiện."
+      ],
+      [
+        "Tác nhân",
+        "Người tham gia."
+      ],
+      [
+        "Mô tả vắn tắt",
+        "Mô tả vắn tắt: Use case cho phép người tham gia xem các sự kiện đã đăng ký, thông tin vé, vị trí ghế và mã QR để xuất trình khi đến sự kiện."
+      ],
+      [
+        "Luồng sự kiện",
+        "a. Luồng cơ bản\n1. Use case bắt đầu khi người tham gia mở chức năng “Sự kiện đã đăng ký”.\n2. Hệ thống xác định người đang đăng nhập và lấy danh sách đăng ký của người đó; đồng bộ các vé thuộc sự kiện đã kết thúc theo quy định hiện tại.\n3. Hệ thống hiển thị tên sự kiện, thời gian, địa điểm, mã đăng ký, ghế và tình trạng đăng ký, check-in.\n4. Người tham gia chọn chức năng xem mã QR của một vé trong danh sách.\n5. Hệ thống hiển thị thông tin vé và ảnh mã QR tương ứng. Người tham gia có thể xuất trình mã này tại trạm check-in. Use case kết thúc.\nb. Luồng rẽ nhánh\n1. Tại bước 2, nếu không có vé còn hiển thị, hệ thống thông báo danh sách trống.\n2. Tại bước 4, nếu đăng ký đã bị hủy, hệ thống hiển thị “Vé Đã Hủy” và không hiển thị mã QR.\n3. Tại bước 5, nếu vé đã check-in, hệ thống hiển thị trạng thái đã check-in và thời gian ghi nhận; vé không được sử dụng để check-in lần thứ hai.\n4. Nếu không tải được dữ liệu do lỗi kết nối hoặc phiên đăng nhập hết hiệu lực, hệ thống thông báo lỗi hoặc yêu cầu đăng nhập lại."
+      ],
+      [
+        "Các yêu cầu đặc biệt",
+        "1. Chỉ hiển thị danh sách vé của tài khoản đang đăng nhập; không lấy danh sách của người khác.\n2. Mã QR được tạo từ token duy nhất của đăng ký, không phải từ tên sự kiện hoặc tên người tham gia.\n3. Khi mở vé, giao diện sử dụng dữ liệu và ảnh QR đã tải cùng danh sách; không tạo thêm lượt đăng ký."
+      ],
+      [
+        "Tiền điều kiện",
+        "Người tham gia đã đăng nhập vào hệ thống."
+      ],
+      [
+        "Hậu điều kiện",
+        "Danh sách sự kiện và thông tin vé được hiển thị; vé hợp lệ có mã QR tương ứng. Không tạo mới lượt đăng ký hoặc lượt check-in."
+      ]
+    ],
+    [
+      [
+        "Tên use case",
+        "Check-in bằng mã QR."
+      ],
+      [
+        "Tác nhân",
+        "Ban tổ chức."
+      ],
+      [
+        "Mô tả vắn tắt",
+        "Use case cho phép ban tổ chức quét mã QR trên vé của người tham gia, kiểm tra tính hợp lệ và ghi nhận thời gian tham dự sự kiện."
+      ],
+      [
+        "Luồng sự kiện",
+        "a. Luồng cơ bản\n1. Use case bắt đầu khi ban tổ chức mở chức năng “Check-in Mã QR”.\n2. Hệ thống hiển thị danh sách sự kiện của ban tổ chức và giao diện quét mã.\n3. Ban tổ chức chọn sự kiện cần check-in, bật camera và quét mã QR do người tham gia xuất trình.\n4. Hệ thống đọc token từ mã QR và gửi token cùng mã sự kiện để kiểm tra.\n5. Hệ thống tìm đăng ký tương ứng, kiểm tra vé thuộc đúng sự kiện và chưa bị hủy.\n6. Hệ thống kiểm tra đăng ký chưa có bản ghi check-in.\n7. Hệ thống lưu lượt check-in gồm đăng ký, sự kiện, thời gian và tài khoản ban tổ chức thực hiện.\n8. Hệ thống thông báo “Check-in thành công!”, hiển thị người tham dự, email, ghế, mã đăng ký và thời gian. Use case kết thúc.\nb. Luồng rẽ nhánh\n1. Tại bước 3, nếu chưa chọn sự kiện, hệ thống yêu cầu chọn sự kiện trước khi xử lý mã.\n2. Tại bước 3, nếu không mở được camera, ban tổ chức có thể nhập token QR thủ công và xác nhận; luồng tiếp tục từ bước 4.\n3. Tại bước 5, nếu token không tồn tại, vé thuộc sự kiện khác hoặc đăng ký đã hủy, hệ thống thông báo nguyên nhân và không ghi nhận check-in.\n4. Tại bước 6, nếu vé đã check-in, hệ thống từ chối ghi nhận lần nữa và hiển thị thời gian đã check-in.\n5. Nếu có lỗi kết nối khi gửi yêu cầu, hệ thống hiển thị thông báo lỗi; ban tổ chức có thể quét lại để kiểm tra kết quả."
+      ],
+      [
+        "Các yêu cầu đặc biệt",
+        "1. Mỗi đăng ký chỉ có tối đa một lượt check-in; các yêu cầu quét lặp không được tạo thêm bản ghi tham dự.\n2. Tài khoản người quét được xác định từ phiên đăng nhập, không lấy từ dữ liệu người dùng tự nhập.\n3. Việc ghi nhận check-in được thực hiện trong giao dịch. Quét camera và nhập token thủ công áp dụng cùng quy tắc kiểm tra."
+      ],
+      [
+        "Tiền điều kiện",
+        "Ban tổ chức đã đăng nhập và có sự kiện để lựa chọn. Người tham gia xuất trình vé hoặc cung cấp token QR."
+      ],
+      [
+        "Hậu điều kiện",
+        "Nếu thành công, hệ thống có một lượt check-in gắn với đăng ký và người quét; trạng thái đăng ký vẫn là xác nhận. Nếu vé không hợp lệ, không tạo lượt check-in mới."
+      ]
+    ],
+    [
+      [
+        "Tên use case",
+        "Đăng ký sự kiện."
+      ],
+      [
+        "Tác nhân",
+        "Người tham gia."
+      ],
+      [
+        "Mô tả vắn tắt",
+        "Use case này cho phép người tham gia đăng ký tham dự một sự kiện đang trong thời gian mở đăng ký, hỗ trợ chọn chỗ ngồi (nếu sự kiện có thiết lập sơ đồ ghế) và nhận mã QR định danh xác nhận."
+      ],
+      [
+        "Luồng sự kiện",
+        "a. Luồng cơ bản\n1.\tUse case bắt đầu khi người tham gia xem danh sách hoặc chi tiết sự kiện và nhấn nút \"Đăng ký tham gia\". \n2.\tHệ thống kiểm tra điều kiện đăng ký gồm: trạng thái sự kiện đang mở đăng ký, tài khoản chưa từng đăng ký sự kiện này và số lượng người tham ký hiện tại chưa vượt quá sức chứa tối đa.\n3.\tNếu sự kiện có thiết lập sơ đồ ghế, hệ thống hiển thị sơ đồ chỗ ngồi để người tham gia chọn vị trí ghế còn trống; nếu sự kiện không có sơ đồ ghế, hệ thống chuyển sang bước tiếp theo. \n4.\tNgười tham gia kiểm tra lại thông tin và nhấn nút \"Xác nhận đăng ký\". \n5.\tHệ thống kiểm tra tính hợp lệ của dữ liệu, tạo bản ghi đăng ký mới trong cơ sở dữ liệu, tự động khởi tạo mã đăng ký cùng mã QR định danh và cập nhật trạng thái ghế sang đã đặt (nếu có). \n6. Hệ thống hiển thị thông báo \"Đăng ký sự kiện thành công\" kèm mã QR vé tham dự. Use case kết thúc. \nb. Luồng rẽ nhánh\n1.\tTại bước 2, nếu số lượt đăng ký đã đạt giới hạn max_attendees, hệ thống chuyển trạng thái sự kiện thành FULL, hiển thị thông báo \"Sự kiện đã hết chỗ đăng ký\" và use case kết thúc. \n2.\tTại bước 2, nếu người dùng đã có bản ghi đăng ký đang hiệu lực cho sự kiện này, hệ thống hiển thị thông báo \"Bạn đã đăng ký sự kiện này trước đó\" và use case kết thúc. \n3.\tTại bước 5, nếu xảy ra lỗi kết nối cơ sở dữ liệu hoặc không ghi nhận được giao dịch, hệ thống hiển thị thông báo lỗi, không tạo bản ghi dở dang và use case kết thúc."
+      ],
+      [
+        "Các yêu cầu đặc biệt",
+        "1. Mã QR định danh (qr_code_token) phải là duy nhất và khó đoán. \n2. Đảm bảo tính nhất quán dữ liệu khi hai người cùng chọn một ghế tại một thời điểm."
+      ],
+      [
+        "Tiền điều kiện",
+        "Người dùng đã đăng nhập vào hệ thống và sự kiện đang ở trạng thái mở đăng ký."
+      ],
+      [
+        "Hậu điều kiện",
+        "Bản ghi đăng ký được lưu thành công vào cơ sở dữ liệu, mã QR được khởi tạo và ghế chọn (nếu có) được ghi nhận."
+      ]
+    ],
+    [
+      [
+        "Tên use case",
+        "Đánh giá sự kiện."
+      ],
+      [
+        "Tác nhân",
+        "Người tham gia."
+      ],
+      [
+        "Mô tả vắn tắt",
+        "Use case này cho phép người tham gia gửi mức độ hài lòng (từ 1 đến 5 sao) và nhận xét cá nhân về sự kiện mà họ đã tham dự thực tế."
+      ],
+      [
+        "Luồng sự kiện",
+        "a. Luồng cơ bản\n1.\tUse case bắt đầu khi người tham gia mở danh sách các sự kiện đã tham gia và chọn \"Đánh giá sự kiện\". \n2.\tHệ thống kiểm tra điều kiện gồm: người dùng đã được xác nhận điểm danh check-in bằng mã QR tại sự kiện (có bản ghi trong bảng check_ins) và chưa từng gửi đánh giá cho sự kiện này trước đó. \n3.\tHệ thống hiển thị biểu mẫu đánh giá gồm thanh chọn số sao từ 1 đến 5 sao và ô nhập ý kiến nhận xét. \n4.\tNgười tham gia chọn số sao đánh giá (từ 1 đến 5 sao), nhập nhận xét (nếu muốn) và nhấn nút \"Gửi đánh giá\". \n5.\tHệ thống kiểm tra tính hợp lệ của dữ liệu, lưu thông tin phản hồi mới vào cơ sở dữ liệu (bảng feedbacks) và tính toán lại điểm đánh giá trung bình của sự kiện. \n6. Hệ thống hiển thị thông báo \"Gửi đánh giá thành công! Cảm ơn bạn đã đóng góp ý kiến\". Use case kết thúc. \nb. Luồng rẽ nhánh\n1.\tTại bước 2, nếu hệ thống không tìm thấy bản ghi check-in của người dùng trong bảng check_ins, hệ thống hiển thị thông báo \"Bạn cần check-in tham dự sự kiện để thực hiện đánh giá\" và use case kết thúc. \n2.\tTại bước 2, nếu người dùng đã gửi đánh giá cho sự kiện này trước đó, hệ thống hiển thị thông báo \"Bạn đã gửi đánh giá cho sự kiện này\", hiển thị lại đánh giá cũ ở chế độ chỉ xem và use case kết thúc. \n3.\tTại bước 5, nếu người dùng chưa chọn số sao đánh giá, hệ thống từ chối lưu và hiển thị thông báo \"Vui lòng chọn mức độ hài lòng từ 1 đến 5 sao\"."
+      ],
+      [
+        "Các yêu cầu đặc biệt",
+        "1. Mức đánh giá phải nằm trong khoảng từ 1 đến 5 sao. \n2. Mỗi người tham gia chỉ được gửi đánh giá 1 lần duy nhất cho mỗi sự kiện."
+      ],
+      [
+        "Tiền điều kiện",
+        "Người dùng đã đăng nhập vào hệ thống và đã được điểm danh check-in thành công tại sự kiện."
+      ],
+      [
+        "Hậu điều kiện",
+        "Đánh giá mới được lưu thành công trong cơ sở dữ liệu, điểm đánh giá trung bình của sự kiện được cập nhật."
+      ]
+    ],
+    [
+      [
+        "Tên use case",
+        "Xem chi tiết sự kiện."
+      ],
+      [
+        "Tác nhân",
+        "Người tham gia."
+      ],
+      [
+        "Mô tả vắn tắt",
+        "Use case cho phép người dùng xem đầy đủ thông tin chi tiết của một sự kiện bao gồm tiêu đề, mô tả, thời gian, địa điểm, ban tổ chức, danh mục, ngân sách, số lượng người tham gia tối đa và tình trạng sơ đồ ghế."
+      ],
+      [
+        "Luồng sự kiện",
+        "a. Luồng cơ bản\n1. Use case bắt đầu khi người dùng chọn một sự kiện từ danh sách sự kiện hoặc kết quả tìm kiếm.\n2. Hệ thống gửi yêu cầu lấy thông tin chi tiết sự kiện theo mã sự kiện (eventId).\n3. Hệ thống truy vấn thông tin sự kiện từ cơ sở dữ liệu (bảng events, categories, users).\n4. Hệ thống kiểm tra cấu hình sự kiện; nếu sự kiện có sơ đồ chỗ ngồi (has_seat_map = true), hệ thống truy vấn thêm tổng số ghế và số ghế còn trống (bảng seats).\n5. Hệ thống hiển thị đầy đủ thông tin chi tiết sự kiện lên giao diện: tiêu đề, ảnh bìa, thời gian bắt đầu/kết thúc, địa điểm, mô tả, danh mục, số lượng chỗ và nút điều hướng tương ứng (Đăng ký / Chọn ghế). Use case kết thúc.\nb. Luồng rẽ nhánh\n1. Tại bước 3, nếu sự kiện không tồn tại hoặc đã bị hủy (status = 'CANCELLED'), hệ thống hiển thị thông báo \"Sự kiện không tồn tại hoặc đã bị hủy\" và quay lại danh sách sự kiện.\n2. Tại bất kỳ thời điểm nào, nếu mất kết nối máy chủ hoặc lỗi cơ sở dữ liệu, hệ thống thông báo lỗi tải dữ liệu và cho phép tải lại trang."
+      ],
+      [
+        "Các yêu cầu đặc biệt",
+        "1. Trang chi tiết sự kiện phải phản hồi nhanh (dưới 1-2 giây) theo đúng yêu cầu phi chức năng của hệ thống.\n2. Hiển thị thông tin chính xác theo trạng thái thực tế của sự kiện (DRAFT, APPROVED, OPEN_FOR_REGISTRATION, FULL, COMPLETED)."
+      ],
+      [
+        "Tiền điều kiện",
+        "Người dùng truy cập hệ thống và chọn một sự kiện cụ thể."
+      ],
+      [
+        "Hậu điều kiện",
+        "Thông tin chi tiết sự kiện được hiển thị cho người dùng; dữ liệu hệ thống không bị thay đổi."
+      ]
+    ],
+    [
+      [
+        "Tên use case",
+        "Đăng xuất."
+      ],
+      [
+        "Tác nhân",
+        "Người dùng."
+      ],
+      [
+        "Mô tả vắn tắt",
+        "Use case cho phép người dùng đang đăng nhập kết thúc phiên làm việc hiện tại, vô hiệu hóa phiên xác thực và đưa hệ thống về trạng thái khách vãng lai an toàn."
+      ],
+      [
+        "Luồng sự kiện",
+        "a. Luồng cơ bản\n1. Use case bắt đầu khi người dùng nhấn chọn chức năng \"Đăng xuất\" trên thanh điều hướng.\n2. Hệ thống hiển thị hộp thoại xác nhận đăng xuất.\n3. Người dùng xác nhận đăng xuất.\n4. Hệ thống gửi yêu cầu đăng xuất lên máy chủ (Spring Boot).\n5. Phía server tiến hành hủy phiên làm việc (invalidate HTTP Session / SecurityContext) và xóa các cookie xác thực.\n6. Hệ thống điều hướng người dùng về trang đăng nhập hoặc trang chủ và cập nhật lại giao diện ở trạng thái chưa đăng nhập. Use case kết thúc.\nb. Luồng rẽ nhánh\n1. Tại bước 3, nếu người dùng chọn \"Hủy bỏ\", hệ thống đóng hộp thoại xác nhận và giữ nguyên trạng thái phiên làm việc hiện tại.\n2. Tại bước 4, nếu phiên đăng nhập đã hết hạn từ trước, hệ thống tự động xóa phiên tại trình duyệt và điều hướng về trang đăng nhập kèm thông báo \"Phiên đăng nhập đã hết hạn\"."
+      ],
+      [
+        "Các yêu cầu đặc biệt",
+        "1. Đảm bảo toàn bộ quyền truy cập nội bộ bị thu hồi ngay sau khi đăng xuất.\n2. Ngăn chặn việc sử dụng nút \"Back\" của trình duyệt để quay lại các trang yêu cầu quyền xác thực."
+      ],
+      [
+        "Tiền điều kiện",
+        "Người dùng đang ở trạng thái đã đăng nhập."
+      ],
+      [
+        "Hậu điều kiện",
+        "Phiên làm việc bị hủy, quyền truy cập của tài khoản bị thu hồi, giao diện chuyển về trạng thái chưa đăng nhập."
+      ]
+    ],
+    [
+      [
+        "Tên use case",
+        "Chọn chỗ ngồi."
+      ],
+      [
+        "Tác nhân",
+        "Người tham gia."
+      ],
+      [
+        "Mô tả vắn tắt",
+        "Người tham gia xem các ghế thuộc sự kiện có sơ đồ chỗ ngồi, lựa chọn một ghế còn trống và xác nhận. Hệ thống kiểm tra đăng ký hợp lệ, ghi ghế được chọn vào registrations.seat_id và đồng bộ trạng thái seats.is_booked."
+      ],
+      [
+        "Luồng sự kiện",
+        "a. Luồng cơ bản\n1. Người tham gia truy cập sự kiện đã đăng ký và chọn chức năng “Chọn chỗ ngồi”.\n2. Hệ thống kiểm tra sự kiện có sơ đồ ghế qua events.has_seat_map và tải các ghế có seats.event_id tương ứng.\n3. Hệ thống hiển thị mã ghế, hàng, cột, loại ghế và trạng thái đặt từ seats.seat_code, seat_row, seat_col, seat_type, is_booked.\n4. Người tham gia chọn một ghế còn trống và xác nhận.\n5. Hệ thống kiểm tra đăng ký tương ứng theo registrations.user_id và registrations.event_id, đồng thời kiểm tra lại seats.is_booked ngay tại thời điểm ghi.\n6. Trong một giao dịch nhất quán, hệ thống cập nhật registrations.seat_id và seats.is_booked = 1; tránh ghi trùng ghế cho hai đăng ký.\n7. Hệ thống hiển thị thông báo chọn chỗ thành công và cập nhật sơ đồ ghế. Use case kết thúc.\nb. Luồng rẽ nhánh\n1. Tại bước 2, nếu events.has_seat_map = 0, hệ thống thông báo sự kiện không hỗ trợ chọn chỗ.\n2. Tại bước 5, nếu người dùng chưa có đăng ký phù hợp hoặc đăng ký không còn hiệu lực theo registrations.status, hệ thống từ chối chọn ghế.\n3. Tại bước 5, nếu ghế đã được đặt (seats.is_booked = 1), hệ thống yêu cầu chọn ghế khác.\n4. Tại bước 6, nếu cập nhật thất bại hoặc có xung đột đồng thời, giao dịch được hoàn tác, dữ liệu không bị ghi một phần."
+      ],
+      [
+        "Các yêu cầu đặc biệt",
+        "1. Phải kiểm tra ghế thuộc đúng sự kiện (seats.event_id = registrations.event_id).\n2. Cập nhật trạng thái ghế và liên kết đăng ký theo giao dịch nguyên tử; kiểm tra ràng buộc chống đặt trùng.\n3. Chỉ cho phép chọn chỗ khi sự kiện và trạng thái đăng ký đáp ứng quy tắc nghiệp vụ được nhóm thống nhất."
+      ],
+      [
+        "Tiền điều kiện",
+        "Người tham gia đã đăng nhập; có đăng ký phù hợp với sự kiện; sự kiện có sơ đồ ghế."
+      ],
+      [
+        "Hậu điều kiện",
+        "registrations.seat_id tham chiếu ghế đã chọn và seats.is_booked phản ánh trạng thái đặt; hoặc dữ liệu giữ nguyên nếu thao tác thất bại."
+      ]
+    ],
+    [
+      [
+        "Tên use case",
+        "Phê duyệt sự kiện."
+      ],
+      [
+        "Tác nhân",
+        "Admin"
+      ],
+      [
+        "Mô tả vắn tắt",
+        "Admin xem sự kiện đang chờ phê duyệt, kiểm tra nội dung và thực hiện quyết định duyệt. Hệ thống ghi nhận kết quả vào events.status, events.approved_by và events.approved_at. Không giả định có bảng lưu lịch sử phê duyệt."
+      ],
+      [
+        "Luồng sự kiện",
+        "a. Luồng cơ bản\n1. Admin đăng nhập và mở chức năng “Phê duyệt sự kiện”.\n2. Hệ thống kiểm tra vai trò tài khoản thông qua users.role_id liên kết roles.id.\n3. Hệ thống truy vấn các sự kiện có trạng thái chờ duyệt trong events.status và hiển thị danh sách.\n4. Admin chọn một sự kiện để xem thông tin gồm tiêu đề, mô tả, thời gian, địa điểm và người tổ chức từ events.\n5. Admin chọn “Phê duyệt”.\n6. Hệ thống kiểm tra lại trạng thái sự kiện và quyền của Admin; cập nhật events.status sang giá trị được duyệt, events.approved_by = users.id của Admin và events.approved_at = thời điểm phê duyệt.\n7. Hệ thống hiển thị kết quả phê duyệt thành công. Use case kết thúc.\nb. Luồng rẽ nhánh\n1. Tại bước 2, nếu tài khoản không có quyền Admin, hệ thống từ chối truy cập.\n2. Tại bước 3, nếu không có sự kiện chờ duyệt, hệ thống hiển thị danh sách trống.\n3. Tại bước 6, nếu sự kiện đã được người khác xử lý hoặc không còn ở trạng thái chờ duyệt, hệ thống yêu cầu tải lại thông tin.\n4. Nếu Admin chọn từ chối, hệ thống chỉ có thể cập nhật events.status khi ENUM thực tế hỗ trợ trạng thái từ chối; sơ đồ hiện tại không có cột lưu lý do từ chối nên không mô tả việc lưu lý do.\n5. Nếu lỗi cơ sở dữ liệu, hệ thống không ghi nhận thay đổi một phần và thông báo thất bại."
+      ],
+      [
+        "Các yêu cầu đặc biệt",
+        "1. Chỉ Admin có quyền phù hợp mới được phê duyệt.\n2. Không phê duyệt lại sự kiện đã được xử lý; thao tác phải kiểm tra trạng thái hiện hành.\n3. Tên giá trị ENUM của events.status cần đối chiếu trực tiếp với định nghĩa CSDL triển khai; sơ đồ ảnh không cho biết đầy đủ danh sách giá trị."
+      ],
+      [
+        "Tiền điều kiện",
+        "Admin đã đăng nhập; sự kiện tồn tại và đang chờ duyệt."
+      ],
+      [
+        "Hậu điều kiện",
+        "events.status được cập nhật; events.approved_by và events.approved_at được ghi nhận khi duyệt thành công. Nếu thất bại, dữ liệu không thay đổi."
+      ]
+    ],
+    [
+      [
+        "Nhóm dữ liệu",
+        "Thông tin cần lưu",
+        "Yêu cầu chính"
+      ],
+      [
+        "Tài khoản và vai trò",
+        "Tên đăng nhập, mật khẩu đã băm, họ tên, email, số điện thoại, vai trò, trạng thái hoạt động.",
+        "Tên đăng nhập và email không trùng; mỗi tài khoản phải tham chiếu một vai trò."
+      ],
+      [
+        "Danh mục và sự kiện",
+        "Tên, mô tả, thời gian, địa điểm, sức chứa, ngân sách dự kiến, trạng thái, người tổ chức và thông tin phê duyệt.",
+        "Các trường tiêu đề, danh mục, người tổ chức, thời gian và địa điểm là bắt buộc; trạng thái thuộc tập giá trị nghiệp vụ."
+      ],
+      [
+        "Ghế và đăng ký",
+        "Mã ghế, vị trí, loại ghế, trạng thái đặt; mã đăng ký, người dùng, sự kiện, ghế tùy chọn, token QR và trạng thái đăng ký.",
+        "Mã ghế duy nhất trong một sự kiện; mã đăng ký và token QR duy nhất; thông tin đặt ghế phải khớp sự kiện."
+      ],
+      [
+        "Điểm danh",
+        "Đăng ký được xác nhận, sự kiện, thời điểm check-in, tài khoản thực hiện và ghi chú.",
+        "Một đăng ký chỉ được ghi nhận check-in một lần."
+      ],
+      [
+        "Kinh phí và đánh giá",
+        "Khoản chi, số tiền, ngày phát sinh, người ghi nhận; số sao, nhận xét và người đánh giá.",
+        "Khoản chi phải có sự kiện, tiêu đề, số tiền và ngày; số sao nằm trong khoảng 1-5; mỗi người đánh giá một lần cho một sự kiện."
+      ]
+    ],
+    [
+      [
+        "Thành phần",
+        "Trách nhiệm chính"
+      ],
+      [
+        "Giao diện người dùng",
+        "Các trang Thymeleaf hiển thị danh sách sự kiện, biểu mẫu đăng ký, sơ đồ ghế, mã QR và báo cáo; các chức năng cần dữ liệu chưa có trong schema phải được bổ sung trước khi triển khai."
+      ],
+      [
+        "Điều khiển và định tuyến",
+        "Nhận yêu cầu từ trình duyệt, kiểm tra đầu vào, điều phối đến dịch vụ nghiệp vụ và chọn trang kết quả."
+      ],
+      [
+        "Dịch vụ nghiệp vụ",
+        "Thực hiện quy tắc đăng ký, giữ chỗ, phát hành mã QR, check-in, phân quyền, quản lý kinh phí và tổng hợp thống kê."
+      ],
+      [
+        "Truy cập dữ liệu",
+        "Đọc, thêm, cập nhật và truy vấn dữ liệu thông qua các đối tượng lưu trữ; áp dụng khóa và ràng buộc cần thiết."
+      ],
+      [
+        "Cơ sở dữ liệu MySQL",
+        "Lưu tài khoản, vai trò, danh mục, sự kiện, ghế, đăng ký, check-in, khoản chi và phản hồi theo cơ sở dữ liệu"
+      ]
+    ],
+    [
+      [
+        "Trường",
+        "Kiểu dữ liệu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "BIGINT",
+        "PK; AUTO_INCREMENT",
+        "Mã định danh duy nhất của vai trò."
+      ],
+      [
+        "name",
+        "VARCHAR(50)",
+        "NOT NULL; UNIQUE",
+        "Tên vai trò, ví dụ ROLE_ADMIN, ROLE_ORGANIZER, ROLE_ATTENDEE."
+      ]
+    ],
+    [
+      [
+        "Trường",
+        "Kiểu dữ liệu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "BIGINT",
+        "PK; AUTO_INCREMENT",
+        "Mã định danh tài khoản."
+      ],
+      [
+        "username",
+        "VARCHAR(50)",
+        "NOT NULL; UNIQUE",
+        "Tên đăng nhập duy nhất."
+      ],
+      [
+        "password",
+        "VARCHAR(255)",
+        "NOT NULL",
+        "Mật khẩu đã được băm trước khi lưu."
+      ],
+      [
+        "full_name",
+        "VARCHAR(100)",
+        "NOT NULL",
+        "Họ và tên người dùng."
+      ],
+      [
+        "email",
+        "VARCHAR(100)",
+        "NOT NULL; UNIQUE",
+        "Địa chỉ email duy nhất."
+      ],
+      [
+        "phone",
+        "VARCHAR(20)",
+        "NULL",
+        "Số điện thoại; có thể để trống."
+      ],
+      [
+        "role_id",
+        "BIGINT",
+        "NOT NULL; FK → roles.id",
+        "Vai trò được gán cho tài khoản."
+      ],
+      [
+        "is_active",
+        "BOOLEAN",
+        "DEFAULT TRUE",
+        "Trạng thái hoạt động của tài khoản."
+      ],
+      [
+        "created_at",
+        "TIMESTAMP",
+        "DEFAULT CURRENT_TIMESTAMP",
+        "Thời điểm tạo tài khoản."
+      ],
+      [
+        "updated_at",
+        "TIMESTAMP",
+        "DEFAULT CURRENT_TIMESTAMP; ON UPDATE CURRENT_TIMESTAMP",
+        "Thời điểm cập nhật tài khoản gần nhất."
+      ]
+    ],
+    [
+      [
+        "Trường",
+        "Kiểu dữ liệu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "BIGINT",
+        "PK; AUTO_INCREMENT",
+        "Mã định danh danh mục."
+      ],
+      [
+        "name",
+        "VARCHAR(100)",
+        "NOT NULL; UNIQUE",
+        "Tên danh mục sự kiện."
+      ],
+      [
+        "description",
+        "TEXT",
+        "NULL",
+        "Mô tả danh mục; có thể để trống."
+      ],
+      [
+        "created_at",
+        "TIMESTAMP",
+        "DEFAULT CURRENT_TIMESTAMP",
+        "Thời điểm tạo danh mục."
+      ]
+    ],
+    [
+      [
+        "Trường",
+        "Kiểu dữ liệu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "BIGINT",
+        "PK; AUTO_INCREMENT",
+        "Mã định danh sự kiện."
+      ],
+      [
+        "title",
+        "VARCHAR(255)",
+        "NOT NULL",
+        "Tên sự kiện."
+      ],
+      [
+        "description",
+        "LONGTEXT",
+        "NULL",
+        "Nội dung giới thiệu chi tiết."
+      ],
+      [
+        "category_id",
+        "BIGINT",
+        "NOT NULL; FK → categories.id",
+        "Danh mục của sự kiện."
+      ],
+      [
+        "organizer_id",
+        "BIGINT",
+        "NOT NULL; FK → users.id",
+        "Tài khoản tổ chức sự kiện."
+      ],
+      [
+        "start_time",
+        "DATETIME",
+        "NOT NULL",
+        "Thời điểm bắt đầu sự kiện."
+      ],
+      [
+        "end_time",
+        "DATETIME",
+        "NOT NULL",
+        "Thời điểm kết thúc sự kiện."
+      ],
+      [
+        "location",
+        "VARCHAR(255)",
+        "NOT NULL",
+        "Địa điểm tổ chức."
+      ],
+      [
+        "max_attendees",
+        "INT",
+        "NOT NULL; DEFAULT 50",
+        "Sức chứa tối đa của sự kiện."
+      ],
+      [
+        "estimated_budget",
+        "DECIMAL(15,2)",
+        "DEFAULT 0.00",
+        "Ngân sách dự kiến."
+      ],
+      [
+        "status",
+        "VARCHAR(30)",
+        "NOT NULL; DEFAULT 'DRAFT'",
+        "Trạng thái: DRAFT, APPROVED, OPEN_FOR_REGISTRATION, FULL, ONGOING, COMPLETED hoặc CANCELLED."
+      ],
+      [
+        "banner_url",
+        "VARCHAR(500)",
+        "NULL",
+        "Đường dẫn ảnh bìa; có thể để trống."
+      ],
+      [
+        "has_seat_map",
+        "BOOLEAN",
+        "DEFAULT FALSE",
+        "Cho biết sự kiện có dùng sơ đồ ghế hay không."
+      ],
+      [
+        "seat_rows",
+        "INT",
+        "DEFAULT 0",
+        "Số hàng ghế trong sơ đồ."
+      ],
+      [
+        "seat_cols",
+        "INT",
+        "DEFAULT 0",
+        "Số cột ghế trong sơ đồ."
+      ],
+      [
+        "approved_by",
+        "BIGINT",
+        "NULL; FK → users.id",
+        "Tài khoản phê duyệt; để trống nếu chưa được duyệt."
+      ],
+      [
+        "approved_at",
+        "DATETIME",
+        "NULL",
+        "Thời điểm phê duyệt."
+      ],
+      [
+        "created_at",
+        "TIMESTAMP",
+        "DEFAULT CURRENT_TIMESTAMP",
+        "Thời điểm tạo sự kiện."
+      ],
+      [
+        "updated_at",
+        "TIMESTAMP",
+        "DEFAULT CURRENT_TIMESTAMP; ON UPDATE CURRENT_TIMESTAMP",
+        "Thời điểm cập nhật sự kiện gần nhất."
+      ]
+    ],
+    [
+      [
+        "Trường",
+        "Kiểu dữ liệu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "BIGINT",
+        "PK; AUTO_INCREMENT",
+        "Mã định danh ghế."
+      ],
+      [
+        "event_id",
+        "BIGINT",
+        "NOT NULL; FK → events.id; ON DELETE CASCADE",
+        "Sự kiện sở hữu ghế."
+      ],
+      [
+        "seat_code",
+        "VARCHAR(20)",
+        "NOT NULL; UNIQUE cùng event_id",
+        "Mã ghế trong sự kiện, ví dụ A1 hoặc VIP1."
+      ],
+      [
+        "seat_row",
+        "INT",
+        "NOT NULL",
+        "Số thứ tự hàng ghế."
+      ],
+      [
+        "seat_col",
+        "INT",
+        "NOT NULL",
+        "Số thứ tự cột ghế."
+      ],
+      [
+        "seat_type",
+        "VARCHAR(20)",
+        "DEFAULT 'STANDARD'",
+        "Loại ghế, ví dụ STANDARD hoặc VIP."
+      ],
+      [
+        "is_booked",
+        "BOOLEAN",
+        "DEFAULT FALSE",
+        "Trạng thái đã được đặt hay chưa."
+      ],
+      [
+        "created_at",
+        "TIMESTAMP",
+        "DEFAULT CURRENT_TIMESTAMP",
+        "Thời điểm tạo ghế."
+      ]
+    ],
+    [
+      [
+        "Trường",
+        "Kiểu dữ liệu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "BIGINT",
+        "PK; AUTO_INCREMENT",
+        "Mã định danh bản ghi đăng ký."
+      ],
+      [
+        "registration_code",
+        "VARCHAR(50)",
+        "NOT NULL; UNIQUE",
+        "Mã đăng ký dùng để tra cứu vé."
+      ],
+      [
+        "event_id",
+        "BIGINT",
+        "NOT NULL; FK → events.id",
+        "Sự kiện được đăng ký."
+      ],
+      [
+        "user_id",
+        "BIGINT",
+        "NOT NULL; FK → users.id",
+        "Người tham gia đăng ký."
+      ],
+      [
+        "seat_id",
+        "BIGINT",
+        "NULL; FK → seats.id",
+        "Ghế được chọn; có thể để trống."
+      ],
+      [
+        "qr_code_token",
+        "VARCHAR(255)",
+        "NOT NULL; UNIQUE",
+        "Token duy nhất dùng để tạo và xác thực mã QR."
+      ],
+      [
+        "status",
+        "VARCHAR(20)",
+        "NOT NULL; DEFAULT 'CONFIRMED'",
+        "Trạng thái đăng ký: CONFIRMED hoặc CANCELLED."
+      ],
+      [
+        "registered_at",
+        "TIMESTAMP",
+        "DEFAULT CURRENT_TIMESTAMP",
+        "Thời điểm đăng ký."
+      ],
+      [
+        "cancelled_at",
+        "DATETIME",
+        "NULL",
+        "Thời điểm hủy đăng ký; để trống nếu chưa hủy."
+      ]
+    ],
+    [
+      [
+        "Trường",
+        "Kiểu dữ liệu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "BIGINT",
+        "PK; AUTO_INCREMENT",
+        "Mã định danh bản ghi điểm danh."
+      ],
+      [
+        "registration_id",
+        "BIGINT",
+        "NOT NULL; UNIQUE; FK → registrations.id",
+        "Đăng ký được xác nhận; mỗi đăng ký có tối đa một check-in."
+      ],
+      [
+        "event_id",
+        "BIGINT",
+        "NOT NULL; FK → events.id",
+        "Sự kiện diễn ra check-in."
+      ],
+      [
+        "check_in_time",
+        "TIMESTAMP",
+        "DEFAULT CURRENT_TIMESTAMP",
+        "Thời điểm ghi nhận check-in."
+      ],
+      [
+        "check_in_by",
+        "BIGINT",
+        "NOT NULL; FK → users.id",
+        "Tài khoản ban tổ chức thực hiện check-in."
+      ],
+      [
+        "note",
+        "VARCHAR(255)",
+        "NULL",
+        "Ghi chú cho lần điểm danh; có thể để trống."
+      ]
+    ],
+    [
+      [
+        "Trường",
+        "Kiểu dữ liệu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "BIGINT",
+        "PK; AUTO_INCREMENT",
+        "Mã định danh khoản chi."
+      ],
+      [
+        "event_id",
+        "BIGINT",
+        "NOT NULL; FK → events.id; ON DELETE CASCADE",
+        "Sự kiện phát sinh khoản chi."
+      ],
+      [
+        "title",
+        "VARCHAR(200)",
+        "NOT NULL",
+        "Tên hoặc nội dung khoản chi."
+      ],
+      [
+        "description",
+        "TEXT",
+        "NULL",
+        "Mô tả khoản chi; có thể để trống."
+      ],
+      [
+        "amount",
+        "DECIMAL(15,2)",
+        "NOT NULL; DEFAULT 0.00",
+        "Số tiền của khoản chi."
+      ],
+      [
+        "expense_date",
+        "DATE",
+        "NOT NULL",
+        "Ngày phát sinh khoản chi."
+      ],
+      [
+        "note",
+        "VARCHAR(255)",
+        "NULL",
+        "Ghi chú bổ sung."
+      ],
+      [
+        "created_by",
+        "BIGINT",
+        "NOT NULL; FK → users.id",
+        "Tài khoản ghi nhận khoản chi."
+      ],
+      [
+        "created_at",
+        "TIMESTAMP",
+        "DEFAULT CURRENT_TIMESTAMP",
+        "Thời điểm tạo bản ghi khoản chi."
+      ]
+    ],
+    [
+      [
+        "Trường",
+        "Kiểu dữ liệu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "BIGINT",
+        "PK; AUTO_INCREMENT",
+        "Mã định danh đánh giá."
+      ],
+      [
+        "event_id",
+        "BIGINT",
+        "NOT NULL; FK → events.id; ON DELETE CASCADE",
+        "Sự kiện được đánh giá."
+      ],
+      [
+        "user_id",
+        "BIGINT",
+        "NOT NULL; FK → users.id",
+        "Người gửi đánh giá."
+      ],
+      [
+        "rating",
+        "INT",
+        "NOT NULL; CHECK 1 ≤ rating ≤ 5",
+        "Số sao đánh giá từ 1 đến 5."
+      ],
+      [
+        "comment",
+        "TEXT",
+        "NULL",
+        "Nội dung nhận xét; có thể để trống."
+      ],
+      [
+        "created_at",
+        "TIMESTAMP",
+        "DEFAULT CURRENT_TIMESTAMP",
+        "Thời điểm gửi đánh giá."
+      ]
+    ]
+  ]
+}

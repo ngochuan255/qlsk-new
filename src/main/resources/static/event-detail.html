@@ -89,8 +89,9 @@
             margin-bottom: 2rem;
         }
     </style>
+    <link rel="stylesheet" href="/js/vendor/react-bits/event-detail.css?v=ascii1">
 </head>
-<body>
+<body class="event-detail-page">
     <nav class="navbar">
         <div class="nav-container">
             <a href="/" class="brand">
@@ -102,7 +103,8 @@
     </nav>
 
     <div class="container gs-container">
-        <div id="event-header-container" class="event-header gs-reveal-up">
+        <div id="evt-banner" class="event-detail-banner ascii-reveal" aria-label="Ảnh sự kiện"></div>
+        <div id="event-header-container" class="event-header ascii-reveal">
             <div class="event-info-col">
                 <span id="evt-category" class="badge badge-open" style="margin-bottom:1rem; font-size:0.85rem; letter-spacing:1px;"><i class="fa-solid fa-tag" style="margin-right:5px;"></i> DANH MỤC</span>
                 <h1 id="evt-title" style="font-size:2.5rem; font-weight:800; margin-bottom:1.5rem; line-height:1.2;">Đang tải thông tin...</h1>
@@ -110,7 +112,7 @@
                 <div class="meta-item"><i class="fa-regular fa-clock"></i> <span id="evt-time">...</span></div>
                 <div class="meta-item"><i class="fa-solid fa-building"></i> Ban tổ chức: <strong id="evt-organizer" style="margin-left:4px; color:#fff;">...</strong></div>
             </div>
-            <div class="event-action-card gs-reveal-right">
+            <div class="event-action-card" data-ascii="skip">
                 <div>
                     <span style="font-size:0.85rem; color:var(--text-secondary); text-transform:uppercase; font-weight:700;">Trạng thái</span>
                     <div id="evt-status-badge" style="margin-top:8px;"></div>
@@ -129,7 +131,7 @@
         </div>
 
         <!-- EVENT DESCRIPTION -->
-        <div class="card gs-reveal-up" style="margin-bottom:2rem;">
+        <div class="card" style="margin-bottom:2rem;">
             <h2 style="font-size:1.4rem; font-weight:800; margin-bottom:1rem; color:var(--text-primary);"><i class="fa-solid fa-align-left" style="color:var(--primary); margin-right:8px;"></i> Mô Tả Sự Kiện</h2>
             <div id="evt-desc" style="color:var(--text-secondary); line-height:1.8; white-space:pre-wrap; font-size:1.05rem;">...</div>
         </div>
@@ -194,6 +196,7 @@
     <script src="/js/api.js"></script>
     <script src="/js/auth.js?v=6"></script>
     <script src="/js/seat-map.js"></script>
+    <script src="/js/vendor/react-bits/event-detail.js?v=ascii1"></script>
     <script>
         gsap.registerPlugin(ScrollTrigger);
 
@@ -238,6 +241,8 @@
                     regBtn.innerHTML = currentEvent.status === 'FULL' ? '<i class="fa-solid fa-ban"></i> Sự Kiện Đã Đủ Chỗ' : '<i class="fa-solid fa-lock"></i> Không Mở Đăng Ký';
                 }
 
+                window.EventHubAscii?.ready(currentEvent);
+
                 // If seat map enabled and not admin, load seats
                 if (currentEvent.hasSeatMap && !isAdmin) {
                     document.getElementById('seat-map-section').style.display = 'block';
@@ -247,7 +252,7 @@
                         if (seat) {
                             ind.style.display = 'block';
                             document.getElementById('selected-seat-code').textContent = `${seat.seatCode} (${seat.seatType})`;
-                            gsap.fromTo(ind, { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out" });
+                            if (!matchMedia("(prefers-reduced-motion: reduce)").matches) gsap.fromTo(ind, { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out" });
                         } else {
                             ind.style.display = 'none';
                         }
@@ -266,10 +271,10 @@
 
                 loadReviews();
                 
-                // Trigger GSAP entrance animations after data loads
-                gsap.fromTo(".event-info-col > *", { x: -30, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.1, duration: 0.8, ease: "power2.out" });
-                gsap.fromTo(".gs-reveal-right", { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "power2.out", delay: 0.3 });
-                gsap.fromTo(".gs-reveal-up", { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.2, duration: 0.8, ease: "power2.out", delay: 0.5 });
+                // ASCII owns the event content; keep existing motion only on secondary sections.
+                if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    gsap.fromTo(".gs-reveal-up", { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.2, duration: 0.8, ease: "power2.out", delay: 0.5, clearProps: "transform,opacity" });
+                }
 
             } catch (err) {
                 alert('Lỗi tải thông tin sự kiện: ' + err.message);
@@ -360,7 +365,7 @@
                 `).join('');
                 
                 // Animate reviews
-                gsap.fromTo(".review-item", { y: 20, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.5, clearProps: "all" });
+                if (!matchMedia("(prefers-reduced-motion: reduce)").matches) gsap.fromTo(".review-item", { y: 20, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.5, clearProps: "all" });
             } catch (e) {
                 console.error(e);
             }

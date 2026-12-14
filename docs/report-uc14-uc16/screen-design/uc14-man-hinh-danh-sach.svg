@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660">
+<title>UC14 Màn hình sự kiện đã đăng ký</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="1200" height="660" rx="0" fill="#F8FAFC" stroke="none"/>
+<rect x="0" y="0" width="1200" height="70" rx="0" fill="white" stroke="#D9E1EC"/>
+<text x="35" y="45" font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="start" fill="#4F46E5">QLSK  |  EventHub Pro</text>
+<text x="1165" y="43" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="#64748B">Sự kiện đã đăng ký    Vé của tôi    Người tham gia A</text>
+<text x="40" y="128" font-family="Arial, sans-serif" font-size="31" font-weight="bold" text-anchor="start" fill="#0F172A">Sự kiện đã đăng ký</text>
+<text x="40" y="163" font-family="Arial, sans-serif" font-size="21" font-weight="normal" text-anchor="start" fill="#64748B">Theo dõi thông tin sự kiện, tình trạng check-in và mã vé.</text>
+<rect x="40" y="196" width="735" height="52" rx="7" fill="white" stroke="#D9E1EC"/>
+<text x="58" y="230" font-family="Arial, sans-serif" font-size="21" font-weight="normal" text-anchor="start" fill="#64748B">Tìm theo tên sự kiện, mã đăng ký, địa điểm...</text>
+<rect x="795" y="196" width="365" height="52" rx="7" fill="white" stroke="#D9E1EC"/>
+<text x="814" y="230" font-family="Arial, sans-serif" font-size="21" font-weight="normal" text-anchor="start" fill="#0F172A">Tất cả trạng thái</text>
+<text x="1135" y="228" font-family="Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#0F172A">v</text>
+<rect x="40" y="280" width="1120" height="315" rx="7" fill="white" stroke="#D9E1EC"/>
+<rect x="41" y="281" width="1118" height="52" rx="0" fill="#EEF2FF" stroke="none"/>
+<text x="55" y="314" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#0F172A">STT</text>
+<text x="104" y="314" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#0F172A">Mã đăng ký</text>
+<text x="254" y="314" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#0F172A">Tên sự kiện</text>
+<text x="490" y="314" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#0F172A">Thời gian</text>
+<text x="625" y="314" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#0F172A">Địa điểm</text>
+<text x="757" y="314" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#0F172A">Ghế</text>
+<text x="813" y="314" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#0F172A">Trạng thái</text>
+<text x="1005" y="314" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#0F172A">Thao tác</text>
+<text x="55" y="377" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">01</text>
+<text x="104" y="377" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#4F46E5">DK-DEMO-01</text>
+<text x="254" y="377" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">Hội thảo Công nghệ</text>
+<text x="490" y="377" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">21/11/2026</text>
+<text x="625" y="377" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">Hội trường A</text>
+<text x="757" y="377" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">A1</text>
+<text x="490" y="402" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#64748B">09:00 - 11:00</text>
+<rect x="805" y="354" width="165" height="30" rx="12" fill="#D1FAE5" stroke="#D1FAE5"/>
+<text x="887.5" y="375" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#059669">Đã xác nhận</text>
+<rect x="994" y="346" width="70" height="42" rx="6" fill="white" stroke="#4F46E5"/>
+<text x="1029.0" y="374" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#4F46E5">Mã vé</text>
+<rect x="1073" y="346" width="73" height="42" rx="6" fill="white" stroke="#4F46E5"/>
+<text x="1109.5" y="374" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#4F46E5">Chi tiết</text>
+<line x1="40" y1="419" x2="1160" y2="419" stroke="#D9E1EC" stroke-width="1.4"/>
+<text x="55" y="464" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">02</text>
+<text x="104" y="464" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#4F46E5">DK-DEMO-02</text>
+<text x="254" y="464" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">Kỹ năng làm việc nhóm</text>
+<text x="490" y="464" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">22/11/2026</text>
+<text x="625" y="464" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">Phòng B201</text>
+<text x="757" y="464" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">B4</text>
+<text x="490" y="489" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#64748B">09:00 - 11:00</text>
+<rect x="805" y="441" width="165" height="30" rx="12" fill="#D1FAE5" stroke="#D1FAE5"/>
+<text x="887.5" y="462" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#059669">Đã check-in</text>
+<rect x="994" y="433" width="70" height="42" rx="6" fill="white" stroke="#4F46E5"/>
+<text x="1029.0" y="461" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#4F46E5">Mã vé</text>
+<rect x="1073" y="433" width="73" height="42" rx="6" fill="white" stroke="#4F46E5"/>
+<text x="1109.5" y="461" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#4F46E5">Chi tiết</text>
+<line x1="40" y1="506" x2="1160" y2="506" stroke="#D9E1EC" stroke-width="1.4"/>
+<text x="55" y="551" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">03</text>
+<text x="104" y="551" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#4F46E5">DK-DEMO-03</text>
+<text x="254" y="551" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">Giao lưu câu lạc bộ</text>
+<text x="490" y="551" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">28/11/2026</text>
+<text x="625" y="551" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">Hội trường B</text>
+<text x="757" y="551" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#0F172A">--</text>
+<text x="490" y="576" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#64748B">09:00 - 11:00</text>
+<rect x="805" y="528" width="165" height="30" rx="12" fill="#FEE2E2" stroke="#FEE2E2"/>
+<text x="887.5" y="549" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#DC2626">Đã hủy</text>
+<rect x="994" y="520" width="70" height="42" rx="6" fill="white" stroke="#4F46E5"/>
+<text x="1029.0" y="548" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#4F46E5">Mã vé</text>
+<rect x="1073" y="520" width="73" height="42" rx="6" fill="white" stroke="#4F46E5"/>
+<text x="1109.5" y="548" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#4F46E5">Chi tiết</text>
+<text x="40" y="634" font-family="Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#64748B">Dữ liệu minh họa. “Chi tiết” và “Hủy đăng ký” thuộc các use case liên quan.</text>
+</svg>

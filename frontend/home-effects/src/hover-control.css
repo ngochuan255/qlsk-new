@@ -1,0 +1,81 @@
+/* Same circular fill and vertical label roll as the homepage PillNav. */
+.home-page .hover-control {
+  --control-bg: #f5f0fc;
+  --control-ink: #603580;
+  --control-border: #e5d9f3;
+  --hover-fill: #6d28d9;
+  --hover-ink: #fff;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-width: 0;
+  vertical-align: middle;
+  background: var(--control-bg);
+  color: var(--control-ink) !important;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.hover-control__fill {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: -1;
+  width: 250%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--hover-fill);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .36s cubic-bezier(.4, 0, .2, 1);
+  pointer-events: none;
+}
+.hover-control__faces {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  gap: inherit;
+  pointer-events: none;
+}
+.hover-control__face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  grid-area: 1 / 1;
+  gap: inherit;
+  min-width: 0;
+  transition: transform .36s cubic-bezier(.22, 1, .36, 1);
+}
+.hover-control__face--alt {
+  color: var(--hover-ink);
+  transform: translateY(calc(100% + 1.5em));
+}
+.home-page .hover-control:is(:hover, :focus-visible, :active) { transform: none; filter: none; }
+.home-page .hover-control .icon { transform: none; }
+.home-page .hover-control:not(:disabled):not([aria-disabled='true']):is(:focus-visible, :active) > .hover-control__fill {
+  transform: translate(-50%, -50%) scale(1);
+  transition-duration: .55s;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.home-page .hover-control:not(:disabled):not([aria-disabled='true']):is(:focus-visible, :active) .hover-control__face { transform: translateY(calc(-100% - 1.5em)); transition-duration: .5s; }
+.home-page .hover-control:not(:disabled):not([aria-disabled='true']):is(:focus-visible, :active) .hover-control__face--alt { transform: translateY(0); }
+@media (hover: hover) and (pointer: fine) {
+  .home-page .hover-control:not(:disabled):not([aria-disabled='true']):hover > .hover-control__fill {
+    transform: translate(-50%, -50%) scale(1);
+    transition-duration: .55s;
+    transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  }
+  .home-page .hover-control:not(:disabled):not([aria-disabled='true']):hover .hover-control__face { transform: translateY(calc(-100% - 1.5em)); transition-duration: .5s; }
+  .home-page .hover-control:not(:disabled):not([aria-disabled='true']):hover .hover-control__face--alt { transform: translateY(0); }
+}
+.home-page .hover-control:focus-visible { outline: 3px solid #a78bfa; outline-offset: 4px; }
+.home-page .hover-control:disabled, .home-page .hover-control[aria-disabled='true'] { opacity: .4; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  .hover-control__fill, .hover-control__face { transition: none !important; }
+}

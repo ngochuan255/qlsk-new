@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1125" viewBox="0 0 1120 1125">
+<title>UC14 Biểu đồ lớp màn hình</title>
+<rect width="100%" height="100%" fill="white"/>
+<polygon points="410,307 403,318 410,329 417,318" fill="#0F172A"/>
+<line x1="410" y1="329" x2="270" y2="490" stroke="#111111" stroke-width="1.4"/>
+<polygon points="710,307 703,318 710,329 717,318" fill="#0F172A"/>
+<line x1="710" y1="329" x2="850" y2="490" stroke="#111111" stroke-width="1.4"/>
+<polygon points="560,307 553,318 560,329 567,318" fill="#0F172A"/>
+<line x1="560" y1="329" x2="560" y2="825" stroke="#111111" stroke-width="1.4"/>
+<rect x="260" y="35" width="600" height="272" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="560.0" y="67" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">ManHinhSuKienDaDangKy</text>
+<line x1="260" y1="83" x2="860" y2="83" stroke="#111111" stroke-width="1.4"/>
+<text x="272" y="109" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- allTickets: List&lt;TicketDto&gt;</text>
+<text x="272" y="137" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- keyword; statusFilter</text>
+<text x="272" y="165" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- selectedTicketId</text>
+<line x1="260" y1="177" x2="860" y2="177" stroke="#111111" stroke-width="1.4"/>
+<text x="272" y="204" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ loadRegisteredEvents()</text>
+<text x="272" y="232" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ renderTable(tickets)</text>
+<text x="272" y="260" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ filterEvents()</text>
+<text x="272" y="288" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ viewQrModal(ticketId)</text>
+<rect x="35" y="490" width="470" height="188" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="270.0" y="522" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">BoLocSuKien</text>
+<line x1="35" y1="538" x2="505" y2="538" stroke="#111111" stroke-width="1.4"/>
+<text x="47" y="564" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- search-input: TextBox</text>
+<text x="47" y="592" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- status-filter: Select</text>
+<line x1="35" y1="604" x2="505" y2="604" stroke="#111111" stroke-width="1.4"/>
+<text x="47" y="631" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ layTuKhoaVaTrangThai()</text>
+<text x="47" y="659" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ yeuCauLocDanhSach()</text>
+<rect x="615" y="490" width="470" height="188" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="850.0" y="522" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">BangSuKienDaDangKy</text>
+<line x1="615" y1="538" x2="1085" y2="538" stroke="#111111" stroke-width="1.4"/>
+<text x="627" y="564" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- events-table-body: TableBody</text>
+<text x="627" y="592" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- danhSachDangHienThi</text>
+<line x1="615" y1="604" x2="1085" y2="604" stroke="#111111" stroke-width="1.4"/>
+<text x="627" y="631" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ hienThiDanhSach()</text>
+<text x="627" y="659" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ hienThiRongHoacLoi()</text>
+<rect x="290" y="825" width="540" height="188" rx="0" fill="#7CCEEE" stroke="#111111"/>
+<text x="560.0" y="857" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#0F172A">HopThoaiVeQR</text>
+<line x1="290" y1="873" x2="830" y2="873" stroke="#111111" stroke-width="1.4"/>
+<text x="302" y="899" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- qr-modal; modal-ticket-container</text>
+<text x="302" y="927" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">- ticketDangChon</text>
+<line x1="290" y1="939" x2="830" y2="939" stroke="#111111" stroke-width="1.4"/>
+<text x="302" y="966" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ hienThiQRHoacVeDaHuy()</text>
+<text x="302" y="994" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#0F172A">+ closeQrModal()</text>
+<text x="560" y="1104" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#64748B">Hình thoi đặc: màn hình chứa các thành phần giao diện; không phải quan hệ bảng dữ liệu.</text>
+</svg>

@@ -1,0 +1,31 @@
+{
+  "sheets": [
+    "Tong_quan",
+    "Use_case",
+    "Test_cases",
+    "Loi",
+    "Cai_tien",
+    "Doi_chieu_BC",
+    "Bang_chung"
+  ],
+  "caseRows": 359,
+  "summaryValues": [
+    359,
+    311,
+    243,
+    68,
+    16,
+    32
+  ],
+  "expectedValues": [
+    359,
+    311,
+    243,
+    68,
+    16,
+    32
+  ],
+  "statusRecalculationVerified": true,
+  "previews": 9,
+  "output": "D:\\QLSK\\outputs\\01a148a9-0bd4-7490-8079-557f75db4355\\Bo_test_case_va_ra_soat_QLSK.xlsx"
+}
